@@ -1113,6 +1113,104 @@
     "text": "Pedir enteros cuesta: el problema deja de ser un PL. Los solvers lo resuelven combinando relajaciones, ramificación y cortes, y una buena formulación puede ahorrar miles de nodos."
   },
   {
+    "objectID": "guia-estilo.html",
+    "href": "guia-estilo.html",
+    "title": "Guía de estilo del material",
+    "section": "",
+    "text": "Material interno · Para quien prepara el material\n\n\nPaleta, tipografía y gráficos comunes a slides, ejercicios, R, Python y JavaScript\n← Inicio\nPágina interna de referencia: recoge las decisiones de diseño para que todo el material tenga el mismo aspecto."
+  },
+  {
+    "objectID": "guia-estilo.html#paleta",
+    "href": "guia-estilo.html#paleta",
+    "title": "Guía de estilo del material",
+    "section": "Paleta",
+    "text": "Paleta\n\n\n\n\n\n\n\n\nUso\nColor\nCódigo\n\n\n\n\nTexto principal\n tinta\n#1f1d1a\n\n\nFondo\n papel (blanco roto)\n#fbfaf6\n\n\nTexto secundario, ejes\n gris\n#6b665e\n\n\nLíneas auxiliares\n gris claro\n#d6d1c6\n\n\nRegiones (región factible…)\n región\n#e6e0d2\n\n\nAcento: lo que se está mirando ahora\n óxido\n#b5401c\n\n\nFondo tenue del acento (columna o fila pivote)\n acento suave\n#f3e2d9\n\n\nSecundario, con moderación\n azul acero\n#1f6b9c\n\n\n\nEl acento se reserva para un solo papel: la variable que entra, la restricción activa, el óptimo, el paso actual. Si en una slide hay dos cosas en acento, sobra una. El acento y el secundario superan las comprobaciones de contraste y de daltonismo sobre el fondo del curso."
+  },
+  {
+    "objectID": "guia-estilo.html#tipografía",
+    "href": "guia-estilo.html#tipografía",
+    "title": "Guía de estilo del material",
+    "section": "Tipografía",
+    "text": "Tipografía\n\nSource Serif 4 para texto y títulos (el corte Display en los títulos grandes).\nSource Code Pro para código y salidas de software.\nFórmulas con KaTeX. Las dos familias y KaTeX están empaquetados en assets/, sin depender de internet."
+  },
+  {
+    "objectID": "guia-estilo.html#gráficos",
+    "href": "guia-estilo.html#gráficos",
+    "title": "Guía de estilo del material",
+    "section": "Gráficos",
+    "text": "Gráficos\nLíneas finas, etiquetas directas sobre las curvas en lugar de leyendas, ejes mínimos y sin rejilla. La misma figura en los tres lenguajes:\n\n\nJavaScript (interactivos y gráficos de las slides)\n\n\n\n\n\nPython (estilo/io_estilo.py + io.mplstyle)\n\n\nR (estilo/io_estilo.R, theme_io())\n\n\n\nLa versión de R necesita los paquetes systemfonts y ragg para usar Source Serif 4; sin ellos recurre a la serif del sistema."
+  },
+  {
+    "objectID": "guia-estilo.html#reglas-para-las-slides",
+    "href": "guia-estilo.html#reglas-para-las-slides",
+    "title": "Guía de estilo del material",
+    "section": "Reglas para las slides",
+    "text": "Reglas para las slides\n\nUna idea por slide, frases cortas. Nada de listas largas.\nSin callouts con barra lateral, degradados, sombras, tarjetas redondeadas ni emojis.\nExcepción (decisión del profesor): los contenidos formales llevan un diseño propio para distinguirlos a simple vista. Las definiciones van en un recuadro de borde fino con la etiqueta en el borde; los teoremas y propiedades, con fondo arena suave y etiqueta en azul acero; los algoritmos, con una banda oscura de cabecera, como el pseudocódigo. Las observaciones llevan solo la etiqueta.\nMotivación concreta al principio de cada sección; cierre de una o dos frases al final.\nLos ejemplos resueltos se revelan paso a paso con fragmentos.\nSlides de pizarra: enunciado en pantalla, marcado discretamente como «Pizarra»; la solución, en las notas del orador.\nSecciones y subsecciones numeradas (1.2, 1.2.3). Cada slide indica arriba en qué sección y subsección estamos, y la portada de cada sección muestra sus subsecciones.\nNi números de sesión ni fechas en las slides: van en las notas del orador."
+  },
+  {
+    "objectID": "courses/2026-27-adecd-es/index.html",
+    "href": "courses/2026-27-adecd-es/index.html",
+    "title": "Investigación Operativa",
+    "section": "",
+    "text": "Curso 2026-27 · En español\n\n\nG253 · Doble Grado en ADE y Ciencia de Datos · CUNEF Universidad · Tercer curso, segundo semestre\nMaterial de clase de la asignatura: una presentación por tema, hojas de ejercicios con solución numérica y prácticas resueltas con software.\n← Todos los cursos"
+  },
+  {
+    "objectID": "courses/2026-27-adecd-es/index.html#temas",
+    "href": "courses/2026-27-adecd-es/index.html#temas",
+    "title": "Investigación Operativa",
+    "section": "Temas",
+    "text": "Temas\n\n 0  Introducción Qué es la investigación operativa, el ciclo de modelado, el mapa del curso, evaluación y planificación.  Slides   1  Programación matemática determinista Formulación, método gráfico, Símplex, dualidad y sensibilidad, PL con software, transporte y asignación, programación entera.  Slides   2  Programación dinámica y optimización multiobjetivo Principio de Bellman, frontera de Pareto, ponderación y ε-restricción.  En preparación   3  Optimización bajo incertidumbre Programación estocástica de dos etapas, valor de la información, optimización robusta.  En preparación   4  Simulación estocástica y teoría de juegos Monte Carlo, simulación de eventos discretos, teoría de juegos clásica.  En preparación"
+  },
+  {
+    "objectID": "courses/2026-27-adecd-es/index.html#hojas-de-ejercicios",
+    "href": "courses/2026-27-adecd-es/index.html#hojas-de-ejercicios",
+    "title": "Investigación Operativa",
+    "section": "Hojas de ejercicios",
+    "text": "Hojas de ejercicios\nUna hoja por tema, con muchos ejercicios ordenados de menos a más difíciles y la solución numérica de cada uno para comprobar el resultado. El desarrollo se trabaja en clase.\n\n 1  Hoja 1 · Programación matemática determinista 68 ejercicios en 8 secciones: formulación, método gráfico, Símplex, software, dualidad, sensibilidad, transporte y asignación, programación entera.  PDF   2 Hoja 2 · Programación dinámica y optimización multiobjetivo En preparación   3 Hoja 3 · Optimización bajo incertidumbre En preparación   4 Hoja 4 · Simulación estocástica y teoría de juegos En preparación"
+  },
+  {
+    "objectID": "courses/2026-27-adecd-es/index.html#prácticas-con-software",
+    "href": "courses/2026-27-adecd-es/index.html#prácticas-con-software",
+    "title": "Investigación Operativa",
+    "section": "Prácticas con software",
+    "text": "Prácticas con software\nProblemas resueltos de principio a fin: el modelo, el código en R y en Python, la salida real y su interpretación. En los exámenes no se escribe código, pero sí hay que leer salidas como estas.\n\n 1  Plan de producción de una fábrica de cosmética Programación lineal: precios sombra, costes reducidos y hasta dónde vale un precio sombra.  R · Python   2  Seis meses de producción con inventario y horas extra Programación lineal con índices y datos en CSV: adelantar producción o pagar horas extra.  R · Python   3  Qué centros logísticos abrir Programación entera: costes fijos, relajación lineal y análisis de escenarios.  R · Python \n\nCómo se usan e instalación · Todo el código (ZIP)"
+  },
+  {
+    "objectID": "courses/2026-27-adecd-es/index.html#información-práctica",
+    "href": "courses/2026-27-adecd-es/index.html#información-práctica",
+    "title": "Investigación Operativa",
+    "section": "Información práctica",
+    "text": "Información práctica\n\n\nLas slidesSe abren en el navegador y funcionan sin conexión. Con M se abre el índice de slides; añadiendo ?print-pdf a la dirección se pueden imprimir en PDF.\n\n\nNotaciónSímbolos y convenciones que se usan en las slides y en los ejercicios: hoja de notación.\n\n\nSoftwareSolo herramientas gratuitas: R (ompr, lpSolve, highs) y Python (Pyomo con GLPK, HiGHS o CBC).\n\n\nBibliografíaHillier, F. S. y Lieberman, G. J. (2010). Introducción a la investigación de operaciones (9.ª ed.). McGraw-Hill.Birge, J. R. y Louveaux, F. (2011). Introduction to Stochastic Programming (2.ª ed.). Springer.\n\n\nLa guía docente oficial de la asignatura (evaluación, calendario, normativa) es la que publica CUNEF Universidad; esta página no la sustituye."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Operations Research",
+    "section": "",
+    "text": "Teaching material\n\n\nAntonio Alcántara Mata · CUNEF Universidad, Madrid\nLecture slides, problem sets and solved computational exercises for my courses in Operations Research (Investigación Operativa), from linear programming to optimization under uncertainty."
+  },
+  {
+    "objectID": "index.html#courses",
+    "href": "index.html#courses",
+    "title": "Operations Research",
+    "section": "Courses",
+    "text": "Courses\n\n 2026–27  Investigación Operativa Double Degree in Business Administration and Data Science · CUNEF Universidad · Spring semester  In Spanish"
+  },
+  {
+    "objectID": "index.html#what-the-courses-cover",
+    "href": "index.html#what-the-courses-cover",
+    "title": "Operations Research",
+    "section": "What the courses cover",
+    "text": "What the courses cover\n\n\n1Deterministic optimizationLinear programming, the simplex method, duality and sensitivity, transportation and assignment, integer programming.\n\n\n2Dynamic and multi-objective optimizationBellman’s principle, Pareto fronts, weighting and ε-constraint methods.\n\n\n3Optimization under uncertaintyTwo-stage stochastic programming, the value of information, robust optimization.\n\n\n4Simulation and gamesMonte Carlo and discrete-event simulation, classical game theory."
+  },
+  {
+    "objectID": "index.html#about-the-material",
+    "href": "index.html#about-the-material",
+    "title": "Operations Research",
+    "section": "About the material",
+    "text": "About the material\n\n\nSlidesHTML presentations that run in any browser, also offline. Press M for the slide menu; add ?print-pdf to the address to print them.\n\n\nSoftwareOnly free tools: R (ompr, lpSolve, highs) and Python (Pyomo with GLPK, HiGHS or CBC). Every output shown comes from a real, reproducible run.\n\n\nSourcesExamples and exercises are original or adapted from the textbooks with new data. Textbook figures are redrawn and sources are cited.\n\n\n← Back to antonioalcantara.com"
+  },
+  {
     "objectID": "notacion.html",
     "href": "notacion.html",
     "title": "Notación del curso",
@@ -1155,102 +1253,109 @@
     "text": "Tema 4 · Simulación y teoría de juegos\n\n\n\n\n\n\n\nSímbolo\nSignificado\n\n\n\n\nX_1,\\dots,X_n\nobservaciones simuladas (independientes)\n\n\n\\bar X_n, S_n\nmedia muestral y cuasidesviación típica\n\n\n\\bar X_n \\pm t_{n-1,\\,1-\\alpha/2}\\, S_n/\\sqrt{n}\nintervalo de confianza al (1-\\alpha) para la media\n\n\nU \\sim \\mathrm{U}(0,1)\nnúmero pseudoaleatorio uniforme\n\n\nR\nnúmero de réplicas\n\n\n\\lambda, \\mu\ntasa de llegadas y tasa de servicio (ejemplo de cola)\n\n\n\\mathbf{A} = (a_{ij})\nmatriz de pagos al jugador fila\n\n\n\\mathbf{p}, \\mathbf{q}\nestrategias mixtas del jugador fila y del jugador columna\n\n\n\\underline{v}, \\bar v, v\nvalor inferior (maximín), valor superior (minimax) y valor del juego\n\n\n\nDiferencia con H&L: el libro escribe las estrategias mixtas como x_i e y_j. Aquí son \\mathbf{p} y \\mathbf{q}, para no confundirlas con variables de decisión ni duales."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Operations Research",
+    "objectID": "temas/tema0-introduccion.html#índice",
+    "href": "temas/tema0-introduccion.html#índice",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Índice",
+    "text": "Índice\n\n0.1 Qué es la investigación operativa\n0.2 Del problema al modelo\n0.3 El mapa del curso\n0.4 Cómo funciona la asignatura\n\n← Página de la asignatura"
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#qué-almacenes-abrir",
+    "href": "temas/tema0-introduccion.html#qué-almacenes-abrir",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "¿Qué almacenes abrir?",
+    "text": "¿Qué almacenes abrir?\nUna empresa de distribución puede abrir almacenes en varias ciudades candidatas. Cada almacén abierto cuesta dinero, y desde los almacenes abiertos hay que servir a todos los clientes.\n\n¿Por qué no probar todas las combinaciones?\n\n\n\n\n\nCiudades candidatas\nCombinaciones posibles\n\n\n\n\n5\n31\n\n\n10\n1.023\n\n\n20\n1.048.575\n\n\n50\n1.125.899.906.842.623\n\n\n\n\n\nHace falta pensar el problema antes de calcular: describirlo con un modelo y usar métodos que encuentren la mejor decisión sin probarlas todas."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#la-investigación-operativa",
+    "href": "temas/tema0-introduccion.html#la-investigación-operativa",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "La investigación operativa",
+    "text": "La investigación operativa\n\nLa investigación operativa (IO) aplica el método científico a las decisiones de una organización: describe el problema con un modelo matemático y busca en él la mejor decisión posible (la decisión óptima).\n\n\nTres rasgos, según Hillier y Lieberman:\n\nmira la organización en su conjunto, no cada departamento por separado;\nbusca la mejor decisión, no solo una mejor que la actual;\nes trabajo en equipo: matemáticas y estadística, pero también economía, empresa e informática."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#un-poco-de-historia",
+    "href": "temas/tema0-introduccion.html#un-poco-de-historia",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Un poco de historia",
+    "text": "Un poco de historia\n\n\nSegunda Guerra Mundial. Equipos de científicos ayudan a repartir recursos escasos entre las operaciones militares: de ahí el nombre.\n\n\n\n\nPosguerra. Los mismos problemas aparecen en las empresas, cada vez más grandes y complejas.\n\n\n\n\n1947. George Dantzig desarrolla el método Símplex para la programación lineal.\n\n\n\n\nLos ordenadores. Sin ellos, la mayoría de los modelos serían imposibles de resolver. Hoy los resuelve un portátil con software libre."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#dónde-se-usa",
+    "href": "temas/tema0-introduccion.html#dónde-se-usa",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Dónde se usa",
+    "text": "Dónde se usa\nAlgunas aplicaciones reales que recoge Hillier y Lieberman:\n\n\n\n\n\n\n\n\nOrganización\nProblema\nAhorro anual\n\n\n\n\nContinental Airlines\nReasignar tripulaciones cuando hay retrasos\n40 millones de dólares\n\n\nProcter & Gamble\nRediseñar la red de producción y distribución\n200 millones de dólares\n\n\nTaco Bell\nPlanificar los turnos del personal de los restaurantes\n13 millones de dólares\n\n\nDeere & Company\nGestionar el inventario en la cadena de suministro\n1.000 millones menos de inventario\n\n\nAT&T\nDiseñar y operar centros de atención telefónica\n750 millones más de beneficio\n\n\n\nFuente: Hillier y Lieberman, tabla 1.1 (cifras tal como las recoge el libro)."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#el-ciclo-de-modelado",
+    "href": "temas/tema0-introduccion.html#el-ciclo-de-modelado",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "El ciclo de modelado",
+    "text": "El ciclo de modelado\n\n  \n    \n      \n    \n  \n  \n    1Definir el problemay recoger los datos\n  \n    2Formular elmodelo matemático\n  \n    3Resolverlo(con un ordenador)\n  \n    4Probar el modeloy mejorarlo\n  \n    5Preparar su usoen la organización\n  \n    6Implantarloy seguirlo\n  \n  \n  \n  \n  \n  \n  si no funciona, se reformula\n\n\nLas fases se solapan y se repiten. Este curso se centra en las fases 2 a 4: formular, resolver e interpretar."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#qué-es-un-modelo",
+    "href": "temas/tema0-introduccion.html#qué-es-un-modelo",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Qué es un modelo",
+    "text": "Qué es un modelo\n\nUn modelo de optimización responde a tres preguntas:\n\n¿Qué se decide? Las variables de decisión.\n¿Qué se quiere conseguir? La función objetivo, que se maximiza o se minimiza.\n¿Qué lo limita? Las restricciones.\n\n\n\n\nUn modelo no es la realidad: deja fuera lo que no cambia la decisión. Por eso, la solución del modelo hay que interpretarla antes de aplicarla."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#una-heladería",
+    "href": "temas/tema0-introduccion.html#una-heladería",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Una heladería",
+    "text": "Una heladería\nUna heladería artesana fabrica helado de vainilla y de chocolate, por litros:\n\n\n\n\nVainilla\nChocolate\nDisponible\n\n\n\n\nBeneficio (€/l)\n3\n4\n\n\n\nMantecadora (h/l)\n0,5\n1\n40 h\n\n\nCacao (kg/l)\n0\n0,2\n6 kg\n\n\n\nEsta semana no se pueden vender más de 50 litros de vainilla.\n\n¿Qué fabricarías? Decídelo sin hacer cuentas.\n¿Qué se decide? ¿Qué se quiere? ¿Qué lo limita?"
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#cuatro-preguntas",
+    "href": "temas/tema0-introduccion.html#cuatro-preguntas",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Cuatro preguntas",
+    "text": "Cuatro preguntas\n\n\n1¿Cuál es la mejor decisión si todos los datos se conocen?Programación lineal, Símplex, dualidad y sensibilidad, transporte y asignación, programación entera\n\n\n2¿Y si se decide por etapas o hay varios objetivos?Programación dinámica, optimización multiobjetivo, frontera de Pareto\n\n\n3¿Y si los datos son inciertos?Programación estocástica de dos etapas, valor de la información, optimización robusta\n\n\n4¿Y si el sistema es demasiado complejo, o hay otros que deciden?Simulación de Monte Carlo y de eventos discretos, teoría de juegos"
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#con-software",
+    "href": "temas/tema0-introduccion.html#con-software",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Con software",
+    "text": "Con software\n\nTodo el software del curso es gratuito: R (ompr, lpSolve, highs) y Python (Pyomo con los solvers GLPK, HiGHS o CBC). Cada ejemplo, en los dos lenguajes.\n\n\nLo importante es traducir el modelo a código y leer lo que devuelve el solver: la solución, los precios sombra, el estado.\n\n\nEn los exámenes no se escribe código, pero sí puede haber que interpretar la salida de un programa."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#el-material",
+    "href": "temas/tema0-introduccion.html#el-material",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "El material",
+    "text": "El material\nTodo está en la web del curso: antonioalcantara.com/operations-research\n\n\nSlides de cada tema: se abren en el navegador, también sin conexión.\nHojas de ejercicios, una por tema: de menos a más difíciles, con la solución numérica de cada ejercicio.\nPrácticas resueltas con software: del modelo al código y del código a la decisión, en R y en Python.\nHoja de notación: los símbolos que usamos en clase y en los ejercicios.\n\n\n\nLibro de referencia: Hillier y Lieberman, Introducción a la investigación de operaciones (9.ª ed., McGraw-Hill). Para el Tema 3, Birge y Louveaux, Introduction to Stochastic Programming (2.ª ed., Springer)."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#evaluación",
+    "href": "temas/tema0-introduccion.html#evaluación",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Evaluación",
+    "text": "Evaluación\n\n\n\n\n\nActividad\nPeso\n\n\n\n\nPrimer parcial\n15 %\n\n\nSegundo parcial\n15 %\n\n\nParticipación\n10 %\n\n\nEvaluación continua\n40 %\n\n\nExamen final\n60 %\n\n\n\n\n\n\nEl examen final exige al menos un 5.\n\nSi el final es \\ge 5: nota = 0{,}4 \\cdot \\text{continua} + 0{,}6 \\cdot \\text{final}.\nSi el final es &lt; 5: nota = nota del final.\n\n\n\n\n\nLos parciales no liberan materia: el final evalúa todo el temario.\n\nSegún la guía docente de la asignatura. La versión oficial es la que publica CUNEF Universidad."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#más-sobre-la-evaluación",
+    "href": "temas/tema0-introduccion.html#más-sobre-la-evaluación",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Más sobre la evaluación",
+    "text": "Más sobre la evaluación\n\n\nParciales: en papel, con 3 o 4 ejercicios prácticos. Alguno puede pedir interpretar la salida de un programa. Se hacen en la primera hora del jueves; en la segunda se sigue con la materia.\n\n\n\n\nParticipación: salir voluntario a resolver ejercicios en clase y entregar los ejercicios que se pidan durante el curso.\n\n\n\n\nAsistencia: obligatoria en primera matrícula. Con menos del 80 % se pierde el derecho a examen en la convocatoria ordinaria.\n\n\n\n\nSi no se hace el examen final, la nota es la de la evaluación continua con su peso del 40 %.\n\n\nDetalles y convocatoria extraordinaria: guía docente oficial de la asignatura."
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#planificación",
+    "href": "temas/tema0-introduccion.html#planificación",
+    "title": "Tema 0 · Introducción a la investigación operativa",
+    "section": "Planificación",
+    "text": "Planificación\n\n\n\n\n\n\n\n\nPrueba\nFecha\nQué entra\n\n\n\n\nPrimer parcial\nJueves 04/03\nTemas 1 y 2\n\n\nSegundo parcial\nJueves 15/04\nTema 3 y simulación de Monte Carlo\n\n\nExamen final\nCalendario oficial de exámenes\nTodo el temario"
+  },
+  {
+    "objectID": "temas/tema0-introduccion.html#section",
+    "href": "temas/tema0-introduccion.html#section",
+    "title": "Tema 0 · Introducción a la investigación operativa",
     "section": "",
-    "text": "Teaching material\n\n\nAntonio Alcántara Mata · CUNEF Universidad, Madrid\nLecture slides, problem sets and solved computational exercises for my courses in Operations Research (Investigación Operativa), from linear programming to optimization under uncertainty."
-  },
-  {
-    "objectID": "index.html#courses",
-    "href": "index.html#courses",
-    "title": "Operations Research",
-    "section": "Courses",
-    "text": "Courses\n\n 2026–27  Investigación Operativa Double Degree in Business Administration and Data Science · CUNEF Universidad · Spring semester  In Spanish"
-  },
-  {
-    "objectID": "index.html#what-the-courses-cover",
-    "href": "index.html#what-the-courses-cover",
-    "title": "Operations Research",
-    "section": "What the courses cover",
-    "text": "What the courses cover\n\n\n1Deterministic optimizationLinear programming, the simplex method, duality and sensitivity, transportation and assignment, integer programming.\n\n\n2Dynamic and multi-objective optimizationBellman’s principle, Pareto fronts, weighting and ε-constraint methods.\n\n\n3Optimization under uncertaintyTwo-stage stochastic programming, the value of information, robust optimization.\n\n\n4Simulation and gamesMonte Carlo and discrete-event simulation, classical game theory."
-  },
-  {
-    "objectID": "index.html#about-the-material",
-    "href": "index.html#about-the-material",
-    "title": "Operations Research",
-    "section": "About the material",
-    "text": "About the material\n\n\nSlidesHTML presentations that run in any browser, also offline. Press M for the slide menu; add ?print-pdf to the address to print them.\n\n\nSoftwareOnly free tools: R (ompr, lpSolve, highs) and Python (Pyomo with GLPK, HiGHS or CBC). Every output shown comes from a real, reproducible run.\n\n\nSourcesExamples and exercises are original or adapted from the textbooks with new data. Textbook figures are redrawn and sources are cited.\n\n\n← Back to antonioalcantara.com"
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/index.html",
-    "href": "courses/2026-27-adecd-es/index.html",
-    "title": "Investigación Operativa",
-    "section": "",
-    "text": "Curso 2026-27 · En español\n\n\nG253 · Doble Grado en ADE y Ciencia de Datos · CUNEF Universidad · Tercer curso, segundo semestre\nMaterial de clase de la asignatura: una presentación por tema, hojas de ejercicios con solución numérica y prácticas resueltas con software.\n← Todos los cursos"
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/index.html#temas",
-    "href": "courses/2026-27-adecd-es/index.html#temas",
-    "title": "Investigación Operativa",
-    "section": "Temas",
-    "text": "Temas\n\n 1  Programación matemática determinista Formulación, método gráfico, Símplex, dualidad y sensibilidad, PL con software, transporte y asignación, programación entera.  Slides   2  Programación dinámica y optimización multiobjetivo Principio de Bellman, frontera de Pareto, ponderación y ε-restricción.  En preparación   3  Optimización bajo incertidumbre Programación estocástica de dos etapas, valor de la información, optimización robusta.  En preparación   4  Simulación estocástica y teoría de juegos Monte Carlo, simulación de eventos discretos, teoría de juegos clásica.  En preparación"
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/index.html#hojas-de-ejercicios",
-    "href": "courses/2026-27-adecd-es/index.html#hojas-de-ejercicios",
-    "title": "Investigación Operativa",
-    "section": "Hojas de ejercicios",
-    "text": "Hojas de ejercicios\nUna hoja por tema, con muchos ejercicios ordenados de menos a más difíciles y la solución numérica de cada uno para comprobar el resultado. El desarrollo se trabaja en clase.\n\n 1  Hoja 1 · Programación matemática determinista 68 ejercicios en 8 secciones: formulación, método gráfico, Símplex, software, dualidad, sensibilidad, transporte y asignación, programación entera.  PDF   2 Hoja 2 · Programación dinámica y optimización multiobjetivo En preparación   3 Hoja 3 · Optimización bajo incertidumbre En preparación   4 Hoja 4 · Simulación estocástica y teoría de juegos En preparación"
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/index.html#prácticas-con-software",
-    "href": "courses/2026-27-adecd-es/index.html#prácticas-con-software",
-    "title": "Investigación Operativa",
-    "section": "Prácticas con software",
-    "text": "Prácticas con software\nProblemas resueltos de principio a fin: el modelo, el código en R y en Python, la salida real y su interpretación. En los exámenes no se escribe código, pero sí hay que leer salidas como estas.\n\n 1  Plan de producción de una fábrica de cosmética Programación lineal: precios sombra, costes reducidos y hasta dónde vale un precio sombra.  R · Python   2  Seis meses de producción con inventario y horas extra Programación lineal con índices y datos en CSV: adelantar producción o pagar horas extra.  R · Python   3  Qué centros logísticos abrir Programación entera: costes fijos, relajación lineal y análisis de escenarios.  R · Python \n\nCómo se usan e instalación · Todo el código (ZIP)"
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/index.html#información-práctica",
-    "href": "courses/2026-27-adecd-es/index.html#información-práctica",
-    "title": "Investigación Operativa",
-    "section": "Información práctica",
-    "text": "Información práctica\n\n\nLas slidesSe abren en el navegador y funcionan sin conexión. Con M se abre el índice de slides; añadiendo ?print-pdf a la dirección se pueden imprimir en PDF.\n\n\nNotaciónSímbolos y convenciones que se usan en las slides y en los ejercicios: hoja de notación.\n\n\nSoftwareSolo herramientas gratuitas: R (ompr, lpSolve, highs) y Python (Pyomo con GLPK, HiGHS o CBC).\n\n\nBibliografíaHillier, F. S. y Lieberman, G. J. (2010). Introducción a la investigación de operaciones (9.ª ed.). McGraw-Hill.Birge, J. R. y Louveaux, F. (2011). Introduction to Stochastic Programming (2.ª ed.). Springer.\n\n\nLa guía docente oficial de la asignatura (evaluación, calendario, normativa) es la que publica CUNEF Universidad; esta página no la sustituye."
-  },
-  {
-    "objectID": "guia-estilo.html",
-    "href": "guia-estilo.html",
-    "title": "Guía de estilo del material",
-    "section": "",
-    "text": "Material interno · Para quien prepara el material\n\n\nPaleta, tipografía y gráficos comunes a slides, ejercicios, R, Python y JavaScript\n← Inicio\nPágina interna de referencia: recoge las decisiones de diseño para que todo el material tenga el mismo aspecto."
-  },
-  {
-    "objectID": "guia-estilo.html#paleta",
-    "href": "guia-estilo.html#paleta",
-    "title": "Guía de estilo del material",
-    "section": "Paleta",
-    "text": "Paleta\n\n\n\n\n\n\n\n\nUso\nColor\nCódigo\n\n\n\n\nTexto principal\n tinta\n#1f1d1a\n\n\nFondo\n papel (blanco roto)\n#fbfaf6\n\n\nTexto secundario, ejes\n gris\n#6b665e\n\n\nLíneas auxiliares\n gris claro\n#d6d1c6\n\n\nRegiones (región factible…)\n región\n#e6e0d2\n\n\nAcento: lo que se está mirando ahora\n óxido\n#b5401c\n\n\nFondo tenue del acento (columna o fila pivote)\n acento suave\n#f3e2d9\n\n\nSecundario, con moderación\n azul acero\n#1f6b9c\n\n\n\nEl acento se reserva para un solo papel: la variable que entra, la restricción activa, el óptimo, el paso actual. Si en una slide hay dos cosas en acento, sobra una. El acento y el secundario superan las comprobaciones de contraste y de daltonismo sobre el fondo del curso."
-  },
-  {
-    "objectID": "guia-estilo.html#tipografía",
-    "href": "guia-estilo.html#tipografía",
-    "title": "Guía de estilo del material",
-    "section": "Tipografía",
-    "text": "Tipografía\n\nSource Serif 4 para texto y títulos (el corte Display en los títulos grandes).\nSource Code Pro para código y salidas de software.\nFórmulas con KaTeX. Las dos familias y KaTeX están empaquetados en assets/, sin depender de internet."
-  },
-  {
-    "objectID": "guia-estilo.html#gráficos",
-    "href": "guia-estilo.html#gráficos",
-    "title": "Guía de estilo del material",
-    "section": "Gráficos",
-    "text": "Gráficos\nLíneas finas, etiquetas directas sobre las curvas en lugar de leyendas, ejes mínimos y sin rejilla. La misma figura en los tres lenguajes:\n\n\nJavaScript (interactivos y gráficos de las slides)\n\n\n\n\n\nPython (estilo/io_estilo.py + io.mplstyle)\n\n\nR (estilo/io_estilo.R, theme_io())\n\n\n\nLa versión de R necesita los paquetes systemfonts y ragg para usar Source Serif 4; sin ellos recurre a la serif del sistema."
-  },
-  {
-    "objectID": "guia-estilo.html#reglas-para-las-slides",
-    "href": "guia-estilo.html#reglas-para-las-slides",
-    "title": "Guía de estilo del material",
-    "section": "Reglas para las slides",
-    "text": "Reglas para las slides\n\nUna idea por slide, frases cortas. Nada de listas largas.\nSin callouts con barra lateral, degradados, sombras, tarjetas redondeadas ni emojis.\nExcepción (decisión del profesor): los contenidos formales llevan un diseño propio para distinguirlos a simple vista. Las definiciones van en un recuadro de borde fino con la etiqueta en el borde; los teoremas y propiedades, con fondo arena suave y etiqueta en azul acero; los algoritmos, con una banda oscura de cabecera, como el pseudocódigo. Las observaciones llevan solo la etiqueta.\nMotivación concreta al principio de cada sección; cierre de una o dos frases al final.\nLos ejemplos resueltos se revelan paso a paso con fragmentos.\nSlides de pizarra: enunciado en pantalla, marcado discretamente como «Pizarra»; la solución, en las notas del orador.\nSecciones y subsecciones numeradas (1.2, 1.2.3). Cada slide indica arriba en qué sección y subsección estamos, y la portada de cada sección muestra sus subsecciones.\nNi números de sesión ni fechas en las slides: van en las notas del orador."
+    "text": "Empezamos: del problema en palabras al modelo matemático."
   },
   {
     "objectID": "practicas/index.html",
