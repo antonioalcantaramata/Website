@@ -1183,36 +1183,36 @@
     "text": "About the material\n\n\nSlidesHTML presentations that run in any browser, also offline. Press M for the slide menu; add ?print-pdf to the address to print them.\n\n\nSoftwareOnly free tools: R (ompr, lpSolve, highs) and Python (Pyomo with GLPK, HiGHS or CBC). Every output shown comes from a real, reproducible run.\n\n\nSourcesExamples and exercises are original or adapted from the textbooks with new data. Textbook figures are redrawn and sources are cited.\n\n\n← Back to antonioalcantara.com"
   },
   {
-    "objectID": "cursos/2026-27-adecd-es/index.html",
-    "href": "cursos/2026-27-adecd-es/index.html",
+    "objectID": "courses/2026-27-adecd-es/index.html",
+    "href": "courses/2026-27-adecd-es/index.html",
     "title": "Investigación Operativa",
     "section": "",
     "text": "Curso 2026-27 · En español\n\n\nG253 · Doble Grado en ADE y Ciencia de Datos · CUNEF Universidad · Tercer curso, segundo semestre\nMaterial de clase de la asignatura: una presentación por tema, hojas de ejercicios con solución numérica y prácticas resueltas con software.\n← Todos los cursos"
   },
   {
-    "objectID": "cursos/2026-27-adecd-es/index.html#temas",
-    "href": "cursos/2026-27-adecd-es/index.html#temas",
+    "objectID": "courses/2026-27-adecd-es/index.html#temas",
+    "href": "courses/2026-27-adecd-es/index.html#temas",
     "title": "Investigación Operativa",
     "section": "Temas",
     "text": "Temas\n\n 1  Programación matemática determinista Formulación, método gráfico, Símplex, dualidad y sensibilidad, PL con software, transporte y asignación, programación entera.  Slides   2  Programación dinámica y optimización multiobjetivo Principio de Bellman, frontera de Pareto, ponderación y ε-restricción.  En preparación   3  Optimización bajo incertidumbre Programación estocástica de dos etapas, valor de la información, optimización robusta.  En preparación   4  Simulación estocástica y teoría de juegos Monte Carlo, simulación de eventos discretos, teoría de juegos clásica.  En preparación"
   },
   {
-    "objectID": "cursos/2026-27-adecd-es/index.html#hojas-de-ejercicios",
-    "href": "cursos/2026-27-adecd-es/index.html#hojas-de-ejercicios",
+    "objectID": "courses/2026-27-adecd-es/index.html#hojas-de-ejercicios",
+    "href": "courses/2026-27-adecd-es/index.html#hojas-de-ejercicios",
     "title": "Investigación Operativa",
     "section": "Hojas de ejercicios",
     "text": "Hojas de ejercicios\nUna hoja por tema, con muchos ejercicios ordenados de menos a más difíciles y la solución numérica de cada uno para comprobar el resultado. El desarrollo se trabaja en clase.\n\n 1  Hoja 1 · Programación matemática determinista 68 ejercicios en 8 secciones: formulación, método gráfico, Símplex, software, dualidad, sensibilidad, transporte y asignación, programación entera.  PDF   2 Hoja 2 · Programación dinámica y optimización multiobjetivo En preparación   3 Hoja 3 · Optimización bajo incertidumbre En preparación   4 Hoja 4 · Simulación estocástica y teoría de juegos En preparación"
   },
   {
-    "objectID": "cursos/2026-27-adecd-es/index.html#prácticas-con-software",
-    "href": "cursos/2026-27-adecd-es/index.html#prácticas-con-software",
+    "objectID": "courses/2026-27-adecd-es/index.html#prácticas-con-software",
+    "href": "courses/2026-27-adecd-es/index.html#prácticas-con-software",
     "title": "Investigación Operativa",
     "section": "Prácticas con software",
     "text": "Prácticas con software\nProblemas resueltos de principio a fin: el modelo, el código en R y en Python, la salida real y su interpretación. En los exámenes no se escribe código, pero sí hay que leer salidas como estas.\n\n 1  Plan de producción de una fábrica de cosmética Programación lineal: precios sombra, costes reducidos y hasta dónde vale un precio sombra.  R · Python   2  Seis meses de producción con inventario y horas extra Programación lineal con índices y datos en CSV: adelantar producción o pagar horas extra.  R · Python   3  Qué centros logísticos abrir Programación entera: costes fijos, relajación lineal y análisis de escenarios.  R · Python \n\nCómo se usan e instalación · Todo el código (ZIP)"
   },
   {
-    "objectID": "cursos/2026-27-adecd-es/index.html#información-práctica",
-    "href": "cursos/2026-27-adecd-es/index.html#información-práctica",
+    "objectID": "courses/2026-27-adecd-es/index.html#información-práctica",
+    "href": "courses/2026-27-adecd-es/index.html#información-práctica",
     "title": "Investigación Operativa",
     "section": "Información práctica",
     "text": "Información práctica\n\n\nLas slidesSe abren en el navegador y funcionan sin conexión. Con M se abre el índice de slides; añadiendo ?print-pdf a la dirección se pueden imprimir en PDF.\n\n\nNotaciónSímbolos y convenciones que se usan en las slides y en los ejercicios: hoja de notación.\n\n\nSoftwareSolo herramientas gratuitas: R (ompr, lpSolve, highs) y Python (Pyomo con GLPK, HiGHS o CBC).\n\n\nBibliografíaHillier, F. S. y Lieberman, G. J. (2010). Introducción a la investigación de operaciones (9.ª ed.). McGraw-Hill.Birge, J. R. y Louveaux, F. (2011). Introduction to Stochastic Programming (2.ª ed.). Springer.\n\n\nLa guía docente oficial de la asignatura (evaluación, calendario, normativa) es la que publica CUNEF Universidad; esta página no la sustituye."
