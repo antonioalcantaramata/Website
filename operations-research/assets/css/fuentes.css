@@ -1,0 +1,43 @@
+/* Fuentes empaquetadas en local (licencia SIL OFL 1.1; ver assets/fonts/LICENSE-*).
+   Dos familias: Source Serif 4 (texto y títulos; el corte Display para títulos grandes)
+   y Source Code Pro (código y salidas de software). */
+
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("../fonts/woff2/SourceSerif4-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: block;
+  src: url("../fonts/woff2/SourceSerif4-It.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: block;
+  src: url("../fonts/woff2/SourceSerif4-Semibold.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 600; font-display: block;
+  src: url("../fonts/woff2/SourceSerif4-SemiboldIt.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 700; font-display: block;
+  src: url("../fonts/woff2/SourceSerif4-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 700; font-display: block;
+  src: url("../fonts/woff2/SourceSerif4-BoldIt.woff2") format("woff2"); }
+
+@font-face { font-family: "Source Serif 4 Display"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("../fonts/woff2/SourceSerif4Display-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4 Display"; font-style: normal; font-weight: 600; font-display: block;
+  src: url("../fonts/woff2/SourceSerif4Display-Semibold.woff2") format("woff2"); }
+
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("../fonts/woff2/SourceCodePro-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-style: italic; font-weight: 400; font-display: block;
+  src: url("../fonts/woff2/SourceCodePro-It.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 600; font-display: block;
+  src: url("../fonts/woff2/SourceCodePro-Semibold.woff2") format("woff2"); }
+
+/* Paleta del curso como variables CSS: la usan las slides, la web y los interactivos JS. */
+:root {
+  --io-tinta: #1f1d1a;        /* texto principal, casi negro cálido */
+  --io-papel: #fbfaf6;        /* fondo, blanco roto */
+  --io-gris: #6b665e;         /* texto secundario, ejes */
+  --io-gris-claro: #d6d1c6;   /* líneas auxiliares */
+  --io-region: #e6e0d2;       /* relleno de regiones (factible, etc.) */
+  --io-acento: #b5401c;       /* lo que se está mirando ahora */
+  --io-acento-suave: #f3e2d9; /* fondo muy tenue para resaltar una columna o fila */
+  --io-secundario: #1f6b9c;   /* segundo elemento, con moderación */
+  --io-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --io-display: "Source Serif 4 Display", "Source Serif 4", Georgia, serif;
+  --io-mono: "Source Code Pro", Menlo, Consolas, monospace;
+}

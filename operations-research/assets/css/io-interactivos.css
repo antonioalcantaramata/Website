@@ -1,0 +1,289 @@
+/* Estilo de los gráficos (SVG) e interactivos del curso.
+   Líneas finas, etiquetas directas, ejes mínimos, sin rejilla.
+   El color de acento marca lo que se está mirando ahora. */
+
+/* ---------- Gráfico de PL ---------- */
+.io-plot {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--io-serif);
+  overflow: visible;
+}
+.io-plot text {
+  font-family: var(--io-serif);
+  font-size: 21px;
+  fill: var(--io-tinta);
+  paint-order: stroke;
+  stroke: var(--io-papel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.io-plot .ejes line { stroke: var(--io-gris); stroke-width: 1; }
+.io-plot .num-eje { fill: var(--io-gris); font-size: 17px; }
+.io-plot .etiqueta-eje { font-size: 23px; }
+.io-plot .region { fill: var(--io-region); stroke: none; }
+.io-plot .semiplano { fill: var(--io-secundario); fill-opacity: 0.12; stroke: none; }
+.io-plot .restriccion { stroke: var(--io-tinta); stroke-width: 1.6; }
+.io-plot .restriccion.mayor { stroke: var(--io-secundario); }
+.io-plot .restriccion.activa { stroke: var(--io-acento); stroke-width: 2.4; }
+.io-plot .etiqueta-restriccion { font-size: 21px; }
+.io-plot .etiqueta-restriccion.activa { fill: var(--io-acento); }
+.io-plot .iso { stroke: var(--io-gris); stroke-width: 1.4; stroke-dasharray: 6 5; }
+.io-plot .iso.acento { stroke: var(--io-acento); stroke-width: 2; }
+.io-plot .iso-tramo { stroke: var(--io-acento); stroke-width: 4; stroke-linecap: round; }
+.io-plot .etiqueta-iso { fill: var(--io-gris); font-size: 18px; }
+.io-plot .etiqueta-iso.acento { fill: var(--io-acento); }
+.io-plot .vertice { fill: var(--io-tinta); }
+.io-plot .etiqueta-vertice { font-size: 18px; fill: var(--io-gris); }
+.io-plot .optimo { fill: var(--io-acento); stroke: var(--io-papel); stroke-width: 2; }
+.io-plot .etiqueta-optimo { fill: var(--io-acento); font-weight: 600; }
+.io-plot .arista-optima { stroke: var(--io-acento); stroke-width: 5; stroke-linecap: round; }
+.io-plot .camino { stroke: var(--io-acento); stroke-width: 2.2; }
+.io-plot .punta { fill: var(--io-acento); }
+.io-plot .punto-camino { fill: var(--io-papel); stroke: var(--io-acento); stroke-width: 2; }
+.io-plot .punto { stroke-width: 2; }
+.io-plot .punto.factible { fill: var(--io-tinta); stroke: var(--io-tinta); }
+.io-plot .punto.no-factible { fill: var(--io-papel); stroke: var(--io-tinta); }
+.io-plot .etiqueta-punto { font-size: 20px; }
+
+/* Soluciones básicas (clic en una intersección) */
+.io-plot .basica { cursor: pointer; outline: none; }
+.io-plot .basica .objetivo-clic { fill: transparent; }
+.io-plot .basica .marca { stroke: var(--io-tinta); stroke-width: 2; }
+.io-plot .basica.factible .marca { fill: var(--io-tinta); }
+.io-plot .basica.no-factible .marca { fill: var(--io-papel); }
+.io-plot .basica:hover .marca, .io-plot .basica:focus .marca { stroke: var(--io-acento); }
+.io-plot .basica.elegida .marca { stroke: var(--io-acento); stroke-width: 3; }
+.io-plot .basica.factible.elegida .marca { fill: var(--io-acento); }
+
+/* Capas como fragmentos: aparecen sin desplazamiento */
+.reveal .slides section .io-plot .fragment { transition: opacity 0.25s ease; }
+
+/* ---------- Disposición de los interactivos ---------- */
+.io-int {
+  font-size: 0.7em;
+  line-height: 1.35;
+}
+.io-fila {
+  display: flex;
+  gap: 1.6em;
+  align-items: flex-start;
+}
+.io-grafico { flex: 0 0 52%; }
+.io-int .io-plot { max-height: 530px; }
+.io-grafico-pequeno { flex: 0 0 38%; }
+.io-panel { flex: 1 1 auto; min-width: 0; }
+.io-columna-tabla { flex: 1 1 auto; min-width: 0; }
+
+.io-titulo-grupo {
+  font-size: 0.82em;
+  color: var(--io-gris);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0.9em 0 0.3em 0;
+}
+.io-titulo-grupo:first-child { margin-top: 0; }
+
+.io-deslizador {
+  display: grid;
+  grid-template-columns: 7.5em 1fr 3em;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0.15em 0;
+}
+.io-deslizador .io-etiqueta { white-space: nowrap; }
+.io-etiqueta-texto { color: var(--io-gris); font-size: 0.9em; }
+.io-valor {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.io-int input[type="range"] {
+  width: 100%;
+  accent-color: var(--io-tinta);
+  margin: 0;
+}
+.io-casilla {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 0.6em;
+  cursor: pointer;
+}
+.io-casilla input { accent-color: var(--io-acento); width: 1.05em; height: 1.05em; margin: 0; }
+.io-selector { display: inline-flex; align-items: center; gap: 0.5em; }
+.io-selector select {
+  font-family: var(--io-serif);
+  font-size: 1em;
+  color: var(--io-tinta);
+  background: var(--io-papel);
+  border: 1px solid var(--io-gris-claro);
+  padding: 0.1em 0.3em;
+}
+
+.io-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 2.2em;
+  align-items: center;
+  margin-bottom: 0.6em;
+}
+.io-controles .io-deslizador { grid-template-columns: 2em 9em 2em; }
+
+.io-salida { margin-top: 0.8em; min-height: 3.2em; }
+.io-salida p { margin: 0 0 0.35em 0; }
+.io-salida .destacado { color: var(--io-acento); }
+.io-nota { color: var(--io-gris); font-size: 0.85em; margin-top: 0.6em; }
+
+.io-botones {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  margin-top: 0.6em;
+}
+.io-boton {
+  font-family: var(--io-serif);
+  font-size: 1em;
+  color: var(--io-tinta);
+  background: transparent;
+  border: 1px solid var(--io-tinta);
+  border-radius: 2px;
+  padding: 0.25em 0.9em;
+  cursor: pointer;
+}
+.io-boton:hover { background: var(--io-region); }
+.io-boton.principal { background: var(--io-tinta); color: var(--io-papel); }
+.io-boton.principal:hover { background: #3a3732; }
+.io-contador { color: var(--io-gris); margin-left: 0.6em; font-variant-numeric: tabular-nums; }
+
+/* ---------- Tablas dentro de los interactivos ---------- */
+.reveal .io-int table, .io-int table {
+  border-collapse: collapse;
+  font-size: 1em;
+  margin: 0;
+}
+.reveal .io-int table td, .reveal .io-int table th { padding: 0.22em 0.7em; border: none; }
+
+.io-tabla-simplex th, .io-tabla-simplex td { text-align: center; min-width: 2.7em; }
+.reveal .io-tabla-simplex thead th { border-top: 1.5px solid var(--io-tinta); border-bottom: 1px solid var(--io-tinta); font-weight: 400; }
+.reveal .io-tabla-simplex tbody tr:last-child td { border-bottom: 1.5px solid var(--io-tinta); }
+.reveal .io-tabla-simplex tr.fila-z td { border-bottom: 1px solid var(--io-gris-claro); }
+.io-tabla-simplex td.nombre, .io-tabla-simplex th:first-child { text-align: left; color: var(--io-gris); }
+.reveal .io-tabla-simplex .ld { border-left: 1px solid var(--io-gris-claro); }
+.io-tabla-simplex .coc { color: var(--io-gris); min-width: 6.5em; }
+.io-tabla-simplex .col-entra { background: var(--io-acento-suave); color: var(--io-acento); }
+.io-tabla-simplex tr.fila-sale td { background: var(--io-acento-suave); }
+.io-tabla-simplex tr.fila-sale td.coc { color: var(--io-acento); }
+.io-tabla-simplex td.pivote { outline: 2px solid var(--io-acento); outline-offset: -3px; font-weight: 600; }
+
+.io-tabla-basica table td:first-child { color: var(--io-gris); }
+.io-tabla-basica table td:nth-child(2) { text-align: right; min-width: 4em; font-variant-numeric: tabular-nums; }
+.io-tabla-basica table td:nth-child(3) { color: var(--io-gris); font-size: 0.9em; }
+.io-tabla-basica tr.no-basica td:nth-child(2) { color: var(--io-gris); }
+.io-tabla-basica tr.negativa td:nth-child(2) { color: var(--io-acento); font-weight: 600; }
+.reveal .io-tabla-basica table { border-top: 1.5px solid var(--io-tinta); border-bottom: 1.5px solid var(--io-tinta); }
+.io-tabla-basica p { margin-top: 0.5em; }
+
+/* Gráfico estático en una slide: ocupa la altura disponible */
+.grafico-lp { width: 100%; }
+.grafico-lp .io-plot { max-height: 560px; }
+
+@media print {
+  .io-botones, .io-controles select { display: none; }
+}
+
+/* ---------- Dualidad y sensibilidad ---------- */
+.io-plot .curva { fill: none; stroke: var(--io-tinta); stroke-width: 1.8; }
+.io-plot .curva-rango { fill: none; stroke: var(--io-acento); stroke-width: 4.5; stroke-linecap: round; }
+.io-plot .guia { stroke: var(--io-gris); stroke-width: 1; stroke-dasharray: 4 4; }
+.io-plot .eje-dual { stroke: var(--io-gris); stroke-width: 1; }
+.io-grafico-medio { flex: 0 0 47%; }
+.io-panel-izq { flex: 0 0 44%; }
+.io-recta-dual { margin-top: 0.4em; }
+.reveal .io-tabla-dual td { padding: 0.15em 0.6em; }
+.io-tabla-dual td:last-child { color: var(--io-gris); font-size: 0.9em; }
+.io-tabla-dual tr.falla td { color: var(--io-acento); }
+.io-selector-botones { display: flex; align-items: center; gap: 0.45em; flex-wrap: wrap; }
+.io-boton-param { padding: 0.15em 0.7em; }
+.io-boton-param.activo { background: var(--io-tinta); color: var(--io-papel); }
+.io-zona-deslizador { min-width: 22em; }
+.io-zona-deslizador .io-deslizador { grid-template-columns: 2.2em 14em 3em; }
+
+/* ---------- Tablas de transporte y de asignación (HTML generado) ---------- */
+.reveal table.tabla-transporte, .reveal table.tabla-asignacion {
+  border-collapse: collapse;
+  font-size: 0.8em;
+  margin: 0.3em 0 0.6em 0;
+  border: none;
+}
+.reveal .tabla-transporte th, .reveal .tabla-asignacion th {
+  font-weight: 400; color: var(--io-gris); border: none; padding: 0.2em 0.6em; text-align: center;
+}
+.reveal .tabla-transporte thead th, .reveal .tabla-asignacion thead th { border-top: none; border-bottom: none; }
+.reveal .tabla-transporte td.celda {
+  position: relative; width: 3.6em; height: 2.15em; padding: 0.15em 0.3em;
+  border: 1px solid var(--io-gris-claro); text-align: center; vertical-align: middle;
+}
+.tabla-transporte .coste {
+  position: absolute; top: 0.12em; right: 0.3em; font-size: 0.62em; color: var(--io-gris);
+}
+.tabla-transporte .asig { font-weight: 600; }
+.tabla-transporte .reducido { font-size: 0.78em; color: var(--io-gris); }
+.tabla-transporte .reducido.negativo { color: var(--io-acento); font-weight: 600; }
+.tabla-transporte .signo {
+  position: absolute; bottom: 0.1em; left: 0.3em; font-size: 0.62em; color: var(--io-acento); font-weight: 600;
+}
+.reveal .tabla-transporte td.margen { color: var(--io-gris); border: none; text-align: center; padding: 0.2em 0.7em; }
+.reveal .tabla-transporte td.potencial, .reveal .tabla-asignacion td.potencial {
+  color: var(--io-secundario); border: none; text-align: center; padding: 0.2em 0.7em; font-weight: 600;
+}
+.reveal .tabla-transporte tr.fila-demanda td, .reveal .tabla-transporte tr.fila-potencial td { border: none; }
+.reveal .tabla-transporte .potencial.resalta, .reveal .tabla-transporte .potencial.resalta.visible { color: var(--io-acento); }
+.reveal .slides section .fragment.resalta-celda { opacity: 1; visibility: inherit; }
+.reveal .slides section .fragment.resalta-celda.visible { background: var(--io-acento-suave); }
+
+.reveal .tabla-asignacion td {
+  width: 2.8em; height: 1.9em; text-align: center; border: 1px solid var(--io-gris-claro); padding: 0.1em 0.3em;
+}
+.reveal .tabla-asignacion td.cero { font-weight: 600; }
+.reveal .tabla-asignacion td.cub-f {
+  background-image: linear-gradient(to bottom, transparent calc(50% - 1.5px), var(--io-acento) calc(50% - 1.5px), var(--io-acento) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+.reveal .tabla-asignacion td.cub-c {
+  background-image: linear-gradient(to right, transparent calc(50% - 1.5px), var(--io-acento) calc(50% - 1.5px), var(--io-acento) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+.reveal .tabla-asignacion td.cub-f.cub-c {
+  background-image:
+    linear-gradient(to bottom, transparent calc(50% - 1.5px), var(--io-acento) calc(50% - 1.5px), var(--io-acento) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(to right, transparent calc(50% - 1.5px), var(--io-acento) calc(50% - 1.5px), var(--io-acento) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+.reveal .tabla-asignacion td.asignada { outline: 2px solid var(--io-acento); outline-offset: -4px; color: var(--io-acento); font-weight: 600; }
+.reveal .tabla-asignacion tr.fila-potencial td { border: none; }
+
+/* ---------- Diagramas de red ---------- */
+.io-plot .arco { stroke: var(--io-gris-claro); stroke-width: 1.2; }
+.io-plot .arco.flujo { stroke: var(--io-tinta); stroke-width: 2.2; }
+.io-plot .nodo { fill: var(--io-papel); stroke: var(--io-tinta); stroke-width: 1.6; }
+.io-plot .etiqueta-arco { font-size: 16px; }
+.io-plot .etiqueta-nodo { font-size: 19px; }
+.io-plot .dato-nodo { font-size: 16px; fill: var(--io-gris); }
+
+/* ---------- Árbol de branch and bound ---------- */
+.io-plot .arista-arbol { stroke: var(--io-gris); stroke-width: 1.3; }
+.io-plot .etiqueta-rama { font-size: 15px; fill: var(--io-gris); }
+.io-plot .nodo-bb { fill: var(--io-papel); stroke: var(--io-tinta); stroke-width: 1.6; }
+.io-plot .nodo-bb.abierto { stroke-dasharray: 3 3; stroke: var(--io-gris); }
+.io-plot .nodo-bb.entera { fill: var(--io-region); }
+.io-plot .nodo-bb.cota, .io-plot .nodo-bb.infactible { stroke: var(--io-gris-claro); }
+.io-plot .nodo-bb.incumbente { stroke-width: 3; }
+.io-plot .nodo-bb.actual { stroke: var(--io-acento); stroke-width: 3; }
+.io-plot .num-nodo { font-size: 17px; }
+.io-plot .dato-nodo-bb { font-size: 15px; fill: var(--io-tinta); }
+.io-plot .estado-nodo-bb { font-size: 14px; fill: var(--io-gris); font-style: italic; }
+.io-plot .entero { fill: var(--io-gris-claro); }
+.io-plot .entero.factible { fill: var(--io-tinta); }
+.io-plot .incumbente-punto { fill: none; stroke: var(--io-tinta); stroke-width: 2; }
+.io-arbol { min-height: 240px; }
+.io-arbol svg { max-height: 470px; }
+.io-columna-bb { flex: 0 0 40%; }
+.io-salida-bb { font-size: 0.85em; margin-top: 0.2em; }

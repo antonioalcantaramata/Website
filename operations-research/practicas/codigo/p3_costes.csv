@@ -1,0 +1,51 @@
+centro,zona,coste
+Madrid,Madrid,1.0
+Madrid,Barcelona,13.6
+Madrid,Valencia,8.6
+Madrid,Sevilla,10.8
+Madrid,Zaragoza,7.8
+Madrid,Bilbao,9.1
+Madrid,Málaga,11.4
+Madrid,Valladolid,5.0
+Madrid,A Coruña,13.7
+Madrid,Murcia,9.7
+Zaragoza,Madrid,7.8
+Zaragoza,Barcelona,7.4
+Zaragoza,Valencia,7.2
+Zaragoza,Sevilla,17.1
+Zaragoza,Zaragoza,1.0
+Zaragoza,Bilbao,7.1
+Zaragoza,Málaga,16.7
+Zaragoza,Valladolid,9.0
+Zaragoza,A Coruña,17.1
+Zaragoza,Murcia,11.2
+Valencia,Madrid,8.6
+Valencia,Barcelona,8.6
+Valencia,Valencia,1.0
+Valencia,Sevilla,14.5
+Valencia,Zaragoza,7.2
+Valencia,Bilbao,12.8
+Valencia,Málaga,12.7
+Valencia,Valladolid,12.0
+Valencia,A Coruña,20.9
+Valencia,Murcia,5.4
+Sevilla,Madrid,10.8
+Sevilla,Barcelona,21.7
+Sevilla,Valencia,14.5
+Sevilla,Sevilla,1.0
+Sevilla,Zaragoza,17.1
+Sevilla,Bilbao,18.5
+Sevilla,Málaga,4.9
+Sevilla,Valladolid,13.1
+Sevilla,A Coruña,18.4
+Sevilla,Murcia,11.8
+Valladolid,Madrid,5.0
+Valladolid,Barcelona,15.4
+Valladolid,Valencia,12.0
+Valladolid,Sevilla,13.1
+Valladolid,Zaragoza,9.0
+Valladolid,Bilbao,6.8
+Valladolid,Málaga,14.7
+Valladolid,Valladolid,1.0
+Valladolid,A Coruña,9.9
+Valladolid,Murcia,13.7

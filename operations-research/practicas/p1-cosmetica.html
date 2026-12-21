@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Práctica 1 · Plan de producción de una fábrica de cosmética – Operations Research · Antonio Alcántara Mata</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto-sin-modulos.js" defer></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-072b4c21faaaf3c4a62210ce25f44ec7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6f42627e65fee73fe71bedbfd08f4bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../assets/css/fuentes.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Operations Research · Antonio Alcántara Mata</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-courses" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Courses</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-courses">    
+        <li>
+    <a class="dropdown-item" href="../cursos/2026-27-adecd-es/index.html">
+ <span class="dropdown-text">Investigación Operativa · 2026–27 · CUNEF (in Spanish)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.antonioalcantara.com/"> 
+<span class="menu-text">antonioalcantara.com</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#el-problema" id="toc-el-problema" class="nav-link active" data-scroll-target="#el-problema">El problema</a></li>
+  <li><a href="#el-modelo" id="toc-el-modelo" class="nav-link" data-scroll-target="#el-modelo">El modelo</a></li>
+  <li><a href="#el-código" id="toc-el-código" class="nav-link" data-scroll-target="#el-código">El código</a></li>
+  <li><a href="#la-ejecución" id="toc-la-ejecución" class="nav-link" data-scroll-target="#la-ejecución">La ejecución</a></li>
+  <li><a href="#la-interpretación" id="toc-la-interpretación" class="nav-link" data-scroll-target="#la-interpretación">La interpretación</a></li>
+  <li><a href="#para-practicar" id="toc-para-practicar" class="nav-link" data-scroll-target="#para-practicar">Para practicar</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div class="column-screen page-columns portal-hero portal-hero-pagina page-full">
+<div class="column-body">
+<p><span class="portal-etiqueta">Práctica 1 · Programación lineal · R y Python</span></p>
+<section id="plan-de-producción-de-una-fábrica-de-cosmética" class="level1 unnumbered unlisted">
+<h1 class="unnumbered unlisted">Plan de producción de una fábrica de cosmética</h1>
+<p><span class="portal-autor">Precios sombra, costes reducidos y su rango de validez</span></p>
+<p><a href="../practicas/index.html" class="volver-hero">← Prácticas con software</a></p>
+</section>
+</div>
+</div>
+<section id="el-problema" class="level2">
+<h2 class="anchored" data-anchor-id="el-problema">El problema</h2>
+<p>Una pequeña fábrica de cosmética natural elabora cuatro productos: <strong>crema</strong>, <strong>gel</strong>, <strong>champú</strong> y <strong>jabón</strong>. Cada semana decide cuántas cajas fabricar de cada uno. El beneficio por caja ya descuenta los ingredientes y la mano de obra, pagados a su precio actual.</p>
+<p>Cada caja pasa por la mezcladora y por la línea de envasado, y lleva aceite esencial, que llega en un pedido semanal fijo:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Crema</th>
+<th style="text-align: right;">Gel</th>
+<th style="text-align: right;">Champú</th>
+<th style="text-align: right;">Jabón</th>
+<th style="text-align: right;">Disponible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Beneficio (€/caja)</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td>Mezclado (h/caja)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">0,5</td>
+<td style="text-align: right;">340 h</td>
+</tr>
+<tr class="odd">
+<td>Envasado (h/caja)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">200 h</td>
+</tr>
+<tr class="even">
+<td>Aceite esencial (l/caja)</td>
+<td style="text-align: right;">0,5</td>
+<td style="text-align: right;">0,2</td>
+<td style="text-align: right;">0,3</td>
+<td style="text-align: right;">0,4</td>
+<td style="text-align: right;">65 l</td>
+</tr>
+</tbody>
+</table>
+<p>Además, la crema no vende más de <strong>90 cajas</strong> a la semana y hay un contrato con un hotel que obliga a servir <strong>al menos 40 cajas de champú</strong>.</p>
+<p>La dirección quiere saber qué fabricar y tiene tres preguntas más:</p>
+<ul>
+<li>¿Merece la pena comprar más aceite o más horas de envasado? ¿A qué precio como máximo?</li>
+<li>¿Cuánto le cuesta el contrato del champú?</li>
+<li>¿Por qué no sale el jabón? ¿Qué tendría que pasar para que se fabricara?</li>
+</ul>
+<p><em>Datos ficticios.</em></p>
+</section>
+<section id="el-modelo" class="level2">
+<h2 class="anchored" data-anchor-id="el-modelo">El modelo</h2>
+<p><strong>Índices.</strong> Productos <span class="math inline">j = 1, \dots, 4</span> (crema, gel, champú, jabón) y recursos <span class="math inline">i = 1, 2, 3</span> (mezclado, envasado, aceite).</p>
+<p><strong>Datos.</strong> Beneficio <span class="math inline">c_j</span>, consumo <span class="math inline">a_{ij}</span> del recurso <span class="math inline">i</span> por caja de <span class="math inline">j</span>, disponibilidad <span class="math inline">b_i</span>.</p>
+<p><strong>Variables.</strong> <span class="math inline">x_j \ge 0</span>: cajas del producto <span class="math inline">j</span> que se fabrican en la semana.</p>
+<p><span class="math display">
+\begin{aligned}
+\max\ &amp; Z = 40x_1 + 22x_2 + 26x_3 + 18x_4 \\
+\text{s.a. } &amp; 2x_1 + x_2 + 1{,}5x_3 + 0{,}5x_4 \le 340 &amp;&amp; \text{(mezclado)}\\
+&amp; x_1 + x_2 + x_3 + x_4 \le 200 &amp;&amp; \text{(envasado)}\\
+&amp; 0{,}5x_1 + 0{,}2x_2 + 0{,}3x_3 + 0{,}4x_4 \le 65 &amp;&amp; \text{(aceite)}\\
+&amp; x_1 \le 90 &amp;&amp; \text{(demanda de crema)}\\
+&amp; x_3 \ge 40 &amp;&amp; \text{(contrato de champú)}\\
+&amp; \mathbf{x} \ge \mathbf{0}
+\end{aligned}
+</span></p>
+<p>Las tres primeras restricciones son <span class="math inline">\sum_j a_{ij} x_j \le b_i</span>; en el código se escriben así, con un índice, y no una a una.</p>
+</section>
+<section id="el-código" class="level2">
+<h2 class="anchored" data-anchor-id="el-código">El código</h2>
+<p>Los dos programas hacen lo mismo:</p>
+<ol type="1">
+<li>Construyen y resuelven el modelo dentro de una función <code>resolver()</code>, que recibe los recursos disponibles. Así se puede volver a resolver con otros datos sin repetir código.</li>
+<li>Imprimen el plan con los <strong>costes reducidos</strong> y cada restricción con su <strong>dual</strong>.</li>
+<li>Vuelven a resolver con distintas cantidades de aceite, para ver hasta dónde vale su precio sombra.</li>
+</ol>
+<p>Para obtener los duales y los costes reducidos se usa GLPK. En R los dan <code>get_row_duals()</code> y <code>get_column_duals()</code>. En Pyomo hay que declarar antes los sufijos <code>dual</code> y <code>rc</code>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>ompr</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (Pyomo)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Práctica 1 · Plan de producción de una fábrica de cosmética natural (PL)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Investigación Operativa (G253) · CUNEF Universidad · Datos ficticios.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Paquetes: ompr, ompr.roi, ROI.plugin.glpk</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ompr); <span class="fu">library</span>(ompr.roi); <span class="fu">library</span>(ROI.plugin.glpk)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Datos ---------------------------------------------------------------</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>productos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"crema"</span>, <span class="st">"gel"</span>, <span class="st">"champu"</span>, <span class="st">"jabon"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(productos)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>beneficio <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">22</span>, <span class="dv">26</span>, <span class="dv">18</span>)                 <span class="co"># € por caja</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>recursos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"mezclado"</span>, <span class="st">"envasado"</span>, <span class="st">"aceite"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>uso <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">mezclado =</span> <span class="fu">c</span>(<span class="fl">2.0</span>, <span class="fl">1.0</span>, <span class="fl">1.5</span>, <span class="fl">0.5</span>),  <span class="co"># h por caja</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>             <span class="at">envasado =</span> <span class="fu">c</span>(<span class="fl">1.0</span>, <span class="fl">1.0</span>, <span class="fl">1.0</span>, <span class="fl">1.0</span>),  <span class="co"># h por caja</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">aceite   =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span>))  <span class="co"># litros por caja</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>disponible <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">mezclado =</span> <span class="dv">340</span>, <span class="at">envasado =</span> <span class="dv">200</span>, <span class="at">aceite =</span> <span class="dv">65</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>demanda_crema <span class="ot">&lt;-</span> <span class="dv">90</span>                            <span class="co"># cajas, como mucho</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>contrato_champu <span class="ot">&lt;-</span> <span class="dv">40</span>                          <span class="co"># cajas, como mínimo</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Modelo (en una función, para poder cambiar los datos) ---------------</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>resolver <span class="ot">&lt;-</span> <span class="cf">function</span>(disponible) {</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">MIPModel</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_variable</span>(x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>n, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">set_objective</span>(<span class="fu">sum_over</span>(beneficio[j] <span class="sc">*</span> x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>n), <span class="st">"max"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_constraint</span>(<span class="fu">sum_over</span>(uso[i, j] <span class="sc">*</span> x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>n) <span class="sc">&lt;=</span> disponible[i],</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>                   <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(recursos)) <span class="sc">|&gt;</span>               <span class="co"># filas 1-3</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_constraint</span>(x[<span class="dv">1</span>] <span class="sc">&lt;=</span> demanda_crema) <span class="sc">|&gt;</span>                <span class="co"># fila 4</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_constraint</span>(x[<span class="dv">3</span>] <span class="sc">&gt;=</span> contrato_champu) <span class="sc">|&gt;</span>              <span class="co"># fila 5</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">solve_model</span>(<span class="fu">with_ROI</span>(<span class="at">solver =</span> <span class="st">"glpk"</span>))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">resolver</span>(disponible)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Resultados ----------------------------------------------------------</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Estado:"</span>, <span class="fu">solver_status</span>(res), <span class="st">"  Z* ="</span>, <span class="fu">objective_value</span>(res), <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">&lt;-</span> <span class="fu">get_solution</span>(res, x[j])</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">producto =</span> productos, <span class="at">cajas =</span> <span class="fu">unname</span>(plan<span class="sc">$</span>value),</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>           <span class="at">coste_reducido =</span> <span class="fu">unname</span>(<span class="fu">get_column_duals</span>(res))) <span class="sc">|&gt;</span> <span class="fu">print</span>()</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>filas <span class="ot">&lt;-</span> <span class="fu">c</span>(recursos, <span class="st">"demanda_crema"</span>, <span class="st">"contrato_champu"</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>usado <span class="ot">&lt;-</span> <span class="fu">c</span>(uso <span class="sc">%*%</span> plan<span class="sc">$</span>value, plan<span class="sc">$</span>value[<span class="dv">1</span>], plan<span class="sc">$</span>value[<span class="dv">3</span>])</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>lado_derecho <span class="ot">&lt;-</span> <span class="fu">c</span>(disponible, demanda_crema, contrato_champu)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">restriccion =</span> filas, <span class="at">usado =</span> usado, <span class="at">lado_derecho =</span> <span class="fu">unname</span>(lado_derecho),</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>           <span class="at">dual =</span> <span class="fu">get_row_duals</span>(res)) <span class="sc">|&gt;</span> <span class="fu">print</span>()</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- ¿Hasta dónde vale el precio sombra del aceite? -----------------------</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="co"># Se vuelve a resolver con distintos litros de aceite disponibles.</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>litros <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">45</span>, <span class="dv">95</span>, <span class="at">by =</span> <span class="dv">5</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>param <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(litros, <span class="cf">function</span>(b) {</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">resolver</span>(<span class="fu">replace</span>(disponible, <span class="st">"aceite"</span>, b))</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">aceite =</span> b, <span class="at">Z =</span> <span class="fu">objective_value</span>(r), <span class="at">dual_aceite =</span> <span class="fu">get_row_duals</span>(r)[<span class="dv">3</span>])</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">as.data.frame</span>(param), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Práctica 1 · Plan de producción de una fábrica de cosmética natural (PL)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Investigación Operativa (G253) · CUNEF Universidad · Datos ficticios.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Paquetes: pyomo; solver GLPK (glpsol en el PATH)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pyomo.environ <span class="im">as</span> pyo</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Datos ---------------------------------------------------------------</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> [<span class="st">"crema"</span>, <span class="st">"gel"</span>, <span class="st">"champu"</span>, <span class="st">"jabon"</span>]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>beneficio <span class="op">=</span> {<span class="st">"crema"</span>: <span class="dv">40</span>, <span class="st">"gel"</span>: <span class="dv">22</span>, <span class="st">"champu"</span>: <span class="dv">26</span>, <span class="st">"jabon"</span>: <span class="dv">18</span>}       <span class="co"># € por caja</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> [<span class="st">"mezclado"</span>, <span class="st">"envasado"</span>, <span class="st">"aceite"</span>]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>uso <span class="op">=</span> {<span class="st">"mezclado"</span>: {<span class="st">"crema"</span>: <span class="fl">2.0</span>, <span class="st">"gel"</span>: <span class="fl">1.0</span>, <span class="st">"champu"</span>: <span class="fl">1.5</span>, <span class="st">"jabon"</span>: <span class="fl">0.5</span>},  <span class="co"># h por caja</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>       <span class="st">"envasado"</span>: {<span class="st">"crema"</span>: <span class="fl">1.0</span>, <span class="st">"gel"</span>: <span class="fl">1.0</span>, <span class="st">"champu"</span>: <span class="fl">1.0</span>, <span class="st">"jabon"</span>: <span class="fl">1.0</span>},  <span class="co"># h por caja</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>       <span class="st">"aceite"</span>:   {<span class="st">"crema"</span>: <span class="fl">0.5</span>, <span class="st">"gel"</span>: <span class="fl">0.2</span>, <span class="st">"champu"</span>: <span class="fl">0.3</span>, <span class="st">"jabon"</span>: <span class="fl">0.4</span>}}  <span class="co"># litros por caja</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>disponible <span class="op">=</span> {<span class="st">"mezclado"</span>: <span class="dv">340</span>, <span class="st">"envasado"</span>: <span class="dv">200</span>, <span class="st">"aceite"</span>: <span class="dv">65</span>}</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>demanda_crema <span class="op">=</span> <span class="dv">90</span>          <span class="co"># cajas, como mucho</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>contrato_champu <span class="op">=</span> <span class="dv">40</span>        <span class="co"># cajas, como mínimo</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Modelo (en una función, para poder cambiar los datos) ---------------</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> resolver(disponible):</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> pyo.ConcreteModel()</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    m.x <span class="op">=</span> pyo.Var(P, within<span class="op">=</span>pyo.NonNegativeReals)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    m.z <span class="op">=</span> pyo.Objective(expr<span class="op">=</span><span class="bu">sum</span>(beneficio[j] <span class="op">*</span> m.x[j] <span class="cf">for</span> j <span class="kw">in</span> P), sense<span class="op">=</span>pyo.maximize)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    m.recurso <span class="op">=</span> pyo.Constraint(</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        R, rule<span class="op">=</span><span class="kw">lambda</span> m, i: <span class="bu">sum</span>(uso[i][j] <span class="op">*</span> m.x[j] <span class="cf">for</span> j <span class="kw">in</span> P) <span class="op">&lt;=</span> disponible[i])</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    m.demanda_crema <span class="op">=</span> pyo.Constraint(expr<span class="op">=</span>m.x[<span class="st">"crema"</span>] <span class="op">&lt;=</span> demanda_crema)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    m.contrato_champu <span class="op">=</span> pyo.Constraint(expr<span class="op">=</span>m.x[<span class="st">"champu"</span>] <span class="op">&gt;=</span> contrato_champu)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    m.dual <span class="op">=</span> pyo.Suffix(direction<span class="op">=</span>pyo.Suffix.IMPORT)   <span class="co"># duales de las restricciones</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    m.rc <span class="op">=</span> pyo.Suffix(direction<span class="op">=</span>pyo.Suffix.IMPORT)     <span class="co"># costes reducidos</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> pyo.SolverFactory(<span class="st">"glpk"</span>).solve(m)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> m, res</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>m, res <span class="op">=</span> resolver(disponible)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Resultados ----------------------------------------------------------</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Estado:"</span>, res.solver.termination_condition, <span class="st">"  Z* ="</span>, pyo.value(m.z), <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'producto'</span><span class="sc">:10s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'cajas'</span><span class="sc">:&gt;8s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'coste_reducido'</span><span class="sc">:&gt;15s}</span><span class="ss">"</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> P:</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>j<span class="sc">:10s}</span><span class="ss"> </span><span class="sc">{</span>pyo<span class="sc">.</span>value(m.x[j])<span class="sc">:8.2f}</span><span class="ss"> </span><span class="sc">{</span>m<span class="sc">.</span>rc[m.x[j]]<span class="sc">:15.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span><span class="st">'restriccion'</span><span class="sc">:16s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'usado'</span><span class="sc">:&gt;8s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'lado_derecho'</span><span class="sc">:&gt;13s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'dual'</span><span class="sc">:&gt;7s}</span><span class="ss">"</span>)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>filas <span class="op">=</span> [(i, m.recurso[i], disponible[i]) <span class="cf">for</span> i <span class="kw">in</span> R] <span class="op">+</span> [</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"demanda_crema"</span>, m.demanda_crema, demanda_crema),</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"contrato_champu"</span>, m.contrato_champu, contrato_champu)]</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nombre, restr, ld <span class="kw">in</span> filas:</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nombre<span class="sc">:16s}</span><span class="ss"> </span><span class="sc">{</span>pyo<span class="sc">.</span>value(restr.body)<span class="sc">:8.2f}</span><span class="ss"> </span><span class="sc">{</span>ld<span class="sc">:13.2f}</span><span class="ss"> </span><span class="sc">{</span>m<span class="sc">.</span>dual[restr]<span class="sc">:7.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- ¿Hasta dónde vale el precio sombra del aceite? -----------------------</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="co"># Se vuelve a resolver con distintos litros de aceite disponibles.</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span><span class="st">'aceite'</span><span class="sc">:&gt;7s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Z'</span><span class="sc">:&gt;9s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'dual_aceite'</span><span class="sc">:&gt;12s}</span><span class="ss">"</span>)</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">45</span>, <span class="dv">100</span>, <span class="dv">5</span>):</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    mb, _ <span class="op">=</span> resolver({<span class="op">**</span>disponible, <span class="st">"aceite"</span>: b})</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>b<span class="sc">:7d}</span><span class="ss"> </span><span class="sc">{</span>pyo<span class="sc">.</span>value(mb.z)<span class="sc">:9.2f}</span><span class="ss"> </span><span class="sc">{</span>mb<span class="sc">.</span>dual[mb.recurso[<span class="st">'aceite'</span>]]<span class="sc">:12.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>Descargar: <a href="codigo/p1_cosmetica.R">p1_cosmetica.R</a> · <a href="codigo/p1_cosmetica.py">p1_cosmetica.py</a></p>
+</section>
+<section id="la-ejecución" class="level2">
+<h2 class="anchored" data-anchor-id="la-ejecución">La ejecución</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Salida de R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Salida de Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<pre class="salida"><code>Estado: success   Z* = 5820 
+
+  producto cajas coste_reducido
+1    crema    70              0
+2      gel    90              0
+3   champu    40              0
+4    jabon     0            -16
+
+      restriccion usado lado_derecho dual
+1        mezclado   290          340    0
+2        envasado   200          200   10
+3          aceite    65           65   60
+4   demanda_crema    70           90    0
+5 contrato_champu    40           40   -2
+
+ aceite    Z dual_aceite
+     45 4620          60
+     50 4920          60
+     55 5220          60
+     60 5520          60
+     65 5820          60
+     70 6120          60
+     75 6340          40
+     80 6420           0
+     85 6420           0
+     90 6420           0
+     95 6420           0
+</code></pre>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<pre class="salida"><code>Estado: optimal   Z* = 5820.0 
+
+producto      cajas  coste_reducido
+crema         70.00            0.00
+gel           90.00            0.00
+champu        40.00            0.00
+jabon          0.00          -16.00
+
+restriccion         usado  lado_derecho    dual
+mezclado           290.00        340.00    0.00
+envasado           200.00        200.00   10.00
+aceite              65.00         65.00   60.00
+demanda_crema       70.00         90.00    0.00
+contrato_champu     40.00         40.00   -2.00
+
+ aceite         Z  dual_aceite
+     45   4620.00        60.00
+     50   4920.00        60.00
+     55   5220.00        60.00
+     60   5520.00        60.00
+     65   5820.00        60.00
+     70   6120.00        60.00
+     75   6340.00        40.00
+     80   6420.00         0.00
+     85   6420.00         0.00
+     90   6420.00         0.00
+     95   6420.00         0.00
+</code></pre>
+</div>
+</div>
+</div>
+<p>Las dos salidas dan los mismos números. Solo cambia cómo nombra cada paquete el estado: <code>success</code> en <code>ompr</code> y <code>optimal</code> en Pyomo.</p>
+</section>
+<section id="la-interpretación" class="level2">
+<h2 class="anchored" data-anchor-id="la-interpretación">La interpretación</h2>
+<p><strong>¿Qué se fabrica?</strong> 70 cajas de crema, 90 de gel, 40 de champú y ninguna de jabón, con un beneficio de <span class="math inline">Z^* = 5.820</span> € a la semana.</p>
+<p><strong>¿Qué limita la producción?</strong> Basta con comparar las columnas <code>usado</code> y <code>lado_derecho</code>. El envasado (200 h) y el aceite (65 l) se agotan: son las restricciones <strong>activas</strong>. Sobran 50 h de mezclado, y de crema se fabrican 70 cajas aunque se podrían vender 90. Por la holgura complementaria, las restricciones que no se agotan tienen dual 0. Una hora más de mezclado no sirve de nada.</p>
+<p><strong>¿A qué precio compensa comprar más aceite?</strong> El dual del aceite es 60. Cada litro más (dentro de su rango) aumenta el beneficio en 60 €. Como el beneficio por caja ya incluye el aceite a su precio actual, la fábrica puede pagar <strong>hasta 60 € por encima del precio actual</strong> por cada litro extra. Por lo mismo, una hora más de envasado vale 10 €.</p>
+<p><strong>¿Cuánto cuesta el contrato del champú?</strong> Su dual es <span class="math inline">-2</span>. Es una restricción <span class="math inline">\ge</span> en un problema de máximo, y por eso el signo es negativo: si el contrato exigiera una caja más, el beneficio bajaría 2 €. El champú obliga a usar envasado y aceite que rinden algo más en la crema y el gel. El contrato tiene un coste, pero pequeño.</p>
+<p><strong>¿Por qué no sale el jabón?</strong> Su coste reducido es <span class="math inline">\bar c_4 = -16</span>. Obligar a fabricar una caja de jabón haría bajar el beneficio en 16 €, porque usa envasado y aceite que valen más en otros productos. Con los duales se ve de dónde sale ese número: los recursos de una caja de jabón valen <span class="math inline">1 \cdot 10 + 0{,}4 \cdot 60 = 34</span> € y solo aporta 18 €, así que <span class="math inline">\bar c_4 = 18 - 34 = -16</span>. El jabón entraría en el plan si su beneficio superara los <strong>34 € por caja</strong>.</p>
+<p><strong>¿Hasta dónde vale el precio sombra del aceite?</strong> La última tabla vuelve a resolver el problema con 45, 50, …, 95 litros:</p>
+<ul>
+<li>entre 45 y 70 litros, el beneficio sube exactamente 300 € cada 5 litros, es decir, 60 € por litro: el dual se mantiene;</li>
+<li>de 70 a 75 litros sube menos y el dual baja a 40, porque la base óptima ha cambiado;</li>
+<li>a partir de 80 litros el aceite ya no limita y su dual es 0.</li>
+</ul>
+<p>El límite exacto se obtiene con la base actual. El envasado y el aceite están activos y el champú se queda en 40 cajas, así que <span class="math inline">x_1 + x_2 = 160</span> y <span class="math inline">0{,}5x_1 + 0{,}2x_2 = b_3 - 12</span>. De ahí sale <span class="math inline">x_1 = (b_3 - 44)/0{,}3</span>. La crema llega a su límite de 90 cajas cuando <span class="math inline">b_3 = 71</span> l y se queda en 0 cuando <span class="math inline">b_3 = 44</span> l. El rango de factibilidad del aceite es, por tanto, <span class="math inline">[44, 71]</span> litros. Comprar 6 litros más vale <span class="math inline">6 \cdot 60 = 360</span> €. Comprar 15 litros <strong>no</strong> vale <span class="math inline">15 \cdot 60 = 900</span> €, sino 600 € (de 5.820 € a 6.420 €). En R, <code>lpSolve</code> da este rango directamente (<code>duals.from</code>, <code>duals.to</code>), igual que <code>highspy</code> en Python; se vio en la sección 1.7 del Tema 1.</p>
+<p>En resumen: comprar aceite compensa si cuesta menos de 60 € por litro por encima de su precio actual, y solo hasta 6 litros con ese valor. El contrato del champú cuesta poco y el jabón está lejos de ser rentable.</p>
+</section>
+<div class="column-screen page-columns portal-banda portal-banda-pagina page-full">
+<section id="para-practicar" class="level2 column-body">
+<h2 class="anchored" data-anchor-id="para-practicar">Para practicar</h2>
+<p>Cambia los datos en el script, vuelve a ejecutarlo y compara con lo que predicen los duales.</p>
+<ol type="1">
+<li>El beneficio del jabón sube a 35 € por caja. ¿Se fabrica? ¿Cómo cambia el plan?</li>
+<li>El hotel amplía el contrato a 60 cajas de champú. ¿Cuánto baja el beneficio? ¿Coincide con lo que predice el dual?</li>
+<li>Se consiguen 10 horas más de envasado. ¿Cuánto aumenta el beneficio?</li>
+</ol>
+<details>
+<summary>
+Respuestas
+</summary>
+<ol type="1">
+<li>Sí: 35 € supera el umbral de 34 €. El plan pasa a ser 0 cajas de crema, 55 de gel, 40 de champú y 105 de jabón, con <span class="math inline">Z^* = 5.925</span> €. Cambian todas las variables básicas, no solo la del jabón.</li>
+<li>Baja 40 € (de 5.820 € a 5.780 €): 20 cajas más por <span class="math inline">-2</span> €. El plan pasa a ser 63,3 cajas de crema, 76,7 de gel y 60 de champú.</li>
+<li>Sube 100 € (de 5.820 € a 5.920 €): 10 h por 10 €/h.</li>
+</ol>
+</details>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/www\.antonioalcantara\.com\/operations-research\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Antonio Alcántara Mata · CUNEF Universidad</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Textbook figures are redrawn; sources are cited.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
