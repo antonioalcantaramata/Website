@@ -1,1 +1,1 @@
-Sitemap: https://www.antonioalcantara.com/operations-research/sitemap.xml
+Sitemap: /sitemap.xml

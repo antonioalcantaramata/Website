@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="es"><head>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-html/tabby.min.js"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e0cf4e9828f715ce1d85a3cc98182045.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<html lang="es-ES"><head>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-e0cf4e9828f715ce1d85a3cc98182045.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
   <title>Operations Research · Antonio Alcántara Mata – Tema 1 · Programación matemática determinista</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -99,10 +99,10 @@
     code span.vs { color: #5c5850; } /* VerbatimString */
     code span.wa { color: #b5401c; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-6b8f6c0a2555b0505abd62e3bf5a7f55.css">
-  <link rel="stylesheet" href="../assets/css/fuentes.css">
-  <link rel="stylesheet" href="../assets/css/io-interactivos.css">
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../assets/vendor/katex/katex.min.js"></script>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-6b8f6c0a2555b0505abd62e3bf5a7f55.css">
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../../../assets/css/io-interactivos.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
@@ -117,11 +117,11 @@
    });
 }}});
   </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
@@ -209,12 +209,12 @@
       margin-right: 0; 
     }
   </style>
-  <script src="../assets/js/io-core.js"></script>
-  <script src="../assets/js/io-lp.js"></script>
-  <script src="../assets/js/io-simplex.js"></script>
-  <script src="../assets/js/io-sensibilidad.js"></script>
-  <script src="../assets/js/io-redes.js"></script>
-  <script src="../assets/js/io-bb.js"></script>
+  <script src="../../../assets/js/io-core.js"></script>
+  <script src="../../../assets/js/io-lp.js"></script>
+  <script src="../../../assets/js/io-simplex.js"></script>
+  <script src="../../../assets/js/io-sensibilidad.js"></script>
+  <script src="../../../assets/js/io-redes.js"></script>
+  <script src="../../../assets/js/io-bb.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -241,23 +241,7 @@
 <li><a href="#//transporte"><span class="num">1.8</span> Transporte y asignación</a></li>
 <li><a href="#//entera"><span class="num">1.9</span> Programación entera</a></li>
 </ul>
-<p><a href="../courses/2026-27-adecd-es/index.html" class="volver-indice">← Página de la asignatura</a></p>
-<script>
-// Datos del ejemplo que recorre la sección: el tostadero (datos ficticios).
-window.T1 = {
-  restricciones: [
-    { a: [2, 1], b: 10, op: "<=", nombre: "tostado", etiqueta: "Tostado", en: [1.45, 7.5] },
-    { a: [1, 1], b: 7,  op: "<=", nombre: "envasado", etiqueta: "Envasado", en: [6.15, 1.05] },
-    { a: [0, 1], b: 5,  op: "<=", nombre: "grano", etiqueta: "Grano", en: [6.6, 5.25] },
-  ],
-  conDesigualdad: [
-    { a: [2, 1], b: 10, op: "<=", etiqueta: "2x_1 + x_2 ≤ 10", en: [1.45, 7.5] },
-    { a: [1, 1], b: 7,  op: "<=", etiqueta: "x_1 + x_2 ≤ 7", en: [5.2, 2.6] },
-    { a: [0, 1], b: 5,  op: "<=", etiqueta: "x_2 ≤ 5", en: [6.6, 5.25] },
-  ],
-  c: [4, 3],
-};
-</script>
+<p><a href="../index.html" class="volver-indice">← Página de la asignatura</a></p>
 </section>
 <section>
 <section id="formulacion" class="title-slide slide level1 center" data-background-color="#efe9dd">
@@ -642,6 +626,24 @@ x_t,\ I_t &amp;\ge 0, &amp;&amp; I_0 = 0
 <section>
 <section id="metodo-grafico" class="title-slide slide level1 center" data-background-color="#efe9dd">
 <h1><span class="num">1.2</span> Método gráfico</h1>
+<script>
+// Datos del tostadero (datos ficticios), el ejemplo que recorre el Tema 1.
+// Lo incluyen al principio las secciones de la biblioteca que lo usan, para que cada
+// sección funcione sola, en cualquier curso y en cualquier orden.
+window.T1 = {
+  restricciones: [
+    { a: [2, 1], b: 10, op: "<=", nombre: "tostado", etiqueta: "Tostado", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", nombre: "envasado", etiqueta: "Envasado", en: [6.15, 1.05] },
+    { a: [0, 1], b: 5,  op: "<=", nombre: "grano", etiqueta: "Grano", en: [6.6, 5.25] },
+  ],
+  conDesigualdad: [
+    { a: [2, 1], b: 10, op: "<=", etiqueta: "2x_1 + x_2 ≤ 10", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", etiqueta: "x_1 + x_2 ≤ 7", en: [5.2, 2.6] },
+    { a: [0, 1], b: 5,  op: "<=", etiqueta: "x_2 ≤ 5", en: [6.6, 5.25] },
+  ],
+  c: [4, 3],
+};
+</script>
 <p><span class="seccion-sub">Con dos variables, la solución se puede ver.</span></p>
 </section>
 <section id="cada-restricción-es-un-semiplano" class="slide level2" data-subseccion="La región factible">
@@ -947,6 +949,24 @@ new IO.LP2D("g-infactible", {
 <section>
 <section id="simplex-idea" class="title-slide slide level1 center" data-background-color="#efe9dd">
 <h1><span class="num">1.3</span> El Símplex: la idea algebraica</h1>
+<script>
+// Datos del tostadero (datos ficticios), el ejemplo que recorre el Tema 1.
+// Lo incluyen al principio las secciones de la biblioteca que lo usan, para que cada
+// sección funcione sola, en cualquier curso y en cualquier orden.
+window.T1 = {
+  restricciones: [
+    { a: [2, 1], b: 10, op: "<=", nombre: "tostado", etiqueta: "Tostado", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", nombre: "envasado", etiqueta: "Envasado", en: [6.15, 1.05] },
+    { a: [0, 1], b: 5,  op: "<=", nombre: "grano", etiqueta: "Grano", en: [6.6, 5.25] },
+  ],
+  conDesigualdad: [
+    { a: [2, 1], b: 10, op: "<=", etiqueta: "2x_1 + x_2 ≤ 10", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", etiqueta: "x_1 + x_2 ≤ 7", en: [5.2, 2.6] },
+    { a: [0, 1], b: 5,  op: "<=", etiqueta: "x_2 ≤ 5", en: [6.6, 5.25] },
+  ],
+  c: [4, 3],
+};
+</script>
 <p><span class="seccion-sub">Recorrer vértices sin dibujarlos.</span></p>
 </section>
 <section id="por-qué-no-probar-todos-los-vértices" class="slide level2" data-subseccion="Del dibujo al álgebra">
@@ -1165,6 +1185,24 @@ Z = 24 - s_1 - 2s_2
 <section>
 <section id="simplex-tabular" class="title-slide slide level1 center" data-background-color="#efe9dd">
 <h1><span class="num">1.4</span> El Símplex en forma tabular</h1>
+<script>
+// Datos del tostadero (datos ficticios), el ejemplo que recorre el Tema 1.
+// Lo incluyen al principio las secciones de la biblioteca que lo usan, para que cada
+// sección funcione sola, en cualquier curso y en cualquier orden.
+window.T1 = {
+  restricciones: [
+    { a: [2, 1], b: 10, op: "<=", nombre: "tostado", etiqueta: "Tostado", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", nombre: "envasado", etiqueta: "Envasado", en: [6.15, 1.05] },
+    { a: [0, 1], b: 5,  op: "<=", nombre: "grano", etiqueta: "Grano", en: [6.6, 5.25] },
+  ],
+  conDesigualdad: [
+    { a: [2, 1], b: 10, op: "<=", etiqueta: "2x_1 + x_2 ≤ 10", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", etiqueta: "x_1 + x_2 ≤ 7", en: [5.2, 2.6] },
+    { a: [0, 1], b: 5,  op: "<=", etiqueta: "x_2 ≤ 5", en: [6.6, 5.25] },
+  ],
+  c: [4, 3],
+};
+</script>
 <p><span class="seccion-sub">Las mismas cuentas, ordenadas en una tabla.</span></p>
 </section>
 <section id="de-las-ecuaciones-a-la-tabla" class="slide level2" data-subseccion="La tabla y sus reglas">
@@ -2957,6 +2995,24 @@ grano     usado =  4.00   dual =  0.00
 <section>
 <section id="dualidad" class="title-slide slide level1 center" data-background-color="#efe9dd">
 <h1><span class="num">1.7</span> Dualidad y análisis de sensibilidad</h1>
+<script>
+// Datos del tostadero (datos ficticios), el ejemplo que recorre el Tema 1.
+// Lo incluyen al principio las secciones de la biblioteca que lo usan, para que cada
+// sección funcione sola, en cualquier curso y en cualquier orden.
+window.T1 = {
+  restricciones: [
+    { a: [2, 1], b: 10, op: "<=", nombre: "tostado", etiqueta: "Tostado", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", nombre: "envasado", etiqueta: "Envasado", en: [6.15, 1.05] },
+    { a: [0, 1], b: 5,  op: "<=", nombre: "grano", etiqueta: "Grano", en: [6.6, 5.25] },
+  ],
+  conDesigualdad: [
+    { a: [2, 1], b: 10, op: "<=", etiqueta: "2x_1 + x_2 ≤ 10", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", etiqueta: "x_1 + x_2 ≤ 7", en: [5.2, 2.6] },
+    { a: [0, 1], b: 5,  op: "<=", etiqueta: "x_2 ≤ 5", en: [6.6, 5.25] },
+  ],
+  c: [4, 3],
+};
+</script>
 <p><span class="seccion-sub">Cada problema lleva dentro otro: el de lo que valen sus recursos.</span></p>
 </section>
 <section id="cuánto-vale-una-hora-de-tostadora" class="slide level2" data-subseccion="El problema dual">
@@ -4491,6 +4547,24 @@ x_{ij} &amp;\in \{0, 1\}
 <section>
 <section id="entera" class="title-slide slide level1 center" data-background-color="#efe9dd">
 <h1><span class="num">1.9</span> Programación entera</h1>
+<script>
+// Datos del tostadero (datos ficticios), el ejemplo que recorre el Tema 1.
+// Lo incluyen al principio las secciones de la biblioteca que lo usan, para que cada
+// sección funcione sola, en cualquier curso y en cualquier orden.
+window.T1 = {
+  restricciones: [
+    { a: [2, 1], b: 10, op: "<=", nombre: "tostado", etiqueta: "Tostado", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", nombre: "envasado", etiqueta: "Envasado", en: [6.15, 1.05] },
+    { a: [0, 1], b: 5,  op: "<=", nombre: "grano", etiqueta: "Grano", en: [6.6, 5.25] },
+  ],
+  conDesigualdad: [
+    { a: [2, 1], b: 10, op: "<=", etiqueta: "2x_1 + x_2 ≤ 10", en: [1.45, 7.5] },
+    { a: [1, 1], b: 7,  op: "<=", etiqueta: "x_1 + x_2 ≤ 7", en: [5.2, 2.6] },
+    { a: [0, 1], b: 5,  op: "<=", etiqueta: "x_2 ≤ 5", en: [6.6, 5.25] },
+  ],
+  c: [4, 3],
+};
+</script>
 <p><span class="seccion-sub">Cuando las decisiones son indivisibles o de sí o no.</span></p>
 </section>
 <section id="servidores-para-un-laboratorio-de-datos" class="slide level2" data-subseccion="Variables enteras">
@@ -5030,23 +5104,23 @@ Abiertos: [2, 5, 8, 13, 23]  coste = 2151.2
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p><a href="../courses/2026-27-adecd-es/index.html" class="volver">Investigación Operativa</a> · Tema 1</p>
+<p><a href="../index.html" class="volver">Investigación Operativa</a> · Tema 1</p>
 </div>
 </div></div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <script src="../../../site_libs/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>
@@ -5293,7 +5367,7 @@ Abiertos: [2, 5, 8, 13, 23]  coste = 2151.2
         }
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp("https:\/\/www\.antonioalcantara\.com\/operations-research\/");
+            var filterRegex = new RegExp('/' + window.location.host + '/');
           const newWindowLabel = "(opens in a new tab)";
           const newWindowNoteId = "quarto-ext-newwindow-label";
           // Links reference one hidden label through aria-describedby, so the
