@@ -99,7 +99,7 @@
     code span.vs { color: #5c5850; } /* VerbatimString */
     code span.wa { color: #b5401c; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-b56703c1baa72fcecdbfd35eff3f5c82.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-ca0befd7ca2deb193f633c8c08417282.css">
   <link rel="stylesheet" href="../../../assets/css/fuentes.css">
   <link rel="stylesheet" href="../../../assets/css/io-interactivos.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
@@ -653,26 +653,28 @@ IO.pdRed("pd-red-int", T2.red);
 <p>Con 10 ciudades por columna y 10 etapas, la red tiene 820 tramos: 820 sumas frente a <span class="math inline">9 \cdot 10^9</span>.</p>
 </div>
 </section>
-<section id="una-red-para-resolver" class="slide level2 pizarra" data-subseccion="Para practicar">
-<h2>Una red para resolver</h2>
+<section id="la-ruta-más-corta" class="slide level2 pizarra" data-subseccion="Para practicar">
+<h2>La ruta más corta</h2>
+<p><span class="ref-hoja">Hoja 2 · ejercicio 1.2</span></p>
 <div class="columns">
-<div class="column" style="width:55%;">
+<div class="column" style="width:52%;">
 <div id="pd-red-pizarra">
 
 </div>
 <script>
 IO.pdRed("pd-red-pizarra", {
   soloRed: true, sentido: "min",
-  etapas: [["A"], ["B", "C"], ["D", "E", "F"], ["G"]],
-  arcos: { AB: 4, AC: 3, BD: 5, BE: 3, BF: 6, CD: 3, CE: 6, CF: 2, DG: 3, EG: 6, FG: 5 },
+  etapas: [["O"], ["A", "B", "C"], ["D", "E"], ["T"]],
+  arcos: { OA: 2, OB: 5, OC: 4, AD: 10, AE: 9, BD: 4, BE: 7, CD: 6, CE: 5, DT: 6, ET: 4 },
 });
 </script>
-</div><div class="column" style="width:45%;">
-<p>Costes en cientos de euros.</p>
-<ol type="1">
-<li>¿Qué ruta da la estrategia de elegir cada vez el tramo más barato?</li>
-<li>Resuelve por programación dinámica, con una tabla por etapa.</li>
-<li>Si un imprevisto obliga a pasar por B, ¿cómo hay que seguir y cuánto cuesta desde allí?</li>
+</div><div class="column denso" style="width:48%;">
+<p>Un mensajero va de O a T. Los números son los minutos de cada tramo.</p>
+<ol type="a">
+<li>¿Cuáles son las etapas, los estados y las decisiones?</li>
+<li>Resuelve por programación dinámica, con una tabla para cada etapa (<span class="math inline">n = 3, 2, 1</span>).</li>
+<li>¿Cuál es la ruta óptima? ¿Y la que se obtiene eligiendo en cada nodo el tramo más corto?</li>
+<li>Si el tramo C–E pasa a durar 8 minutos, ¿qué tablas hay que rehacer? ¿Cuál es la nueva solución?</li>
 </ol>
 </div></div>
 </section>
@@ -1059,25 +1061,62 @@ f_n^*(s) = \max \bigl\{\, \underbrace{f_{n+1}^*(s)}_{\text{no hacerlo}},\ \ \und
 <p><span class="idea">La PD brilla cuando el estado es pequeño. Si no, suele convenir otro enfoque, como un PLE resuelto con <em>branch and bound</em>.</span></p>
 </div>
 </section>
-<section id="planificar-la-producción" class="slide level2 pizarra" data-subseccion="Para practicar">
-<h2>Planificar la producción</h2>
-<p>Un taller fabrica por lotes. Demanda de los próximos tres meses: 2, 3 y 2 lotes. Cada mes:</p>
+<section id="producción-de-cuatro-meses" class="slide level2 pizarra" data-subseccion="Para practicar">
+<h2>Producción de cuatro meses</h2>
+<p><span class="ref-hoja">Hoja 2 · ejercicio 1.7 · apartados a y b</span></p>
+<p>Un obrador fabrica tartas por lotes. Demanda de los próximos cuatro meses: 3, 2, 4 y 1 lotes.</p>
 <ul>
-<li>puede fabricar hasta 4 lotes; si fabrica, paga 5 de preparación más 1 por lote (miles de €);</li>
-<li>cada lote que queda en almacén a final de mes cuesta 1;</li>
-<li>no hay inventario al empezar y no debe quedar al final.</li>
+<li>Cada mes puede fabricar hasta 5 lotes; si fabrica, paga 6 de preparación más 2 por lote.</li>
+<li>Cada lote en el almacén a final de mes cuesta 1 (todo en cientos de €).</li>
+<li>No hay inventario al empezar ni debe quedar al final.</li>
 </ul>
-<ol type="1">
+<ol type="a">
 <li>Formula el problema por etapas: etapa, estado, decisión, transición y <span class="math inline">f_n(s_n, x_n)</span>.</li>
-<li>Resuelve. ¿Sale mejor que fabricar cada mes lo que se vende?</li>
+<li>Resuelve por programación dinámica. En las etapas 2, 3 y 4, calcula solo los estados a los que se puede llegar.</li>
 </ol>
 </section>
-<section id="y-con-cuatro-comerciales" class="slide level2 pizarra">
-<h2>¿Y con cuatro comerciales?</h2>
-<p>Vuelve al reparto de comerciales entre zonas, pero ahora con solo 4.</p>
-<ol type="1">
-<li>¿Qué tablas sirven tal como están y cuál hay que rehacer?</li>
-<li>Encuentra el reparto óptimo. ¿Es único?</li>
+<section id="agentes-de-ventas-por-regiones" class="slide level2 pizarra">
+<h2>Agentes de ventas por regiones</h2>
+<p><span class="ref-hoja">Hoja 2 · ejercicio 1.4</span></p>
+<p>Una editorial tiene 6 agentes de ventas para tres regiones. Cada región debe tener al menos uno, y no más de cuatro. Aumento de ventas (miles de €):</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Agentes</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Región 1</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">66</td>
+<td style="text-align: center;">76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Región 2</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">45</td>
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">72</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Región 3</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">66</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Define etapas, estados y decisiones. ¿Qué estados son posibles en cada etapa?</li>
+<li>Resuelve por programación dinámica.</li>
+<li>¿Cómo cambiaría la formulación si una región pudiera quedarse sin agentes?</li>
 </ol>
 </section>
 <section id="section-1" class="slide level2 cierre">
@@ -1304,59 +1343,67 @@ IO.moPuntos("mo-ofertas", { puntos: T2.ofertas, ejes: ["Coste (miles de €)", "
 </div></div>
 <p><span class="fuente">Datos ficticios.</span></p>
 </section>
-<section id="carteras" class="slide level2 pizarra" data-subseccion="Para practicar">
-<h2>Carteras</h2>
-<p>Siete carteras de inversión, con su rentabilidad y su riesgo esperados (en %):</p>
+<section id="elegir-portátil" class="slide level2 pizarra" data-subseccion="Para practicar">
+<h2>Elegir portátil</h2>
+<p><span class="ref-hoja">Hoja 2 · ejercicio 2.1</span></p>
+<p>Un departamento compara ocho portátiles por precio (cientos de €) y peso (kg). Los dos, cuanto menores, mejor.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Cartera</th>
-<th style="text-align: center;">C1</th>
-<th style="text-align: center;">C2</th>
-<th style="text-align: center;">C3</th>
-<th style="text-align: center;">C4</th>
-<th style="text-align: center;">C5</th>
-<th style="text-align: center;">C6</th>
-<th style="text-align: center;">C7</th>
+<th style="text-align: left;">Modelo</th>
+<th style="text-align: center;">P1</th>
+<th style="text-align: center;">P2</th>
+<th style="text-align: center;">P3</th>
+<th style="text-align: center;">P4</th>
+<th style="text-align: center;">P5</th>
+<th style="text-align: center;">P6</th>
+<th style="text-align: center;">P7</th>
+<th style="text-align: center;">P8</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Rentabilidad</td>
-<td style="text-align: center;">4</td>
+<td style="text-align: left;">Precio</td>
+<td style="text-align: center;">9</td>
 <td style="text-align: center;">6</td>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">8</td>
 <td style="text-align: center;">7</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">6</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Riesgo</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">9</td>
-<td style="text-align: center;">10</td>
-<td style="text-align: center;">14</td>
-<td style="text-align: center;">15</td>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">12</td>
+<td style="text-align: left;">Peso</td>
+<td style="text-align: center;">1,2</td>
+<td style="text-align: center;">1,8</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: center;">1,1</td>
+<td style="text-align: center;">1,9</td>
+<td style="text-align: center;">2,4</td>
+<td style="text-align: center;">1,6</td>
+<td style="text-align: center;">1,3</td>
 </tr>
 </tbody>
 </table>
-<ol type="1">
-<li>¿Qué carteras están dominadas, y por cuál?</li>
-<li>Calcula el punto ideal y el nadir. Dibuja las carteras y la frontera.</li>
-<li>Un inversor dice que la mejor es C4 porque es la más rentable. ¿Qué le responderías?</li>
+<ol type="a">
+<li>¿Qué modelos están dominados, y por cuáles?</li>
+<li>¿Cuáles son eficientes? Dibújalos en el plano (precio, peso).</li>
+<li>Calcula el punto ideal y el nadir. ¿Hay algún portátil que sea el mejor en todo?</li>
 </ol>
 </section>
 <section id="una-frontera-en-el-plano" class="slide level2 pizarra">
 <h2>Una frontera en el plano</h2>
+<p><span class="ref-hoja">Hoja 2 · ejercicio 2.3 · apartados a–c</span></p>
 <p><span class="math display">
-\max\ f_1 = x_1, \qquad \max\ f_2 = x_2 \qquad \text{s.a.} \quad x_1 + 2x_2 \le 8, \quad 3x_1 + x_2 \le 9, \quad x_1, x_2 \ge 0
+\begin{aligned}
+&amp;\max\ f_1 = 2x_1 + x_2, \qquad \max\ f_2 = x_1 + 3x_2\\
+&amp;\text{s.a.} \quad x_1 + x_2 \le 6, \quad x_1 \le 4, \quad x_2 \le 4, \quad x_1, x_2 \ge 0
+\end{aligned}
 </span></p>
-<ol type="1">
-<li>Dibuja la región factible. Aquí el espacio de decisiones y el de objetivos coinciden: ¿por qué?</li>
-<li>¿Qué parte del borde es la frontera de Pareto?</li>
+<ol type="a">
+<li>Calcula los vértices de la región factible y su imagen en el plano <span class="math inline">(f_1, f_2)</span>. Dibuja las dos.</li>
+<li>¿Cuáles son las soluciones eficientes? ¿Y la frontera de Pareto?</li>
 <li>Calcula el punto ideal y el nadir.</li>
 </ol>
 </section>
@@ -1752,57 +1799,68 @@ IO.moBiobjetivo("mo-epsilon", Object.assign({ modo: "epsilon", e: 14 }, T2.ladri
 <p>En los ladrillos, bajar de 30 a 22 t cuesta 400 € al día; bajar de 22 a 6 t, 2.200 € más.</p>
 </div>
 </section>
-<section id="ponderación-y-ε-en-el-plano" class="slide level2 pizarra" data-subseccion="Para practicar">
-<h2>Ponderación y ε en el plano</h2>
-<p>Vuelve al problema de la sección anterior:</p>
+<section id="una-frontera-en-el-plano-continuación" class="slide level2 pizarra" data-subseccion="Para practicar">
+<h2>Una frontera en el plano (continuación)</h2>
+<p><span class="ref-hoja">Hoja 2 · ejercicio 2.3 · apartados d y e</span></p>
+<p>Continúa el ejercicio de la sección anterior:</p>
 <p><span class="math display">
-\max\ f_1 = x_1, \qquad \max\ f_2 = x_2 \qquad \text{s.a.} \quad x_1 + 2x_2 \le 8, \quad 3x_1 + x_2 \le 9, \quad x_1, x_2 \ge 0
+\begin{aligned}
+&amp;\max\ f_1 = 2x_1 + x_2, \qquad \max\ f_2 = x_1 + 3x_2\\
+&amp;\text{s.a.} \quad x_1 + x_2 \le 6, \quad x_1 \le 4, \quad x_2 \le 4, \quad x_1, x_2 \ge 0
+\end{aligned}
 </span></p>
-<ol type="1">
-<li>Resuelve <span class="math inline">\max\ \lambda x_1 + (1 - \lambda) x_2</span> para <span class="math inline">\lambda \in [0, 1]</span>. ¿Para qué valores de <span class="math inline">\lambda</span> es óptimo cada vértice?</li>
-<li>Resuelve <span class="math inline">\max\ x_1</span> s.a. <span class="math inline">x_2 \ge \varepsilon</span> en función de <span class="math inline">\varepsilon</span>. ¿Qué <em>trade-off</em> hay entre los dos objetivos en cada tramo?</li>
+<ol start="4" type="a">
+<li>Resuelve <span class="math inline">\max\ \lambda f_1 + (1 - \lambda) f_2</span> en función de <span class="math inline">\lambda \in (0, 1)</span>.</li>
+<li>Resuelve <span class="math inline">\max\ f_1</span> s.a. <span class="math inline">f_2 \ge \varepsilon</span> en función de <span class="math inline">\varepsilon</span>. ¿Cuánto <span class="math inline">f_1</span> se pierde por cada unidad más de <span class="math inline">f_2</span>?</li>
 </ol>
 </section>
-<section id="lo-que-no-se-ve-con-pesos" class="slide level2 pizarra">
-<h2>Lo que no se ve con pesos</h2>
-<p>Seis alternativas para un proyecto, con su coste (miles de €) y su tiempo (meses), los dos a minimizar:</p>
+<section id="proyectos-que-los-pesos-no-ven" class="slide level2 pizarra">
+<h2>Proyectos que los pesos no ven</h2>
+<p><span class="ref-hoja">Hoja 2 · ejercicio 2.5</span></p>
+<p>Ocho propuestas para una obra, con su coste (miles de €) y su plazo (semanas), los dos a minimizar:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: center;">Q1</th>
-<th style="text-align: center;">Q2</th>
-<th style="text-align: center;">Q3</th>
-<th style="text-align: center;">Q4</th>
-<th style="text-align: center;">Q5</th>
-<th style="text-align: center;">Q6</th>
+<th style="text-align: left;">Propuesta</th>
+<th style="text-align: center;">R1</th>
+<th style="text-align: center;">R2</th>
+<th style="text-align: center;">R3</th>
+<th style="text-align: center;">R4</th>
+<th style="text-align: center;">R5</th>
+<th style="text-align: center;">R6</th>
+<th style="text-align: center;">R7</th>
+<th style="text-align: center;">R8</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Coste</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
 <td style="text-align: center;">3</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">8</td>
 <td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">4</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Tiempo</td>
+<td style="text-align: left;">Plazo</td>
+<td style="text-align: center;">12</td>
 <td style="text-align: center;">9</td>
-<td style="text-align: center;">6</td>
+<td style="text-align: center;">8</td>
 <td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
 <td style="text-align: center;">2</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">6</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">11</td>
 </tr>
 </tbody>
 </table>
-<ol type="1">
-<li>¿Cuáles son eficientes?</li>
-<li>¿Cuáles se pueden obtener con el método de ponderación?</li>
-<li>¿Con qué problema ε-restricción se obtiene la que falta?</li>
+<ol type="a">
+<li>¿Qué propuestas son eficientes?</li>
+<li>Con <span class="math inline">\min\ \lambda \cdot \text{coste} + (1 - \lambda) \cdot \text{plazo}</span>, ¿qué propuesta sale para cada <span class="math inline">\lambda \in (0, 1)</span>? ¿Alguna eficiente no sale nunca?</li>
+<li>¿Con qué problema <span class="math inline">\varepsilon</span>-restricción se obtiene la que falta?</li>
 </ol>
 </section>
 <section id="section-3" class="slide level2 cierre">

@@ -203,11 +203,11 @@
     "text": "Más que una ruta: una política\n\nLas tablas dicen qué hacer desde cualquier ciudad, no solo desde las de la ruta óptima.\n\n\nSi un corte de carretera obliga a ir primero a C: desde C, lo mejor es C → G → H → J, con coste f_2^*(\\text{C}) = 16.\n\n\nY el trabajo es una suma por tramo de la red: 20 sumas, frente a las 54 de probar todas las rutas.\n\n\nCon 10 ciudades por columna y 10 etapas, la red tiene 820 tramos: 820 sumas frente a 9 \\cdot 10^9."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#una-red-para-resolver",
-    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#una-red-para-resolver",
+    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#la-ruta-más-corta",
+    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#la-ruta-más-corta",
     "title": "Tema 2 · Programación dinámica y multiobjetivo",
-    "section": "Una red para resolver",
-    "text": "Una red para resolver\n\n\n\n\n\n\n\nCostes en cientos de euros.\n\n¿Qué ruta da la estrategia de elegir cada vez el tramo más barato?\nResuelve por programación dinámica, con una tabla por etapa.\nSi un imprevisto obliga a pasar por B, ¿cómo hay que seguir y cuánto cuesta desde allí?"
+    "section": "La ruta más corta",
+    "text": "La ruta más corta\nHoja 2 · ejercicio 1.2\n\n\n\n\n\n\n\nUn mensajero va de O a T. Los números son los minutos de cada tramo.\n\n¿Cuáles son las etapas, los estados y las decisiones?\nResuelve por programación dinámica, con una tabla para cada etapa (n = 3, 2, 1).\n¿Cuál es la ruta óptima? ¿Y la que se obtiene eligiendo en cada nodo el tramo más corto?\nSi el tramo C–E pasa a durar 8 minutos, ¿qué tablas hay que rehacer? ¿Cuál es la nueva solución?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#section",
@@ -280,18 +280,18 @@
     "text": "La maldición de la dimensión\n\nLa PD trabaja con todos los estados de cada etapa. Si hay pocos, es muy rápida.\n\n\nCon dos recursos (presupuesto y personal, por ejemplo), el estado es un par (s, s'): 11 presupuestos × 11 niveles de personal = 121 estados por etapa.\n\n\nCon k recursos, 11^k estados por etapa: crecen exponencialmente con k. Es la maldición de la dimensión.\n\n\nLa PD brilla cuando el estado es pequeño. Si no, suele convenir otro enfoque, como un PLE resuelto con branch and bound."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#planificar-la-producción",
-    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#planificar-la-producción",
+    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#producción-de-cuatro-meses",
+    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#producción-de-cuatro-meses",
     "title": "Tema 2 · Programación dinámica y multiobjetivo",
-    "section": "Planificar la producción",
-    "text": "Planificar la producción\nUn taller fabrica por lotes. Demanda de los próximos tres meses: 2, 3 y 2 lotes. Cada mes:\n\npuede fabricar hasta 4 lotes; si fabrica, paga 5 de preparación más 1 por lote (miles de €);\ncada lote que queda en almacén a final de mes cuesta 1;\nno hay inventario al empezar y no debe quedar al final.\n\n\nFormula el problema por etapas: etapa, estado, decisión, transición y f_n(s_n, x_n).\nResuelve. ¿Sale mejor que fabricar cada mes lo que se vende?"
+    "section": "Producción de cuatro meses",
+    "text": "Producción de cuatro meses\nHoja 2 · ejercicio 1.7 · apartados a y b\nUn obrador fabrica tartas por lotes. Demanda de los próximos cuatro meses: 3, 2, 4 y 1 lotes.\n\nCada mes puede fabricar hasta 5 lotes; si fabrica, paga 6 de preparación más 2 por lote.\nCada lote en el almacén a final de mes cuesta 1 (todo en cientos de €).\nNo hay inventario al empezar ni debe quedar al final.\n\n\nFormula el problema por etapas: etapa, estado, decisión, transición y f_n(s_n, x_n).\nResuelve por programación dinámica. En las etapas 2, 3 y 4, calcula solo los estados a los que se puede llegar."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#y-con-cuatro-comerciales",
-    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#y-con-cuatro-comerciales",
+    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#agentes-de-ventas-por-regiones",
+    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#agentes-de-ventas-por-regiones",
     "title": "Tema 2 · Programación dinámica y multiobjetivo",
-    "section": "¿Y con cuatro comerciales?",
-    "text": "¿Y con cuatro comerciales?\nVuelve al reparto de comerciales entre zonas, pero ahora con solo 4.\n\n¿Qué tablas sirven tal como están y cuál hay que rehacer?\nEncuentra el reparto óptimo. ¿Es único?"
+    "section": "Agentes de ventas por regiones",
+    "text": "Agentes de ventas por regiones\nHoja 2 · ejercicio 1.4\nUna editorial tiene 6 agentes de ventas para tres regiones. Cada región debe tener al menos uno, y no más de cuatro. Aumento de ventas (miles de €):\n\n\n\nAgentes\n1\n2\n3\n4\n\n\n\n\nRegión 1\n30\n52\n66\n76\n\n\nRegión 2\n20\n45\n62\n72\n\n\nRegión 3\n35\n50\n60\n66\n\n\n\n\nDefine etapas, estados y decisiones. ¿Qué estados son posibles en cada etapa?\nResuelve por programación dinámica.\n¿Cómo cambiaría la formulación si una región pudiera quedarse sin agentes?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#section-1",
@@ -364,18 +364,18 @@
     "text": "Seis ofertas\n\n\nOfertas para un componente: coste (miles de €) y plazo (días). Las dos, cuanto menores, mejor.\n\n\n\nOferta\nA\nB\nC\nD\nE\nF\n\n\n\n\nCoste\n2\n5\n7\n8\n10\n6\n\n\nPlazo\n10\n7\n3\n4\n2\n9\n\n\n\n\nD está dominada por C; F, por B.\n\n\nEficientes: A, B, C y E.\n\n\n\n\n\n\n\nDatos ficticios."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#carteras",
-    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#carteras",
+    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#elegir-portátil",
+    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#elegir-portátil",
     "title": "Tema 2 · Programación dinámica y multiobjetivo",
-    "section": "Carteras",
-    "text": "Carteras\nSiete carteras de inversión, con su rentabilidad y su riesgo esperados (en %):\n\n\n\nCartera\nC1\nC2\nC3\nC4\nC5\nC6\nC7\n\n\n\n\nRentabilidad\n4\n6\n5\n8\n7\n3\n6\n\n\nRiesgo\n6\n9\n10\n14\n15\n5\n12\n\n\n\n\n¿Qué carteras están dominadas, y por cuál?\nCalcula el punto ideal y el nadir. Dibuja las carteras y la frontera.\nUn inversor dice que la mejor es C4 porque es la más rentable. ¿Qué le responderías?"
+    "section": "Elegir portátil",
+    "text": "Elegir portátil\nHoja 2 · ejercicio 2.1\nUn departamento compara ocho portátiles por precio (cientos de €) y peso (kg). Los dos, cuanto menores, mejor.\n\n\n\nModelo\nP1\nP2\nP3\nP4\nP5\nP6\nP7\nP8\n\n\n\n\nPrecio\n9\n6\n7\n12\n8\n5\n7\n10\n\n\nPeso\n1,2\n1,8\n1,5\n1,1\n1,9\n2,4\n1,6\n1,3\n\n\n\n\n¿Qué modelos están dominados, y por cuáles?\n¿Cuáles son eficientes? Dibújalos en el plano (precio, peso).\nCalcula el punto ideal y el nadir. ¿Hay algún portátil que sea el mejor en todo?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#una-frontera-en-el-plano",
     "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#una-frontera-en-el-plano",
     "title": "Tema 2 · Programación dinámica y multiobjetivo",
     "section": "Una frontera en el plano",
-    "text": "Una frontera en el plano\n\n\\max\\ f_1 = x_1, \\qquad \\max\\ f_2 = x_2 \\qquad \\text{s.a.} \\quad x_1 + 2x_2 \\le 8, \\quad 3x_1 + x_2 \\le 9, \\quad x_1, x_2 \\ge 0\n\n\nDibuja la región factible. Aquí el espacio de decisiones y el de objetivos coinciden: ¿por qué?\n¿Qué parte del borde es la frontera de Pareto?\nCalcula el punto ideal y el nadir."
+    "text": "Una frontera en el plano\nHoja 2 · ejercicio 2.3 · apartados a–c\n\n\\begin{aligned}\n&\\max\\ f_1 = 2x_1 + x_2, \\qquad \\max\\ f_2 = x_1 + 3x_2\\\\\n&\\text{s.a.} \\quad x_1 + x_2 \\le 6, \\quad x_1 \\le 4, \\quad x_2 \\le 4, \\quad x_1, x_2 \\ge 0\n\\end{aligned}\n\n\nCalcula los vértices de la región factible y su imagen en el plano (f_1, f_2). Dibuja las dos.\n¿Cuáles son las soluciones eficientes? ¿Y la frontera de Pareto?\nCalcula el punto ideal y el nadir."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#section-2",
@@ -476,18 +476,18 @@
     "text": "Elegir un punto de la frontera\n\nLa optimización entrega la frontera y sus trade-offs. La elección final depende de quien decide:\n\n\n\nsi hay un precio para el CO2, la ponderación da el plan directamente;\nsi hay un límite de emisiones, la ε-restricción;\nsi no hay ni lo uno ni lo otro, la curva ayuda: dónde empieza a salir caro reducir.\n\n\n\nEn los ladrillos, bajar de 30 a 22 t cuesta 400 € al día; bajar de 22 a 6 t, 2.200 € más."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#ponderación-y-ε-en-el-plano",
-    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#ponderación-y-ε-en-el-plano",
+    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#una-frontera-en-el-plano-continuación",
+    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#una-frontera-en-el-plano-continuación",
     "title": "Tema 2 · Programación dinámica y multiobjetivo",
-    "section": "Ponderación y ε en el plano",
-    "text": "Ponderación y ε en el plano\nVuelve al problema de la sección anterior:\n\n\\max\\ f_1 = x_1, \\qquad \\max\\ f_2 = x_2 \\qquad \\text{s.a.} \\quad x_1 + 2x_2 \\le 8, \\quad 3x_1 + x_2 \\le 9, \\quad x_1, x_2 \\ge 0\n\n\nResuelve \\max\\ \\lambda x_1 + (1 - \\lambda) x_2 para \\lambda \\in [0, 1]. ¿Para qué valores de \\lambda es óptimo cada vértice?\nResuelve \\max\\ x_1 s.a. x_2 \\ge \\varepsilon en función de \\varepsilon. ¿Qué trade-off hay entre los dos objetivos en cada tramo?"
+    "section": "Una frontera en el plano (continuación)",
+    "text": "Una frontera en el plano (continuación)\nHoja 2 · ejercicio 2.3 · apartados d y e\nContinúa el ejercicio de la sección anterior:\n\n\\begin{aligned}\n&\\max\\ f_1 = 2x_1 + x_2, \\qquad \\max\\ f_2 = x_1 + 3x_2\\\\\n&\\text{s.a.} \\quad x_1 + x_2 \\le 6, \\quad x_1 \\le 4, \\quad x_2 \\le 4, \\quad x_1, x_2 \\ge 0\n\\end{aligned}\n\n\nResuelve \\max\\ \\lambda f_1 + (1 - \\lambda) f_2 en función de \\lambda \\in (0, 1).\nResuelve \\max\\ f_1 s.a. f_2 \\ge \\varepsilon en función de \\varepsilon. ¿Cuánto f_1 se pierde por cada unidad más de f_2?"
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#lo-que-no-se-ve-con-pesos",
-    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#lo-que-no-se-ve-con-pesos",
+    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#proyectos-que-los-pesos-no-ven",
+    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#proyectos-que-los-pesos-no-ven",
     "title": "Tema 2 · Programación dinámica y multiobjetivo",
-    "section": "Lo que no se ve con pesos",
-    "text": "Lo que no se ve con pesos\nSeis alternativas para un proyecto, con su coste (miles de €) y su tiempo (meses), los dos a minimizar:\n\n\n\n\nQ1\nQ2\nQ3\nQ4\nQ5\nQ6\n\n\n\n\nCoste\n1\n3\n4\n6\n8\n5\n\n\nTiempo\n9\n6\n5\n2\n1\n6\n\n\n\n\n¿Cuáles son eficientes?\n¿Cuáles se pueden obtener con el método de ponderación?\n¿Con qué problema ε-restricción se obtiene la que falta?"
+    "section": "Proyectos que los pesos no ven",
+    "text": "Proyectos que los pesos no ven\nHoja 2 · ejercicio 2.5\nOcho propuestas para una obra, con su coste (miles de €) y su plazo (semanas), los dos a minimizar:\n\n\n\nPropuesta\nR1\nR2\nR3\nR4\nR5\nR6\nR7\nR8\n\n\n\n\nCoste\n2\n3\n5\n6\n9\n11\n7\n4\n\n\nPlazo\n12\n9\n8\n5\n3\n2\n7\n11\n\n\n\n\n¿Qué propuestas son eficientes?\nCon \\min\\ \\lambda \\cdot \\text{coste} + (1 - \\lambda) \\cdot \\text{plazo}, ¿qué propuesta sale para cada \\lambda \\in (0, 1)? ¿Alguna eficiente no sale nunca?\n¿Con qué problema \\varepsilon-restricción se obtiene la que falta?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#section-3",
@@ -550,7 +550,7 @@
     "href": "courses/2026-27-adecd-es/temas/tema0-introduccion.html#una-heladería",
     "title": "Tema 0 · Introducción a la investigación operativa",
     "section": "Una heladería",
-    "text": "Una heladería\nUna heladería artesana fabrica helado de vainilla y de chocolate, por litros:\n\n\n\n\nVainilla\nChocolate\nDisponible\n\n\n\n\nBeneficio (€/l)\n3\n4\n\n\n\nMantecadora (h/l)\n0,5\n1\n40 h\n\n\nCacao (kg/l)\n0\n0,2\n6 kg\n\n\n\nEsta semana no se pueden vender más de 50 litros de vainilla.\n\n¿Qué fabricarías? Decídelo sin hacer cuentas.\n¿Qué se decide? ¿Qué se quiere? ¿Qué lo limita?"
+    "text": "Una heladería\nHoja 1 · ejercicio 1.1\n\n\nUna heladería artesana fabrica helado de vainilla y de chocolate, por litros:\n\n\n\n\nVainilla\nChocolate\nDisponible\n\n\n\n\nBeneficio (€/l)\n3\n4\n\n\n\nMantecadora (h/l)\n0,5\n1\n40 h\n\n\nCacao (kg/l)\n0\n0,2\n6 kg\n\n\n\nEsta semana no se pueden vender más de 50 litros de vainilla.\n\n\n¿Qué fabricarías? Decídelo sin hacer cuentas.\n¿Qué se decide? ¿Qué se quiere? ¿Qué lo limita? Formula un modelo de PL.\nCompara el beneficio del plan «todo el chocolate posible» con el del plan (50, 15). ¿Qué recurso decide cuál es mejor?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema0-introduccion.html#cuatro-preguntas",
@@ -690,7 +690,7 @@
     "href": "courses/2026-27-adecd-es/index.html#hojas-de-ejercicios",
     "title": "Investigación Operativa",
     "section": "Hojas de ejercicios",
-    "text": "Hojas de ejercicios\nUna hoja por tema, con muchos ejercicios ordenados de menos a más difíciles y la solución numérica de cada uno para comprobar el resultado. El desarrollo se trabaja en clase.\n\n 1  Hoja 1 · Programación matemática determinista 68 ejercicios en 8 secciones: formulación, método gráfico, Símplex, software, dualidad, sensibilidad, transporte y asignación, programación entera.  PDF   2  Hoja 2 · Programación dinámica y optimización multiobjetivo 14 ejercicios en 2 secciones: programación dinámica (rutas, asignación de recursos, mochila, planificación en el tiempo) y optimización multiobjetivo.  PDF   3 Hoja 3 · Optimización bajo incertidumbre En preparación   4 Hoja 4 · Simulación estocástica y teoría de juegos En preparación"
+    "text": "Hojas de ejercicios\nUna hoja por tema, con muchos ejercicios ordenados de menos a más difíciles y la solución numérica de cada uno para comprobar el resultado. El desarrollo se trabaja en clase.\n\n 1  Hoja 1 · Programación matemática determinista 70 ejercicios en 8 secciones: formulación, método gráfico, Símplex, software, dualidad, sensibilidad, transporte y asignación, programación entera.  PDF   2  Hoja 2 · Programación dinámica y optimización multiobjetivo 14 ejercicios en 2 secciones: programación dinámica (rutas, asignación de recursos, mochila, planificación en el tiempo) y optimización multiobjetivo.  PDF   3 Hoja 3 · Optimización bajo incertidumbre En preparación   4 Hoja 4 · Simulación estocástica y teoría de juegos En preparación"
   },
   {
     "objectID": "courses/2026-27-adecd-es/index.html#prácticas-con-software",
@@ -830,7 +830,7 @@
     "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#una-cartera-de-fondos",
     "title": "Tema 1 · Programación matemática determinista",
     "section": "Una cartera de fondos",
-    "text": "Una cartera de fondos\nUna gestora reparte 1 M€ entre tres fondos:\n\n\n\nFondo\nRentabilidad esperada\nNivel de riesgo\n\n\n\n\nA (renta fija)\n3 %\n1\n\n\nB (mixto)\n5 %\n3\n\n\nC (renta variable)\n9 %\n6\n\n\n\nAl menos el 30 % debe ir al fondo A y como mucho el 40 % al C. El riesgo medio de la cartera (ponderado por lo invertido) no puede pasar de 3,5.\n\nFormula un modelo de PL que maximice la rentabilidad esperada.\nLa restricción de riesgo medio parece no lineal. ¿Cómo se escribe de forma lineal?"
+    "text": "Una cartera de fondos\nHoja 1 · ejercicio 1.4\nUna gestora reparte 1 M€ entre tres fondos:\n\n\n\nFondo\nRentabilidad esperada\nNivel de riesgo\n\n\n\n\nA (renta fija)\n3 %\n1\n\n\nB (mixto)\n5 %\n3\n\n\nC (renta variable)\n9 %\n6\n\n\n\nAl menos el 30 % debe ir al fondo A y como mucho el 40 % al C. El riesgo medio de la cartera (ponderado por lo invertido) no puede pasar de 3,5.\n\nFormula un modelo de PL que maximice la rentabilidad esperada.\nLa restricción de riesgo medio parece no lineal. ¿Cómo se escribe de forma lineal?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#section",
@@ -924,11 +924,11 @@
     "text": "¿Y si cambian los datos?\n\nSi cambia un beneficio, la recta de isobeneficio gira. El vértice óptimo no cambia mientras su pendiente, -c_1/c_2, quede entre las de las dos restricciones activas (tostado, -2; envasado, -1). En el tostadero, (3, 4) sigue siendo óptimo para 3 \\le c_1 \\le 6. En c_1 = 3 hay óptimos múltiples, y por debajo el óptimo salta a (2, 5).\n\n\nSi cambia un recurso, su recta se desplaza y el vértice se mueve con ella. Mientras se corten las mismas restricciones, Z^* cambia a ritmo constante: con media hora más de envasado, Z^* = 25 (200 € por hora). A partir de 7,5 h se agota el grano y más envasado ya no sirve.\n\n\nSon los rangos de optimalidad y de factibilidad y los precios sombra. Se formalizan en la sección 1.7."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#una-mezcla-de-piensos",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#una-mezcla-de-piensos",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#un-mínimo-en-una-región-no-acotada",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#un-mínimo-en-una-región-no-acotada",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Una mezcla de piensos",
-    "text": "Una mezcla de piensos\nUna granja mezcla dos piensos, A y B. El kilo de A cuesta 2 € y aporta 1 unidad de proteína y 1 de fibra. El kilo de B cuesta 3 € y aporta 1 unidad de proteína y 3 de fibra.\nLa mezcla necesita al menos 4 unidades de proteína y 6 de fibra, y no puede llevar más de 5 kg de A.\n\nFormula el modelo y dibuja la región factible. ¿Está acotada?\nResuelve con el método gráfico.\n¿Qué cambia si el kilo de A sube a 3 €?"
+    "section": "Un mínimo en una región no acotada",
+    "text": "Un mínimo en una región no acotada\nHoja 1 · ejercicio 2.4 · apartados a–c\n\n\\begin{aligned}\n\\min\\ Z &= 6x_1 + 8x_2\\\\\n\\text{s.a.}\\ \\ x_1 + 2x_2 &\\ge 10\\\\\nx_1 + x_2 &\\ge 7\\\\\n3x_1 + x_2 &\\ge 9\\\\\nx_1,\\ x_2 &\\ge 0\n\\end{aligned}\n\n\nDibuja la región factible y calcula sus vértices. ¿Está acotada?\nResuelve el problema con rectas de isocoste. ¿Por qué hay mínimo aunque la región no esté acotada?\n¿Cambia la solución óptima si la función objetivo pasa a ser Z = 6x_1 + 4x_2?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#section-1",
@@ -1015,11 +1015,11 @@
     "text": "¿Es óptimo?\n\nZ = 24 - s_1 - 2s_2\n\nLas dos no básicas tienen coeficiente negativo: subir cualquiera empeora Z. El vértice (3, 4) es óptimo, con Z^* = 24.\n\n\nEn un problema de máximo, una SBF es óptima si, al escribir Z en función de las variables no básicas, ningún coeficiente es positivo.\n\n\n\nLos coeficientes también se leen: cada hora extra de tostadora vale 100 €, y cada hora extra de envasado, 200 €, hasta cierto límite. Volverán en dualidad."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#soluciones-básicas-a-mano",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#soluciones-básicas-a-mano",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#soluciones-básicas-y-vértices",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#soluciones-básicas-y-vértices",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Soluciones básicas a mano",
-    "text": "Soluciones básicas a mano\nCon el tostadero en forma aumentada:\n\nEscribe la solución básica en la que s_1 y s_3 son no básicas. ¿Es factible? ¿A qué punto del dibujo corresponde?\n¿Por qué la pareja de no básicas x_2, s_3 no da ninguna solución básica?\nRepite la primera iteración haciendo entrar x_2 en lugar de x_1. ¿A qué vértice se llega? ¿Con qué Z?"
+    "section": "Soluciones básicas y vértices",
+    "text": "Soluciones básicas y vértices\nHoja 1 · ejercicio 3.1 · apartados a–d\n\n\\max\\ Z = 2x_1 + 3x_2 \\quad \\text{s.a.}\\ \\ x_1 + 2x_2 \\le 10, \\quad 3x_1 + x_2 \\le 15, \\quad \\mathbf{x} \\ge \\mathbf{0}\n\n\nEscribe la forma aumentada, con holguras s_1 y s_2.\n¿Cuántas soluciones básicas puede tener como mucho? Calcúlalas todas. En cada una, indica las variables básicas y las no básicas, y si es factible (SBF) o no.\nDibuja la región factible. ¿A qué punto del plano corresponde cada solución básica? ¿Qué tienen de particular las no factibles?\n¿Qué pares de SBF son adyacentes? Justifícalo con las variables básicas."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#section-2",
@@ -1099,11 +1099,11 @@
     "text": "Lo que avisa la tabla\n\nLa columna que entra no tiene coeficientes positivos: no hay cociente y Z no está acotada.\n\n\nEn la tabla óptima, una no básica tiene un 0 en la fila Z: hay óptimos múltiples.\n\n\nEmpate en el cociente mínimo: alguna básica valdrá 0 en la tabla siguiente (degeneración). Lo vemos junto con la gran M y las dos fases."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#símplex-a-mano",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#símplex-a-mano",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#símplex-tabular-con-tres-variables",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#símplex-tabular-con-tres-variables",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Símplex a mano",
-    "text": "Símplex a mano\n\n\\begin{aligned}\n\\max\\ Z &= 5x_1 + 3x_2\\\\\n\\text{s.a.}\\ \\ x_1 + x_2 &\\le 6\\\\\n2x_1 + x_2 &\\le 10\\\\\nx_2 &\\le 5\\\\\nx_1,\\ x_2 &\\ge 0\n\\end{aligned}\n\n\nResuelve con el Símplex tabular.\nDibuja la región factible y marca el camino del método.\n¿Qué recursos se agotan? ¿Cuánto sobra del tercero?"
+    "section": "Símplex tabular con tres variables",
+    "text": "Símplex tabular con tres variables\nHoja 1 · ejercicio 3.2\n\n\\begin{aligned}\n\\max\\ Z &= 2x_1 + 3x_2 + x_3\\\\\n\\text{s.a.}\\ \\ x_1 + x_2 + x_3 &\\le 6\\\\\n2x_1 + x_2 &\\le 8\\\\\nx_2 + 2x_3 &\\le 5\\\\\n\\mathbf{x} &\\ge \\mathbf{0}\n\\end{aligned}\n\n\nResuelve con el método Símplex tabular.\nIndica en cada tabla la SBF y el valor de Z.\n¿Qué recurso sobra en el óptimo y cuánto?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#section-3",
@@ -1113,11 +1113,11 @@
     "text": "Una tabla, tres reglas y un criterio de parada. Falta ver cómo empezar cuando el origen no es factible: restricciones \\ge e igualdades."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#los-piensos-otra-vez",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#los-piensos-otra-vez",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#una-mezcla-de-piensos",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#una-mezcla-de-piensos",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Los piensos, otra vez",
-    "text": "Los piensos, otra vez\n\n\n\n\n\n\n\n\n\\begin{aligned}\n\\min\\ Z &= 2x_1 + 3x_2\\\\\n\\text{s.a.}\\ \\ x_1 + x_2 &\\ge 4\\\\\nx_1 + 3x_2 &\\ge 6\\\\\nx_1 &\\le 5,\\quad x_1, x_2 \\ge 0\n\\end{aligned}\n\n\nEl origen no es factible: no da proteína ni fibra.\n\n\nSin una SBF inicial, el Símplex no puede empezar. Gráficamente ya sabemos la respuesta: (3, 1) con Z^* = 9."
+    "section": "Una mezcla de piensos",
+    "text": "Una mezcla de piensos\n\n\n\n\n\n\n\nUna granja mezcla dos piensos: x_1 y x_2 son los kilos de A y de B.\n\n\\begin{aligned}\n\\min\\ Z &= 2x_1 + 3x_2\\\\\n\\text{s.a.}\\ \\ x_1 + x_2 &\\ge 4\\\\\nx_1 + 3x_2 &\\ge 6\\\\\nx_1 &\\le 5,\\quad x_1, x_2 \\ge 0\n\\end{aligned}\n\n\nEl origen no es factible: no da proteína ni fibra.\n\n\nSin una SBF inicial, el Símplex no puede empezar. El dibujo da la respuesta: (3, 1) con Z^* = 9."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#preparar-el-modelo",
@@ -1225,11 +1225,11 @@
     "text": "Empates: qué hacer\n\n\nEmpate en la variable que entra: se elige cualquiera.\n\n\n\n\nEmpate en la variable que sale: se elige cualquiera; la SBF siguiente será degenerada.\n\n\n\n\nCon degeneración, una iteración puede no mejorar Z (el pivote vale 0) y, en teoría, el método podría ciclar. Hay reglas que lo evitan (por ejemplo, la de Bland), pero en la práctica casi nunca ocurre."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#dos-fases-a-mano",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#dos-fases-a-mano",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#método-de-las-dos-fases",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#método-de-las-dos-fases",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Dos fases a mano",
-    "text": "Dos fases a mano\n\n\\begin{aligned}\n\\max\\ Z &= 2x_1 + x_2\\\\\n\\text{s.a.}\\ \\ x_1 + x_2 &= 4\\\\\nx_1 - x_2 &\\ge 1\\\\\nx_1 &\\le 3,\\qquad x_1, x_2 \\ge 0\n\\end{aligned}\n\n\nPrepara el modelo: holguras, excesos y artificiales. ¿Cuál es la base inicial?\nResuélvelo con el método de las dos fases.\nComprueba el resultado con el método gráfico."
+    "section": "Método de las dos fases",
+    "text": "Método de las dos fases\nHoja 1 · ejercicio 3.7 · apartados a y b\n\n\\begin{aligned}\n\\min\\ Z &= 2x_1 + 4x_2 + x_3\\\\\n\\text{s.a.}\\ \\ x_1 + x_2 + x_3 &= 4\\\\\nx_1 + 2x_2 &\\ge 3\\\\\nx_3 &\\le 2\\\\\n\\mathbf{x} &\\ge \\mathbf{0}\n\\end{aligned}\n\n\nPrepara el modelo con las variables de exceso, holgura y artificiales necesarias.\nResuélvelo con el método de las dos fases."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#section-4",
@@ -1281,11 +1281,18 @@
     "text": "Cuando no hay óptimo\nEl pedido imposible (x_1 + x_2 \\ge 8) y el modelo sin tostado ni envasado:\n\nRPython\n\n\n[1] \"error\"\n[1] \"No feasible solution exists.\"\n[1] \"error\"\n[1] \"Solution is unbounded.\"\n\n\n\n\nPedido de 8 lotes: infeasible\nSolo la restricción de grano: unbounded\n\n\n\n\n\n\nAntes de leer ningún número, hay que mirar el estado. Si no es «óptimo», los valores de las variables no significan nada."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#leer-una-salida",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#leer-una-salida",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#un-modelo-con-índices-en-r",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#un-modelo-con-índices-en-r",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Leer una salida",
-    "text": "Leer una salida\nEl tostadero añade una tercera mezcla, Descafeinado (x_3): 1 h de tostadora y 1 h de envasado por lote, sin grano de Etiopía, y 250 € de beneficio. Salida de Pyomo con GLPK:\nEstado: optimal\nZ* = 24.0\nx[1] =  3.00   coste reducido =  0.00\nx[2] =  4.00   coste reducido =  0.00\nx[3] =  0.00   coste reducido = -0.50\ntostado   usado = 10.00   dual =  1.00\nenvasado  usado =  7.00   dual =  2.00\ngrano     usado =  4.00   dual =  0.00\n\n\n\n¿Cuál es el plan óptimo y qué beneficio da?\n¿Qué recursos se agotan? ¿Cuánto grano sobra?\n¿Por qué no se tuesta Descafeinado? ¿A partir de qué beneficio por lote compensaría?\nTe ofrecen media hora más de envasado por 75 €. ¿La aceptas?"
+    "section": "Un modelo con índices en R",
+    "text": "Un modelo con índices en R\nHoja 1 · ejercicio 4.1 · apartados b–d\n\nUn taller monta cuatro modelos de bicicleta (j = 1: urbana; 2: montaña; 3: carretera; 4: eléctrica) en tres secciones (i = 1: soldadura; 2: montaje; 3: pintura). Ha resuelto su plan semanal en R, con ompr y GLPK:\n\n\n# Taller de bicicletas: 4 modelos (j) y 3 secciones (i). Datos ficticios.\nlibrary(ompr); library(ompr.roi); library(ROI.plugin.glpk)\np &lt;- c(120, 150, 180, 300)              # beneficio por bicicleta (€)\na &lt;- rbind(c(2, 3, 2, 4),               # soldadura (h por bicicleta)\n           c(3, 3, 4, 5),               # montaje\n           c(1, 2, 1, 2))               # pintura\nb &lt;- c(300, 480, 200)                   # horas disponibles por sección\nd &lt;- c(60, 50, 40, 30)                  # demanda máxima de cada modelo\nmodelo &lt;- MIPModel() |&gt;\n  add_variable(x[j], j = 1:4, lb = 0) |&gt;\n  set_objective(sum_over(p[j] * x[j], j = 1:4), \"max\") |&gt;\n  add_constraint(sum_over(a[i, j] * x[j], j = 1:4) &lt;= b[i], i = 1:3) |&gt;\n  add_constraint(x[j] &lt;= d[j], j = 1:4)\nres &lt;- solve_model(modelo, with_ROI(solver = \"glpk\"))\nsolver_status(res); objective_value(res)\nget_solution(res, x[j])\nget_row_duals(res)\nget_column_duals(res)"
+  },
+  {
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#un-modelo-con-índices-en-r-1",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#un-modelo-con-índices-en-r-1",
+    "title": "Tema 1 · Programación matemática determinista",
+    "section": "Un modelo con índices en R",
+    "text": "Un modelo con índices en R\nHoja 1 · ejercicio 4.1 · apartados b–d\n\n\n[1] \"success\"\n[1] 22200\n  variable j value\n1        x 1    50\n2        x 2     0\n3        x 3    40\n4        x 4    30\n[1] 60  0  0  0  0 60 60\nx[1] x[2] x[3] x[4] \n   0  -30    0    0 \n\n\n\nRestricciones, en el orden en que se añaden: horas de soldadura, montaje y pintura (\\sum_j a_{ij} x_j \\le b_i) y demanda máxima de cada modelo (x_j \\le d_j).\n\n¿Cuál es el plan óptimo y qué beneficio da? ¿Cuántas horas sobran en cada sección?\nget_row_duals() da un valor por restricción, en el orden en que se añadieron al modelo. Interpreta el 60 de la primera posición y los de las posiciones sexta y séptima. ¿Por qué vale 0 el de la cuarta?\nget_column_duals() da -30 para x[2]. ¿Qué significa? Comprueba ese valor con los duales de las secciones."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#section-5",
@@ -1344,11 +1351,11 @@
     "text": "Dualidad fuerte\n\nSi el primal tiene solución óptima \\mathbf{x}^*, el dual también tiene solución óptima \\mathbf{y}^*, y \\mathbf{c}^\\top\\mathbf{x}^* = \\mathbf{b}^\\top\\mathbf{y}^*, es decir, Z^* = W^*.\n\n\n\nEntre un primal y su dual solo pueden darse tres situaciones:\n\n\nLos dos tienen solución óptima, con Z^* = W^*.\nUno tiene Z no acotada y el otro no es factible.\nNinguno de los dos es factible.\n\n\n\nAdemás, el Símplex resuelve los dos a la vez: la fila Z de la tabla óptima contiene \\mathbf{y}^* bajo las holguras."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#construir-un-dual",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#construir-un-dual",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#construir-y-usar-un-dual",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#construir-y-usar-un-dual",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Construir un dual",
-    "text": "Construir un dual\n\n\\begin{aligned}\n\\min\\ Z &= 3x_1 + 2x_2 + x_3\\\\\n\\text{s.a.}\\ \\ x_1 + x_2 &\\ge 4\\\\\nx_1 - x_3 &= 1\\\\\nx_2 + x_3 &\\le 6\\\\\nx_1, x_2 &\\ge 0,\\quad x_3 \\text{ libre}\n\\end{aligned}\n\n\nEscribe el problema dual.\nComprueba que \\mathbf{x} = (0, 4, -1) y \\mathbf{y} = (2, -1, 0) son factibles y tienen el mismo valor. ¿Qué concluyes?"
+    "section": "Construir y usar un dual",
+    "text": "Construir y usar un dual\nHoja 1 · ejercicio 5.1\n\n\\begin{aligned}\n\\max\\ Z &= 3x_1 + 2x_2 + 4x_3\\\\\n\\text{s.a.}\\ \\ x_1 - x_2 &\\le 6\\\\\n3x_1 - 2x_2 + 2x_3 &\\ge 5\\\\\n2x_2 + x_3 &= 8\\\\\nx_1, x_3 &\\ge 0, \\quad x_2 \\text{ libre}\n\\end{aligned}\n\n\nEscribe el problema dual.\nComprueba que \\mathbf{x} = (0, 0, 8) es factible para el primal y que \\mathbf{y} = (6, 0, 4) es factible para el dual. ¿Qué dice la dualidad débil?\nComprueba que \\mathbf{x} = (0, -6, 20) es factible. ¿Es óptima?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#holgura-complementaria",
@@ -1379,11 +1386,11 @@
     "text": "Coste reducido\n\nEl coste reducido de la variable x_j es \\bar c_j = c_j - \\mathbf{a}_j^\\top\\mathbf{y}^*: lo que aporta una unidad de x_j menos lo que valen, a precios sombra, los recursos que consume. En el óptimo, \\bar c_j \\le 0 (máximo), y vale 0 si x_j &gt; 0.\n\n\nUn Descafeinado que usara 1 h de tostadora y 1 h de envasado y diera 250 € por lote:\n\n\\bar c_3 = 2{,}5 - (1 \\cdot 1 + 1 \\cdot 2) = -0{,}5\n\n\n\nCada lote haría perder 50 €: no se produce. Entraría en el plan si su beneficio superase los 300 €."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#holgura-complementaria-a-mano",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#holgura-complementaria-a-mano",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#holgura-complementaria-1",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#holgura-complementaria-1",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Holgura complementaria a mano",
-    "text": "Holgura complementaria a mano\n\n\\begin{aligned}\n\\max\\ Z &= x_1 + 5x_2 + 2x_3\\\\\n\\text{s.a.}\\ \\ 3x_1 + 2x_2 &\\le 8\\\\\n2x_1 + x_2 + 2x_3 &\\le 12\\\\\nx_2 + x_3 &\\le 12,\\qquad x_1, x_2, x_3 \\ge 0\n\\end{aligned}\n\n\nComprueba que \\mathbf{x} = (0, 4, 4) es factible y calcula su Z.\nUsa la holgura complementaria para obtener los precios sombra y demuestra que \\mathbf{x} es óptima.\n¿Cuánto tendría que aportar x_1 para que compensara producirla?"
+    "section": "Holgura complementaria",
+    "text": "Holgura complementaria\nHoja 1 · ejercicio 5.3\n\n\\begin{aligned}\n\\max\\ Z &= 3x_1 + 2x_2 + 4x_3\\\\\n\\text{s.a.}\\ \\ 3x_1 + 2x_2 + x_3 &\\le 10\\\\\n3x_2 + x_3 &\\le 7\\\\\nx_1 + x_2 &\\le 6, \\qquad \\mathbf{x} \\ge \\mathbf{0}\n\\end{aligned}\n\n\nComprueba que \\mathbf{x} = (1, 0, 7) es factible.\nCon la holgura complementaria, calcula los precios sombra y demuestra que \\mathbf{x} es óptima.\nInterpreta el coste reducido de x_2."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#y-si-los-datos-cambian",
@@ -1456,11 +1463,11 @@
     "text": "La salida de sensibilidad\nTostadero con Descafeinado. Las dos herramientas calculan los rangos:\n\nPython (HiGHS)R (lpSolve)Código PythonCódigo R\n\n\nEstado: Optimal   Z* = 24.0\n\nVariable   valor  coste_red  coef_min  coef_max\nEspresso    3.00      0.00      3.00      6.00\nFiltro      4.00      0.00      2.50      4.00\nDescaf      0.00     -0.50      -inf      3.00\n\nRestricción  usado   dual   LD_min   LD_max\ntostado     10.00   1.00     9.00    14.00\nenvasado     7.00   2.00     5.00     7.50\ngrano        4.00   0.00   (no activa)\n\n\n\n\n[1] 0\n[1] 24\n  variable valor coef_min coef_max\n1 Espresso     3  3.0e+00        6\n2   Filtro     4  2.5e+00        4\n3   Descaf     0 -1.0e+30        3\n  restriccion dual LD_min  LD_max\n1     tostado    1  9e+00 1.4e+01\n2    envasado    2  5e+00 7.5e+00\n3       grano    0 -1e+30 1.0e+30\n[1]  0.0  0.0 -0.5\n\n\n\n\n# Análisis de sensibilidad del tostadero ampliado (Espresso, Filtro, Descafeinado)\n# con HiGHS: duales, costes reducidos y rangos (ranging).\nimport highspy\n\nh = highspy.Highs()\nh.silent()\nx = [h.addVariable(lb=0, name=n) for n in (\"Espresso\", \"Filtro\", \"Descaf\")]\nfilas = [h.addConstr(2 * x[0] + x[1] + x[2] &lt;= 10, name=\"tostado\"),\n         h.addConstr(x[0] + x[1] + x[2] &lt;= 7, name=\"envasado\"),\n         h.addConstr(x[1] &lt;= 5, name=\"grano\")]\nh.maximize(4 * x[0] + 3 * x[1] + 2.5 * x[2])\n\nsol, info, rng = h.getSolution(), h.getInfo(), h.getRanging()[1]\nprint(\"Estado:\", h.modelStatusToString(h.getModelStatus()), \"  Z* =\", info.objective_function_value)\nprint(\"\\nVariable   valor  coste_red  coef_min  coef_max\")\nfor j, v in enumerate(x):\n    print(f\"{v.name:9s} {sol.col_value[j]:6.2f} {sol.col_dual[j] + 0:9.2f} \"\n          f\"{rng.col_cost_dn.value_[j]:9.2f} {rng.col_cost_up.value_[j]:9.2f}\")\nprint(\"\\nRestricción  usado   dual   LD_min   LD_max\")\nfor i, f in enumerate((\"tostado\", \"envasado\", \"grano\")):\n    if abs(sol.row_dual[i]) &gt; 1e-9:                      # restricción activa\n        print(f\"{f:10s} {sol.row_value[i]:6.2f} {sol.row_dual[i]:6.2f} \"\n              f\"{rng.row_bound_dn.value_[i]:8.2f} {rng.row_bound_up.value_[i]:8.2f}\")\n    else:                                                # no activa: dual 0\n        print(f\"{f:10s} {sol.row_value[i]:6.2f} {0:6.2f}   (no activa)\")\n\n\n\n# Análisis de sensibilidad del tostadero ampliado (Espresso, Filtro, Descafeinado)\n# con lpSolve: duales, costes reducidos y rangos.\nlibrary(lpSolve)\n\nA &lt;- rbind(c(2, 1, 1),    # tostado\n           c(1, 1, 1),    # envasado\n           c(0, 1, 0))    # grano\nres &lt;- lp(\"max\", objective.in = c(4, 3, 2.5), const.mat = A,\n          const.dir = rep(\"&lt;=\", 3), const.rhs = c(10, 7, 5), compute.sens = TRUE)\n\nres$status                                  # 0 = óptimo\nres$objval\ndata.frame(variable = c(\"Espresso\", \"Filtro\", \"Descaf\"), valor = res$solution,\n           coef_min = res$sens.coef.from, coef_max = res$sens.coef.to)\ndata.frame(restriccion = c(\"tostado\", \"envasado\", \"grano\"),\n           dual = res$duals[1:3], LD_min = res$duals.from[1:3], LD_max = res$duals.to[1:3])\nres$duals[4:6]                              # costes reducidos de las variables"
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#leer-un-informe",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#leer-un-informe",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#informe-de-sensibilidad-de-lpsolve",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#informe-de-sensibilidad-de-lpsolve",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Leer un informe",
-    "text": "Leer un informe\nPlan de 4 semanas de la sección 1.1 (demanda 40, 70, 60, 30; capacidad 60 lotes por semana). Salida de HiGHS:\nEstado: Optimal   coste = 4520.0\n\nSemana  x_t   I_t   dual_balance   coste_red_x\n    1    60    20        21.00         -1.00\n    2    60    10        23.00         -1.00\n    3    50     0        25.00          0.00\n    4    30     0        23.00          0.00\n\n\n\n¿Por qué en la semana 1 se tuestan más lotes de los que se venden?\n¿Qué significa el dual 25 del balance de la semana 3? ¿Y el 21 de la semana 1?\nSi la demanda de la semana 4 sube en 5 lotes, ¿cuánto sube el coste?\n¿Cuánto pagarías como mucho por poder tostar un lote más en la semana 2?"
+    "section": "Informe de sensibilidad de lpSolve",
+    "text": "Informe de sensibilidad de lpSolve\nHoja 1 · ejercicio 6.3\nUn taller fabrica mesas, sillas y estanterías con beneficios de 70, 30 y 50 € por unidad. Usa madera (4, 1 y 3 m² por unidad; 120 m² disponibles), carpintería (2, 1 y 2 h; 70 h) y acabado (1; 0,5 y 2 h; 50 h). lpSolve (R) da este informe:\n\n\n[1] 2350\n    producto valor  coef_min coef_max\n1       mesa    25  6.00e+01      120\n2      silla    20  1.75e+01       35\n3 estanteria     0 -1.00e+30       65\n      recurso dual LD_min  LD_max\n1      madera    5  7e+01 1.4e+02\n2 carpinteria   25  6e+01 1.0e+02\n3     acabado    0 -1e+30 1.0e+30\n\n\n\n\nSi el beneficio de una mesa sube a 100 €, ¿cambia el plan? ¿Cuál es el nuevo beneficio?\n¿Y si el beneficio de una silla baja a 15 €?\nSi hubiera 90 horas de carpintería, ¿cuánto subiría el beneficio?\n¿Por qué el acabado aparece con $$1e+30?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#section-6",
@@ -1610,11 +1617,18 @@
     "text": "Variantes del problema de asignación\n\n\nMaximizar (beneficios, afinidades): restar cada valor del mayor de la tabla y minimizar esos «costes de oportunidad».\n\n\n\n\nDesbalanceado (más tareas que agentes, o al revés): añadir agentes o tareas ficticios con coste 0.\n\n\n\n\nAsignación prohibida: coste M muy grande.\n\n\n\n\nUn agente puede hacer dos tareas: se duplica su fila (dos copias con los mismos costes), y cada copia hace una."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#transporte-y-asignación-a-mano",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#transporte-y-asignación-a-mano",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#vogel-frente-a-la-esquina-noroeste",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#vogel-frente-a-la-esquina-noroeste",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Transporte y asignación a mano",
-    "text": "Transporte y asignación a mano\n1. Tres almacenes con oferta (30, 40, 30) y tres clientes con demanda (20, 35, 35). Costes unitarios:\n\n\n\n\nCliente 1\nCliente 2\nCliente 3\n\n\n\n\nAlmacén 1\n2\n3\n6\n\n\nAlmacén 2\n5\n8\n3\n\n\nAlmacén 3\n7\n5\n7\n\n\n\nEquilibra el problema, obtén una solución inicial con Vogel y mejórala con MODI.\n2. Tres comerciales y cuatro zonas; ventas esperadas (miles de €): (12, 9, 15, 10), (8, 11, 13, 9) y (14, 10, 12, 13). ¿Qué zona cubre cada comercial para vender lo máximo?"
+    "section": "Vogel frente a la esquina noroeste",
+    "text": "Vogel frente a la esquina noroeste\nHoja 1 · ejercicio 7.5 · apartados a–c\n\n\nTres fábricas (F1–F3) abastecen a cuatro distribuidores (D1–D4). Coste en euros por tonelada:\n\n\n\n\nD1\nD2\nD3\nD4\nOferta\n\n\n\n\nF1\n7\n15\n8\n6\n50\n\n\nF2\n10\n4\n9\n15\n60\n\n\nF3\n7\n7\n13\n8\n50\n\n\nDemanda\n30\n40\n60\n30\n\n\n\n\n\n\nObtén una solución inicial con la esquina noroeste y otra con el método de Vogel. Compara sus costes.\nAplica MODI desde la solución de Vogel hasta el óptimo.\n¿En qué porcentaje supera al óptimo cada solución inicial?"
+  },
+  {
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#cinco-traductores-para-cuatro-documentos",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#cinco-traductores-para-cuatro-documentos",
+    "title": "Tema 1 · Programación matemática determinista",
+    "section": "Cinco traductores para cuatro documentos",
+    "text": "Cinco traductores para cuatro documentos\nHoja 1 · ejercicio 7.11\n\n\nUna agencia tiene cuatro documentos urgentes (D1–D4) y cinco traductores (T1–T5). Cada documento lo traduce una sola persona y cada persona traduce como mucho un documento. Horas estimadas:\n\n\n\n\nD1\nD2\nD3\nD4\n\n\n\n\nT1\n16\n4\n6\n18\n\n\nT2\n14\n14\n4\n3\n\n\nT3\n7\n18\n4\n12\n\n\nT4\n20\n9\n17\n17\n\n\nT5\n10\n11\n16\n16\n\n\n\n\n\nPrepara el problema para el método húngaro.\nResuélvelo. ¿Quién se queda sin documento?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#section-7",
@@ -1736,18 +1750,25 @@
     "text": "La formulación importa\nDos formas correctas de decir «solo se sirve desde almacenes abiertos»:\n\n\\text{débil: } \\sum_{j} x_{ij} \\le 80\\, y_i \\ \\ (\\text{25 restricciones}) \\qquad\\quad \\text{fuerte: } x_{ij} \\le y_i \\ \\ (\\text{2.000 restricciones})\n\n\n\n\n\nDébil\nFuerte\n\n\n\n\nCota de la relajación\n1.087,975\n2.151,2\n\n\nNodos con GLPK\n81.077\n1\n\n\nNodos con HiGHS (cortes)\n3 (1.463)\n1 (0)\n\n\n\n\nMás restricciones pueden hacer el problema mucho más fácil: lo que importa es lo ajustada que sea la relajación."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#modelar-con-binarias",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#modelar-con-binarias",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#seis-inversiones-con-condiciones-lógicas",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#seis-inversiones-con-condiciones-lógicas",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Modelar con binarias",
-    "text": "Modelar con binarias\n1. Una cadena puede abrir tiendas en cuatro barrios, A, B, C y D, con beneficios anuales de 60, 45, 50 y 40 mil € y costes de apertura de 120, 80, 100 y 70 mil €. Presupuesto: 250 mil €. Si abre en A, tiene que abrir en B; no puede abrir en C y en D a la vez, y quiere al menos dos tiendas. Formula el modelo.\n2. Resuelve con branch and bound (profundidad, primero la rama \\le):\n\n\\max\\ Z = 6x_1 + 9x_2 \\quad \\text{s.a.} \\quad 3x_1 + 4x_2 \\le 21, \\quad x_1 + 8x_2 \\le 17, \\quad x_1, x_2 \\ge 0 \\text{ enteras}"
+    "section": "Seis inversiones con condiciones lógicas",
+    "text": "Seis inversiones con condiciones lógicas\nHoja 1 · ejercicio 8.6 · apartados a–c\n\n\n\nEl comité de inversiones de una empresa de logística estudia seis proyectos. Cada uno se hace entero o no se hace. Datos en cientos de miles de euros:\n\n\n\nProyecto\n1\n2\n3\n4\n5\n6\n\n\n\n\nVAN\n15\n9\n7\n19\n18\n5\n\n\nCapital necesario\n20\n10\n45\n45\n40\n25\n\n\n\nHay 120 de capital disponible.\n\nAdemás:\n\nLos proyectos 1 y 2 son dos ubicaciones alternativas para un nuevo centro logístico: como mucho se hace uno.\nEl 3 (flota eléctrica) y el 4 (automatización) solo tienen sentido si se abre el centro nuevo, sea con el 1 o con el 2.\nEl 5 (software de gestión) y el 6 (formación del personal) van juntos: o los dos o ninguno.\nEl equipo directivo puede gestionar como mucho tres proyectos.\n\n\n\nFormula un modelo de programación entera binaria.\nResuélvelo con software. ¿Qué proyectos se hacen y qué VAN se obtiene?\nUn compañero escribe la segunda condición como y_3 + y_4 \\le y_1 + y_2. ¿Es correcto? ¿Qué cartera daría su modelo?"
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#leer-un-log",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#leer-un-log",
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#branch-and-bound-a-mano",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#branch-and-bound-a-mano",
     "title": "Tema 1 · Programación matemática determinista",
-    "section": "Leer un log",
-    "text": "Leer un log\nCon el log de GLPK de la formulación débil (dos slides atrás):\n\n¿Cuál fue la primera solución entera encontrada y qué gap tenía?\n¿Por qué la cota sube a lo largo del log y la incumbente baja?\nSi se hubiera parado el solver en el gap del 5,2 %, ¿qué se sabría del óptimo?\n¿Por qué la formulación fuerte no necesita ramificar?"
+    "section": "Branch and bound a mano",
+    "text": "Branch and bound a mano\nHoja 1 · ejercicio 8.4\n\n\\max\\ Z = 6x_1 + 7x_2 \\quad \\text{s.a.} \\quad 5x_1 + x_2 \\le 30, \\quad 4x_1 + 6x_2 \\le 19, \\quad x_1, x_2 \\ge 0 \\text{ enteras}\n\n\nResuelve la relajación lineal gráficamente. ¿Sirve redondear?\nAplica branch and bound (ramificar la variable más fraccionaria; explorar primero el último nodo creado, con la rama \\le antes). Dibuja el árbol."
+  },
+  {
+    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#leer-el-log-de-glpk",
+    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#leer-el-log-de-glpk",
+    "title": "Tema 1 · Programación matemática determinista",
+    "section": "Leer el log de GLPK",
+    "text": "Leer el log de GLPK\nHoja 1 · ejercicio 8.5\nUn modelo de apertura de almacenes (20 ubicaciones, 60 clientes, problema de mínimo) se ha resuelto con GLPK desde R. Extracto del log:\n+   262: mip =     not found yet &gt;=              -inf        (1; 0)\n+   371: &gt;&gt;&gt;&gt;&gt;   2.199700000e+03 &gt;=   9.446666667e+02  57.1% (21; 0)\n+   611: &gt;&gt;&gt;&gt;&gt;   1.895300000e+03 &gt;=   1.143783333e+03  39.7% (67; 3)\n+  2400: &gt;&gt;&gt;&gt;&gt;   1.851900000e+03 &gt;=   1.342116667e+03  27.5% (377; 52)\n+  7257: &gt;&gt;&gt;&gt;&gt;   1.826000000e+03 &gt;=   1.488500000e+03  18.5% (1072; 237)\n+ 18793: &gt;&gt;&gt;&gt;&gt;   1.788000000e+03 &gt;=   1.641300000e+03   8.2% (2261; 917)\n+ 24177: &gt;&gt;&gt;&gt;&gt;   1.747500000e+03 &gt;=   1.745200000e+03   0.1% (868; 3782)\n+ 24223: mip =   1.747500000e+03 &gt;=     tree is empty   0.0% (0; 7031)\nINTEGER OPTIMAL SOLUTION FOUND\n[1] \"success\"\n[1] 1747.5\n[1]  4  8 10 13\n\n\n\n\n¿Cuál fue la primera solución entera encontrada y qué gap tenía?\n¿Qué significan las dos cifras entre paréntesis?\nSi se hubiera parado el solver con un gap del 8,2 %, ¿qué sabríamos del óptimo?\n¿Cuántos almacenes se abren y cuál es el coste óptimo?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#section-8",
