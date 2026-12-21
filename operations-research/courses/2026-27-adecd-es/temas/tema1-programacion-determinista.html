@@ -99,7 +99,7 @@
     code span.vs { color: #5c5850; } /* VerbatimString */
     code span.wa { color: #b5401c; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-6b8f6c0a2555b0505abd62e3bf5a7f55.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-b56703c1baa72fcecdbfd35eff3f5c82.css">
   <link rel="stylesheet" href="../../../assets/css/fuentes.css">
   <link rel="stylesheet" href="../../../assets/css/io-interactivos.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
@@ -215,6 +215,8 @@
   <script src="../../../assets/js/io-sensibilidad.js"></script>
   <script src="../../../assets/js/io-redes.js"></script>
   <script src="../../../assets/js/io-bb.js"></script>
+  <script src="../../../assets/js/io-pd.js"></script>
+  <script src="../../../assets/js/io-mo.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -608,7 +610,7 @@ x_t,\ I_t &amp;\ge 0, &amp;&amp; I_0 = 0
 </tr>
 <tr class="odd">
 <td style="text-align: left;">C (renta variable)</td>
-<td style="text-align: center;">8 %</td>
+<td style="text-align: center;">9 %</td>
 <td style="text-align: center;">6</td>
 </tr>
 </tbody>
@@ -2985,7 +2987,7 @@ grano     usado =  4.00   dual =  0.00
 <li>¿Cuál es el plan óptimo y qué beneficio da?</li>
 <li>¿Qué recursos se agotan? ¿Cuánto grano sobra?</li>
 <li>¿Por qué no se tuesta Descafeinado? ¿A partir de qué beneficio por lote compensaría?</li>
-<li>Te ofrecen una hora más de envasado por 150 €. ¿La aceptas?</li>
+<li>Te ofrecen media hora más de envasado por 75 €. ¿La aceptas?</li>
 </ol>
 </section>
 <section id="section-5" class="slide level2 cierre">
@@ -3735,8 +3737,8 @@ x_{ij} &amp;\ge 0
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">A</th>
-<td class="celda"><span class="coste">8</span><span class="fragment" data-fragment-index="1">40</span></td>
-<td class="celda"><span class="coste">11</span><span class="fragment" data-fragment-index="2">10</span></td>
+<td class="celda"><span class="coste">8</span><span class="asig fragment" data-fragment-index="1">40</span></td>
+<td class="celda"><span class="coste">11</span><span class="asig fragment" data-fragment-index="2">10</span></td>
 <td class="celda"><span class="coste">15</span></td>
 <td class="celda"><span class="coste">5</span></td>
 <td class="margen">50</td>
@@ -3744,8 +3746,8 @@ x_{ij} &amp;\ge 0
 <tr class="even">
 <th data-quarto-table-cell-role="th">B</th>
 <td class="celda"><span class="coste">13</span></td>
-<td class="celda"><span class="coste">3</span><span class="fragment" data-fragment-index="3">35</span></td>
-<td class="celda"><span class="coste">6</span><span class="fragment" data-fragment-index="4">25</span></td>
+<td class="celda"><span class="coste">3</span><span class="asig fragment" data-fragment-index="3">35</span></td>
+<td class="celda"><span class="coste">6</span><span class="asig fragment" data-fragment-index="4">25</span></td>
 <td class="celda"><span class="coste">13</span></td>
 <td class="margen">60</td>
 </tr>
@@ -3753,8 +3755,8 @@ x_{ij} &amp;\ge 0
 <th data-quarto-table-cell-role="th">C</th>
 <td class="celda"><span class="coste">5</span></td>
 <td class="celda"><span class="coste">11</span></td>
-<td class="celda"><span class="coste">8</span><span class="fragment" data-fragment-index="5">10</span></td>
-<td class="celda"><span class="coste">9</span><span class="fragment" data-fragment-index="6">30</span></td>
+<td class="celda"><span class="coste">8</span><span class="asig fragment" data-fragment-index="5">10</span></td>
+<td class="celda"><span class="coste">9</span><span class="asig fragment" data-fragment-index="6">30</span></td>
 <td class="margen">40</td>
 </tr>
 <tr class="fila-demanda even">
@@ -3865,25 +3867,25 @@ x_{ij} &amp;\ge 0
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">A</th>
-<td class="celda"><span class="coste">8</span><span class="fragment" data-fragment-index="5">20</span></td>
+<td class="celda"><span class="coste">8</span><span class="asig fragment" data-fragment-index="5">20</span></td>
 <td class="celda"><span class="coste">11</span></td>
 <td class="celda"><span class="coste">15</span></td>
-<td class="celda"><span class="coste">5</span><span class="fragment" data-fragment-index="6">30</span></td>
+<td class="celda"><span class="coste">5</span><span class="asig fragment" data-fragment-index="6">30</span></td>
 <td class="margen">50</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">B</th>
 <td class="celda"><span class="coste">13</span></td>
-<td class="celda"><span class="coste">3</span><span class="fragment" data-fragment-index="1">45</span></td>
-<td class="celda"><span class="coste">6</span><span class="fragment" data-fragment-index="2">15</span></td>
+<td class="celda"><span class="coste">3</span><span class="asig fragment" data-fragment-index="1">45</span></td>
+<td class="celda"><span class="coste">6</span><span class="asig fragment" data-fragment-index="2">15</span></td>
 <td class="celda"><span class="coste">13</span></td>
 <td class="margen">60</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">C</th>
-<td class="celda"><span class="coste">5</span><span class="fragment" data-fragment-index="4">20</span></td>
+<td class="celda"><span class="coste">5</span><span class="asig fragment" data-fragment-index="4">20</span></td>
 <td class="celda"><span class="coste">11</span></td>
-<td class="celda"><span class="coste">8</span><span class="fragment" data-fragment-index="3">20</span></td>
+<td class="celda"><span class="coste">8</span><span class="asig fragment" data-fragment-index="3">20</span></td>
 <td class="celda"><span class="coste">9</span></td>
 <td class="margen">40</td>
 </tr>
@@ -3935,7 +3937,7 @@ x_{ij} &amp;\ge 0
 <td class="celda"><span class="coste">15</span><span class="reducido fragment" data-fragment-index="2">1</span></td>
 <td class="celda entra fragment resalta-celda" data-fragment-index="3"><span class="coste">5</span><span class="reducido negativo fragment" data-fragment-index="2">−10</span><span class="signo fragment" data-fragment-index="4">+θ</span></td>
 <td class="margen">50</td>
-<td class="fragment" data-fragment-index="1">0</td>
+<td class="potencial fragment" data-fragment-index="1">0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">B</th>
@@ -3944,7 +3946,7 @@ x_{ij} &amp;\ge 0
 <td class="celda"><span class="coste">6</span><span class="asig">25</span><span class="signo fragment" data-fragment-index="4">−θ</span></td>
 <td class="celda"><span class="coste">13</span><span class="reducido fragment" data-fragment-index="2">6</span></td>
 <td class="margen">60</td>
-<td class="fragment" data-fragment-index="1">−8</td>
+<td class="potencial fragment" data-fragment-index="1">−8</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">C</th>
@@ -3953,7 +3955,7 @@ x_{ij} &amp;\ge 0
 <td class="celda"><span class="coste">8</span><span class="asig">10</span><span class="signo fragment" data-fragment-index="4">+θ</span></td>
 <td class="celda"><span class="coste">9</span><span class="asig">30</span><span class="signo fragment" data-fragment-index="4">−θ</span></td>
 <td class="margen">40</td>
-<td class="fragment" data-fragment-index="1">−6</td>
+<td class="potencial fragment" data-fragment-index="1">−6</td>
 </tr>
 <tr class="fila-demanda even">
 <th data-quarto-table-cell-role="th">Demanda</th>
@@ -3966,10 +3968,10 @@ x_{ij} &amp;\ge 0
 </tr>
 <tr class="fila-potencial odd">
 <th class="fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">v_j</span></th>
-<td class="fragment" data-fragment-index="1">8</td>
-<td class="fragment" data-fragment-index="1">11</td>
-<td class="fragment" data-fragment-index="1">14</td>
-<td class="fragment" data-fragment-index="1">15</td>
+<td class="potencial fragment" data-fragment-index="1">8</td>
+<td class="potencial fragment" data-fragment-index="1">11</td>
+<td class="potencial fragment" data-fragment-index="1">14</td>
+<td class="potencial fragment" data-fragment-index="1">15</td>
 <td></td>
 <td></td>
 </tr>
@@ -4004,7 +4006,7 @@ x_{ij} &amp;\ge 0
 <td class="celda"><span class="coste">15</span><span class="reducido fragment" data-fragment-index="2">11</span></td>
 <td class="celda"><span class="coste">5</span><span class="asig">10</span><span class="signo fragment" data-fragment-index="4">+θ</span></td>
 <td class="margen">50</td>
-<td class="fragment" data-fragment-index="1">0</td>
+<td class="potencial fragment" data-fragment-index="1">0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">B</th>
@@ -4013,7 +4015,7 @@ x_{ij} &amp;\ge 0
 <td class="celda"><span class="coste">6</span><span class="asig">15</span></td>
 <td class="celda"><span class="coste">13</span><span class="reducido fragment" data-fragment-index="2">6</span></td>
 <td class="margen">60</td>
-<td class="fragment" data-fragment-index="1">2</td>
+<td class="potencial fragment" data-fragment-index="1">2</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">C</th>
@@ -4022,7 +4024,7 @@ x_{ij} &amp;\ge 0
 <td class="celda"><span class="coste">8</span><span class="asig">20</span></td>
 <td class="celda"><span class="coste">9</span><span class="asig">20</span><span class="signo fragment" data-fragment-index="4">−θ</span></td>
 <td class="margen">40</td>
-<td class="fragment" data-fragment-index="1">4</td>
+<td class="potencial fragment" data-fragment-index="1">4</td>
 </tr>
 <tr class="fila-demanda even">
 <th data-quarto-table-cell-role="th">Demanda</th>
@@ -4035,10 +4037,10 @@ x_{ij} &amp;\ge 0
 </tr>
 <tr class="fila-potencial odd">
 <th class="fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">v_j</span></th>
-<td class="fragment" data-fragment-index="1">8</td>
-<td class="fragment" data-fragment-index="1">1</td>
-<td class="fragment" data-fragment-index="1">4</td>
-<td class="fragment" data-fragment-index="1">5</td>
+<td class="potencial fragment" data-fragment-index="1">8</td>
+<td class="potencial fragment" data-fragment-index="1">1</td>
+<td class="potencial fragment" data-fragment-index="1">4</td>
+<td class="potencial fragment" data-fragment-index="1">5</td>
 <td></td>
 <td></td>
 </tr>
@@ -4075,7 +4077,7 @@ x_{ij} &amp;\ge 0
 <td class="celda"><span class="coste">15</span><span class="reducido fragment" data-fragment-index="2">4</span></td>
 <td class="celda"><span class="coste">5</span><span class="asig">30</span></td>
 <td class="margen">50</td>
-<td class="fragment" data-fragment-index="1">0</td>
+<td class="potencial fragment" data-fragment-index="1">0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">B</th>
@@ -4084,7 +4086,7 @@ x_{ij} &amp;\ge 0
 <td class="celda"><span class="coste">6</span><span class="asig">15</span></td>
 <td class="celda"><span class="coste">13</span><span class="reducido fragment" data-fragment-index="2">13</span></td>
 <td class="margen">60</td>
-<td class="fragment" data-fragment-index="1">−5</td>
+<td class="potencial fragment" data-fragment-index="1">−5</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">C</th>
@@ -4093,7 +4095,7 @@ x_{ij} &amp;\ge 0
 <td class="celda"><span class="coste">8</span><span class="asig">20</span></td>
 <td class="celda"><span class="coste">9</span><span class="reducido fragment" data-fragment-index="2">7</span></td>
 <td class="margen">40</td>
-<td class="fragment" data-fragment-index="1">−3</td>
+<td class="potencial fragment" data-fragment-index="1">−3</td>
 </tr>
 <tr class="fila-demanda even">
 <th data-quarto-table-cell-role="th">Demanda</th>
@@ -4106,10 +4108,10 @@ x_{ij} &amp;\ge 0
 </tr>
 <tr class="fila-potencial odd">
 <th class="fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">v_j</span></th>
-<td class="fragment" data-fragment-index="1">8</td>
-<td class="fragment" data-fragment-index="1">8</td>
-<td class="fragment" data-fragment-index="1">11</td>
-<td class="fragment" data-fragment-index="1">5</td>
+<td class="potencial fragment" data-fragment-index="1">8</td>
+<td class="potencial fragment" data-fragment-index="1">8</td>
+<td class="potencial fragment" data-fragment-index="1">11</td>
+<td class="potencial fragment" data-fragment-index="1">5</td>
 <td></td>
 <td></td>
 </tr>
@@ -4166,7 +4168,7 @@ IO.redTransporte("red-optima", {
 <td>8</td>
 <td>10</td>
 <td>11</td>
-<td class="fragment" data-fragment-index="1">5</td>
+<td class="potencial fragment" data-fragment-index="1">5</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">B</th>
@@ -4174,7 +4176,7 @@ IO.redTransporte("red-optima", {
 <td>18</td>
 <td>10</td>
 <td>7</td>
-<td class="fragment" data-fragment-index="1">4</td>
+<td class="potencial fragment" data-fragment-index="1">4</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">C</th>
@@ -4182,7 +4184,7 @@ IO.redTransporte("red-optima", {
 <td>15</td>
 <td>11</td>
 <td>8</td>
-<td class="fragment" data-fragment-index="1">7</td>
+<td class="potencial fragment" data-fragment-index="1">7</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">D</th>
@@ -4190,7 +4192,7 @@ IO.redTransporte("red-optima", {
 <td>7</td>
 <td>6</td>
 <td>9</td>
-<td class="fragment" data-fragment-index="1">6</td>
+<td class="potencial fragment" data-fragment-index="1">6</td>
 </tr>
 </tbody>
 </table>
@@ -4281,10 +4283,10 @@ x_{ij} &amp;\in \{0, 1\}
 </tr>
 <tr class="fila-potencial odd">
 <th class="fragment" data-quarto-table-cell-role="th" data-fragment-index="1">mín.</th>
-<td class="fragment" data-fragment-index="1">0</td>
-<td class="fragment" data-fragment-index="1">1</td>
-<td class="fragment" data-fragment-index="1">0</td>
-<td class="fragment" data-fragment-index="1">1</td>
+<td class="potencial fragment" data-fragment-index="1">0</td>
+<td class="potencial fragment" data-fragment-index="1">1</td>
+<td class="potencial fragment" data-fragment-index="1">0</td>
+<td class="potencial fragment" data-fragment-index="1">1</td>
 </tr>
 </tbody>
 </table>

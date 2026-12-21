@@ -287,3 +287,57 @@
 .io-arbol svg { max-height: 470px; }
 .io-columna-bb { flex: 0 0 40%; }
 .io-salida-bb { font-size: 0.85em; margin-top: 0.2em; }
+
+/* ---------- Programación dinámica: red por etapas (io-pd.js) ---------- */
+.io-fila-pd { align-items: flex-start; }
+.io-red-pd { flex: 0 0 54%; }
+.io-red-pd.sola { flex: 1 1 100%; margin: 0 auto; }
+.io-columna-pd { flex: 1 1 auto; min-width: 0; }
+.io-plot .etiqueta-etapa { fill: var(--io-gris); font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
+.io-plot .arco-pd { stroke: var(--io-gris-claro); stroke-width: 1.6; }
+.io-plot .arco-pd.politica { stroke: var(--io-acento); stroke-width: 1.8; stroke-opacity: 0.55; }
+.io-plot .arco-pd.ruta { stroke: var(--io-acento); stroke-width: 4.5; stroke-opacity: 1; stroke-linecap: round; }
+.io-plot .peso-arco { fill: var(--io-gris); font-size: 17px; paint-order: stroke; stroke: var(--io-papel); stroke-width: 5px; }
+.io-plot .peso-arco.ruta { fill: var(--io-acento); font-weight: 600; }
+.io-plot .nodo-pd { fill: var(--io-papel); stroke: var(--io-tinta); stroke-width: 1.6; }
+.io-plot .nodo-pd.actual { stroke: var(--io-acento); stroke-width: 2.6; }
+.io-plot .nodo-pd.ruta { fill: var(--io-acento); stroke: var(--io-acento); }
+.io-plot .nombre-nodo-pd { font-size: 18px; font-weight: 600; pointer-events: none; stroke: none; }
+.io-plot .nodo-pd.ruta + .nombre-nodo-pd { fill: var(--io-papel); }
+.io-plot .valor-nodo-pd { fill: var(--io-acento); font-size: 18px; font-weight: 600; }
+.io-tabla-pd th, .io-tabla-pd td { text-align: center; min-width: 2.6em; white-space: nowrap; }
+.reveal .io-tabla-pd thead th { border-top: 1.5px solid var(--io-tinta); border-bottom: 1px solid var(--io-tinta); }
+.reveal .io-tabla-pd tbody tr:last-child td, .reveal .io-tabla-pd tbody tr:last-child th { border-bottom: 1.5px solid var(--io-tinta); }
+.io-tabla-pd tbody th { color: var(--io-gris); font-weight: 600; }
+.io-tabla-pd td.opt { color: var(--io-acento); font-weight: 600; }
+.reveal .io-tabla-pd .col-opt { border-left: 1px solid var(--io-gris-claro); }
+
+/* ---------- Multiobjetivo: espacio de decisiones y de objetivos (io-mo.js) ---------- */
+.io-fila-mo { align-items: flex-start; gap: 1.2em; }
+.io-mo-panel { flex: 1 1 50%; min-width: 0; }
+.io-mo-panel.unico { flex: 1 1 100%; }
+.io-plot.io-mo-puntos { max-height: 430px; }
+.io-plot.io-mo-puntos .num-eje { font-size: 19px; }
+.io-plot.io-mo-puntos .etiqueta-eje { font-size: 22px; }
+.io-salida-mo { font-size: 0.82em; margin-top: 0.3em; }
+.io-salida-mo.lateral { flex: 1 1 auto; margin-top: 2.2em; }
+.io-plot .titulo-panel { fill: var(--io-gris); font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
+.io-plot .frontera { fill: none; stroke: var(--io-acento); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.io-plot .vertice-frontera { fill: var(--io-acento); }
+.io-plot .ideal { fill: var(--io-papel); stroke: var(--io-acento); stroke-width: 2.2; }
+.io-plot .etiqueta-ideal { fill: var(--io-acento); font-size: 18px; }
+.io-plot .punto-mo { fill: var(--io-tinta); stroke: var(--io-papel); stroke-width: 2; }
+.io-plot .punto-mo.eficiente, .io-plot .punto-mo.optimo-mo { fill: var(--io-acento); }
+.io-plot .punto-mo.no-factible { fill: var(--io-papel); stroke: var(--io-tinta); }
+.io-plot .punto-mo.dominador { fill: var(--io-papel); stroke: var(--io-acento); stroke-width: 2.5; }
+.io-plot .cono-dominancia { fill: var(--io-secundario); fill-opacity: 0.12; stroke: none; }
+.io-plot .flecha-dominancia { stroke: var(--io-gris); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.io-plot .region-eps { fill: var(--io-acento); fill-opacity: 0.12; stroke: none; }
+.io-plot .linea-eps { stroke: var(--io-acento); stroke-width: 1.8; stroke-dasharray: 7 5; }
+.io-plot .etiqueta-eps { fill: var(--io-acento); font-size: 20px; font-style: italic; }
+.io-plot .punto-alt { fill: var(--io-tinta); stroke: var(--io-papel); stroke-width: 2; }
+.io-plot .punto-alt.dominada { fill: var(--io-papel); stroke: var(--io-gris); stroke-width: 1.6; }
+.io-plot .punto-alt.eficiente, .io-plot .punto-alt.optima { fill: var(--io-acento); }
+.io-plot .etiqueta-alt { font-size: 20px; font-weight: 600; }
+.io-plot .envolvente { fill: none; stroke: var(--io-gris); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.io-plot .excluida { fill: var(--io-gris); fill-opacity: 0.1; stroke: none; }

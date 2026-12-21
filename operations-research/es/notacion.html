@@ -542,8 +542,16 @@ window.Quarto = {
 <td>decisión en la etapa <span class="math inline">n</span>; <span class="math inline">x_n^*(s_n)</span> es la decisión óptima</td>
 </tr>
 <tr class="even">
+<td><span class="math inline">f_n(s_n, x_n)</span></td>
+<td>valor de las etapas <span class="math inline">n,\dots,N</span> si en el estado <span class="math inline">s_n</span> se decide <span class="math inline">x_n</span> y después se actúa de forma óptima</td>
+</tr>
+<tr class="odd">
 <td><span class="math inline">f_n^*(s_n)</span></td>
 <td>valor óptimo de las etapas <span class="math inline">n,\dots,N</span> partiendo del estado <span class="math inline">s_n</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">c_{ij}</span></td>
+<td>coste (o contribución) de pasar del estado <span class="math inline">i</span> al estado <span class="math inline">j</span> en una red por etapas</td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">f_1(\mathbf{x}),\dots,f_p(\mathbf{x})</span></td>
@@ -559,11 +567,15 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\varepsilon_k</span></td>
-<td>cota del objetivo <span class="math inline">k</span> en el método <span class="math inline">\varepsilon</span>-<em>constraint</em></td>
+<td>cota del objetivo <span class="math inline">k</span> en el método <span class="math inline">\varepsilon</span>-restricción (<em>ε-constraint</em>)</td>
+</tr>
+<tr class="odd">
+<td>punto ideal, punto nadir</td>
+<td>mejor valor de cada objetivo por separado; peor valor de cada objetivo en la frontera de Pareto</td>
 </tr>
 </tbody>
 </table>
-<p><span class="nota-notacion">En PD se sigue a H&amp;L (<span class="math inline">s_n</span> para el estado). No se confunde con las holguras porque no aparecen juntas. La notación multiobjetivo es <strong>provisional</strong> hasta fijar los capítulos de Ehrgott.</span></p>
+<p><span class="nota-notacion">En PD se sigue a H&amp;L (<span class="math inline">s_n</span> para el estado, <span class="math inline">f_n</span> para el valor). No se confunde con las holguras porque no aparecen juntas, y la <span class="math inline">f</span> de PD (una función de valor por etapa) tampoco con los objetivos <span class="math inline">f_k(\mathbf{x})</span> del multiobjetivo, que se ven en otra sección. En multiobjetivo, las definiciones se escriben con todos los objetivos a minimizar (un máximo se escribe como <span class="math inline">\min -f</span>); en los ejemplos cada objetivo conserva su sentido natural.</span></p>
 </section>
 <section id="tema-3-programación-estocástica-y-robusta" class="level2">
 <h2 class="anchored" data-anchor-id="tema-3-programación-estocástica-y-robusta">Tema 3 · Programación estocástica y robusta</h2>
