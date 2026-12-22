@@ -1127,50 +1127,6 @@ f_n^*(s) = \max \bigl\{\, \underbrace{f_{n+1}^*(s)}_{\text{no hacerlo}},\ \ \und
 <li>Resuelve por programación dinámica. En las etapas 2, 3 y 4, calcula solo los estados a los que se puede llegar.</li>
 </ol>
 </section>
-<section id="agentes-de-ventas-por-regiones" class="slide level2 pizarra">
-<h2>Agentes de ventas por regiones</h2>
-<p><span class="ref-hoja">Hoja 2 · ejercicio 1.4</span></p>
-<p>Una editorial tiene 6 agentes de ventas para tres regiones. Cada región debe tener al menos uno, y no más de cuatro. Aumento de ventas (miles de €):</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Agentes</th>
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Región 1</td>
-<td style="text-align: center;">30</td>
-<td style="text-align: center;">52</td>
-<td style="text-align: center;">66</td>
-<td style="text-align: center;">76</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Región 2</td>
-<td style="text-align: center;">20</td>
-<td style="text-align: center;">45</td>
-<td style="text-align: center;">62</td>
-<td style="text-align: center;">72</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Región 3</td>
-<td style="text-align: center;">35</td>
-<td style="text-align: center;">50</td>
-<td style="text-align: center;">60</td>
-<td style="text-align: center;">66</td>
-</tr>
-</tbody>
-</table>
-<ol type="a">
-<li>Define etapas, estados y decisiones. ¿Qué estados son posibles en cada etapa?</li>
-<li>Resuelve por programación dinámica.</li>
-<li>¿Cómo cambiaría la formulación si una región pudiera quedarse sin agentes?</li>
-</ol>
-</section>
 <section id="section-1" class="slide level2 cierre">
 <h2></h2>
 <p><span class="idea">Etapas, estados y una recursión hacia atrás sirven para repartir recursos, elegir proyectos o planificar en el tiempo, siempre que el estado resuma lo que importa del pasado y no tenga demasiadas dimensiones.</span></p>
@@ -1931,55 +1887,6 @@ IO.moBiobjetivo("mo-epsilon", Object.assign({ modo: "epsilon", e: 14 }, T2.ladri
 <ol start="4" type="a">
 <li>Resuelve <span class="math inline">\max\ (1 - \lambda) f_1 + \lambda f_2</span> en función de <span class="math inline">\lambda \in (0, 1)</span>.</li>
 <li>Resuelve <span class="math inline">\max\ f_1</span> s.a. <span class="math inline">f_2 \ge \varepsilon</span> en función de <span class="math inline">\varepsilon</span>. ¿Cuánto <span class="math inline">f_1</span> se pierde por cada unidad más de <span class="math inline">f_2</span>?</li>
-</ol>
-</section>
-<section id="proyectos-que-los-pesos-no-ven" class="slide level2 pizarra">
-<h2>Proyectos que los pesos no ven</h2>
-<p><span class="ref-hoja">Hoja 2 · ejercicio 2.5</span></p>
-<p>Ocho propuestas para una obra, con su coste (miles de €) y su plazo (semanas), los dos a minimizar:</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Propuesta</th>
-<th style="text-align: center;">R1</th>
-<th style="text-align: center;">R2</th>
-<th style="text-align: center;">R3</th>
-<th style="text-align: center;">R4</th>
-<th style="text-align: center;">R5</th>
-<th style="text-align: center;">R6</th>
-<th style="text-align: center;">R7</th>
-<th style="text-align: center;">R8</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Coste</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">9</td>
-<td style="text-align: center;">11</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Plazo</td>
-<td style="text-align: center;">12</td>
-<td style="text-align: center;">9</td>
-<td style="text-align: center;">8</td>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">11</td>
-</tr>
-</tbody>
-</table>
-<ol type="a">
-<li>¿Qué propuestas son eficientes?</li>
-<li>Con <span class="math inline">\min\ (1 - \lambda) \cdot \text{coste} + \lambda \cdot \text{plazo}</span>, ¿qué propuesta sale para cada <span class="math inline">\lambda \in (0, 1)</span>? ¿Alguna eficiente no sale nunca?</li>
-<li>¿Con qué problema <span class="math inline">\varepsilon</span>-restricción se obtiene la que falta?</li>
 </ol>
 </section>
 <section id="section-3" class="slide level2 cierre">

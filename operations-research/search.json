@@ -648,14 +648,7 @@
     "href": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#la-contrapartida-con-el-conjunto-caja",
     "title": "Tema 3 · Optimización bajo incertidumbre",
     "section": "La contrapartida con el conjunto caja",
-    "text": "La contrapartida con el conjunto caja\n\n\n\\bar a_j valor nominal\n\\hat a_j desviación máxima\n\\tilde a_j valor que se dé\n\n\n\n\n\nSi \\mathbf{x} \\ge \\mathbf{0}, el peor caso es que todos los coeficientes tomen su valor más alto: \n\\sum_{j} (\\bar a_j + \\hat a_j)\\, x_j \\le b.\n\n\n\nEn la quesería: 5{,}5x_1 + 11x_2 \\le 1.100.\n\n\nPlan robusto: (60, 70), con 460 €. Nunca le falta leche: en el peor caso gasta 1.100 L."
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#con-variables-de-cualquier-signo",
-    "href": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#con-variables-de-cualquier-signo",
-    "title": "Tema 3 · Optimización bajo incertidumbre",
-    "section": "Con variables de cualquier signo",
-    "text": "Con variables de cualquier signo\n\n\n\\bar a_j valor nominal\n\\hat a_j desviación máxima\ny_j auxiliar, = |x_j|\n\n\n\n\n\\max_{\\tilde{\\mathbf{a}} \\in \\mathcal{U}^{\\text{caja}}}\\ \\tilde{\\mathbf{a}}^\\top\\mathbf{x} = \\sum_j \\bar a_j x_j + \\sum_j \\hat a_j\\, |x_j|.\n\n\n\nEl valor absoluto se linealiza con variables auxiliares y_j: \n\\sum_j \\bar a_j x_j + \\sum_j \\hat a_j\\, y_j \\le b, \\qquad -y_j \\le x_j \\le y_j, \\qquad y_j \\ge 0.\n\n\n\nEn el óptimo, y_j = |x_j|. Es la contrapartida de Soyster (1973), la primera de la optimización robusta.\n\n\nEn una restricción \\tilde{\\mathbf{a}}^\\top\\mathbf{x} \\ge b, el peor caso es el valor más bajo: la protección se resta, \\sum_j \\bar a_j x_j - \\sum_j \\hat a_j\\, y_j \\ge b. Con cualquier conjunto, igual."
+    "text": "La contrapartida con el conjunto caja\n\n\n\\bar a_j valor nominal\n\\hat a_j desviación máxima\n\\tilde a_j valor que se dé\n\n\n\n\n\nSi \\mathbf{x} \\ge \\mathbf{0}, el peor caso es que todos los coeficientes tomen su valor más alto: \n\\sum_{j} (\\bar a_j + \\hat a_j)\\, x_j \\le b.\n\n\n\nEn la quesería: 5{,}5x_1 + 11x_2 \\le 1.100.\n\n\nPlan robusto: (60, 70), con 460 €. Nunca le falta leche: en el peor caso gasta 1.100 L.\n\n\nEn una restricción «\\ge», el peor caso es el valor más bajo: \\sum_j (\\bar a_j - \\hat a_j)\\, x_j \\ge b."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#demasiado-prudente",
@@ -728,13 +721,6 @@
     "text": "El precio de la robustez\n\n\n\n\\Gamma\nPlan\nBeneficio\nPierde\nFalta leche\n\n\n\n\n0 (nominal)\n(40, 90)\n480 €\n—\n50 %\n\n\n1\n(55, 75)\n465 €\n15 € (3,1 %)\n4,6 %\n\n\n2 (caja)\n(60, 70)\n460 €\n20 € (4,2 %)\n0 %\n\n\n\n\n\nLo que empeora el objetivo de la solución robusta respecto a la nominal, a cambio de protegerse de la incertidumbre.\n\n\n\nCon \\Gamma = 1, la quesería renuncia a 15 € al día (un 3,1 %) y la probabilidad de quedarse sin leche baja del 50 % a menos del 5 %."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#y-la-probabilidad-de-incumplir",
-    "href": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#y-la-probabilidad-de-incumplir",
-    "title": "Tema 3 · Optimización bajo incertidumbre",
-    "section": "¿Y la probabilidad de incumplir?",
-    "text": "¿Y la probabilidad de incumplir?\n\n\n\\eta_{ij} desviación relativa\nJ_i inciertos de la fila i\n\\Gamma_i presupuesto de la fila i\n\n\n\nSi las desviaciones \\eta_{ij} son independientes y simétricas en [-1, 1], la solución robusta con presupuesto \\Gamma_i incumple la fila i con probabilidad \n\\le \\exp\\!\\Big(-\\frac{\\Gamma_i^2}{2\\,|J_i|}\\Big).\n\n\n\nCon 100 coeficientes inciertos en una fila, \\Gamma_i = 30 da una probabilidad de incumplir de, como mucho, un 1,1 %: basta protegerse de 30 desviaciones, no de las 100.\n\n\n\nEs una cota pensada para filas con muchos coeficientes. En la quesería (|J| = 2, \\Gamma = 1) da 0,78, cuando la probabilidad real es del 4,6 %."
-  },
-  {
     "objectID": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#la-quesería-con-cuatro-quesos-en-código",
     "href": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#la-quesería-con-cuatro-quesos-en-código",
     "title": "Tema 3 · Optimización bajo incertidumbre",
@@ -775,13 +761,6 @@
     "title": "Tema 3 · Optimización bajo incertidumbre",
     "section": "Robusto por escenarios",
     "text": "Robusto por escenarios\n\n\n\\xi^s escenario s\nf(\\mathbf{x}, \\xi^s) beneficio en s\nt peor beneficio (auxiliar)\n\n\nCon un conjunto finito de escenarios, pero sin fiarse de sus probabilidades: maximizar el peor caso. \n\\max_{\\mathbf{x}}\\ \\min_{s = 1, \\dots, S}\\ f(\\mathbf{x}, \\xi^s)\n\\quad\\Longrightarrow\\quad\n\\max_{\\mathbf{x},\\, t}\\ t \\quad \\text{s.a.} \\quad t \\le f(\\mathbf{x}, \\xi^s),\\ \\ s = 1, \\dots, S.\n\n\nLa panadería de la sección 3.1 (beneficio en €):\n\n\n\nBarras x\nPeor caso\nMedia\n\n\n\n\n50\n35\n35\n\n\n100\n25\n56,5\n\n\n150\n15\n60\n\n\n\n\n\nEl robusto hornea 50 barras (35 € seguros); el estocástico, 150 (60 € en media)."
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#con-segunda-etapa-la-forma-extensiva-del-peor-caso",
-    "href": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#con-segunda-etapa-la-forma-extensiva-del-peor-caso",
-    "title": "Tema 3 · Optimización bajo incertidumbre",
-    "section": "Con segunda etapa: la forma extensiva del peor caso",
-    "text": "Con segunda etapa: la forma extensiva del peor caso\n\n\nt peor coste (auxiliar)\n\\mathbf{y}^s segunda etapa en s\n\\mathbf{q}_s, \\mathbf{T}_s, \\mathbf{h}_s datos de s\n\n\nEn costes, como en la sección 3.4: \n\\begin{aligned}\n\\min\\ & t\\\\\n\\text{s.a.}\\ & t \\ge \\mathbf{c}^\\top\\mathbf{x} + \\mathbf{q}_s^\\top\\mathbf{y}^s, && s = 1, \\dots, S\\\\\n& \\mathbf{A}\\mathbf{x} = \\mathbf{b},\\qquad \\mathbf{T}_s\\mathbf{x} + \\mathbf{W}\\mathbf{y}^s = \\mathbf{h}_s, && s = 1, \\dots, S\\\\\n& \\mathbf{x} \\ge \\mathbf{0},\\ \\ \\mathbf{y}^s \\ge \\mathbf{0}\n\\end{aligned}\n\n\nEs la forma extensiva con la media \\sum_s p_s(\\cdot) cambiada por el peor escenario. La usa el caso integrador del agricultor (sección 3.8).\n\n\n\nAquí sí hay recurso: la segunda etapa se adapta a cada escenario. Lo que cambia es el criterio, el peor caso en lugar de la media, y que las probabilidades no intervienen."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#section-6",
@@ -900,7 +879,7 @@
     "href": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#escenarios-que-representen-la-incertidumbre",
     "title": "Tema 3 · Optimización bajo incertidumbre",
     "section": "Escenarios que representen la incertidumbre",
-    "text": "Escenarios que representen la incertidumbre\nRemedio (Tema 4): generar los escenarios muestreando la distribución de los rendimientos.\n\nCon 200 años muestreados, el modelo por escenarios (un PL de 1.203 variables) siembra 132,8 ha de trigo, 87,2 de maíz y 279,9 de remolacha, muy cerca del óptimo de B&L (135,83 / 85,07 / 279,10).\n\n\nFuera de muestra: 111.204 € de media (IC 95 %: 110.795–111.613), el mejor de todos los planes. A solo 13 € del óptimo exacto."
+    "text": "Escenarios que representen la incertidumbre\nRemedio: generar los escenarios muestreando la distribución de los rendimientos.\n\nCon 200 años muestreados, el modelo por escenarios (un PL de 1.203 variables) siembra 132,8 ha de trigo, 87,2 de maíz y 279,9 de remolacha, muy cerca del óptimo de B&L (135,83 / 85,07 / 279,10).\n\n\nFuera de muestra: 111.204 € de media (IC 95 %: 110.795–111.613), el mejor de todos los planes. A solo 13 € del óptimo exacto."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#qué-enfoque-elegir",
@@ -1334,21 +1313,7 @@
     "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#gran-m-tabla-0",
     "title": "Tema 1 · Programación matemática determinista",
     "section": "Gran M · tabla 0",
-    "text": "Gran M · tabla 0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBásica\nx_1\nx_2\ne_1\ne_2\ns_3\nR_1\nR_2\nLD\nCociente\n\n\n\n\n-Z\n2-2M\n3-4M\nM\nM\n0\n0\n0\n-10M\n\n\n\nR_1\n1\n1\n-1\n0\n0\n1\n0\n4\n4/1 = 4\n\n\nR_2\n1\n3\n0\n-1\n0\n0\n1\n6\n6/3 = 2\n\n\ns_3\n1\n0\n0\n0\n1\n0\n0\n5\n—\n\n\n\n\n\nEntra x_2: para M grande, 3 - 4M es el más negativo.\n\n\nSale R_2, con cociente 2."
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#gran-m-tabla-1",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#gran-m-tabla-1",
-    "title": "Tema 1 · Programación matemática determinista",
-    "section": "Gran M · tabla 1",
-    "text": "Gran M · tabla 1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBásica\nx_1\nx_2\ne_1\ne_2\ns_3\nR_1\nR_2\nLD\nCociente\n\n\n\n\n-Z\n1-\\tfrac{2}{3}M\n0\nM\n1-\\tfrac{1}{3}M\n0\n0\n-1+\\tfrac{4}{3}M\n-6-2M\n\n\n\nR_1\n\\tfrac{2}{3}\n0\n-1\n\\tfrac{1}{3}\n0\n1\n-\\tfrac{1}{3}\n2\n2/(\\tfrac{2}{3}) = 3\n\n\nx_2\n\\tfrac{1}{3}\n1\n0\n-\\tfrac{1}{3}\n0\n0\n\\tfrac{1}{3}\n2\n2/(\\tfrac{1}{3}) = 6\n\n\ns_3\n1\n0\n0\n0\n1\n0\n0\n5\n5/1 = 5\n\n\n\n\n\nEntra x_1: 1 - \\tfrac{2}{3}M es más negativo que 1 - \\tfrac{1}{3}M, el de e_2.\n\n\nSale R_1, con cociente 3."
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#gran-m-tabla-2",
-    "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#gran-m-tabla-2",
-    "title": "Tema 1 · Programación matemática determinista",
-    "section": "Gran M · tabla 2",
-    "text": "Gran M · tabla 2\n\n\nx_1, x_2 kg de pienso A, B\ne_1, e_2 exceso de proteína, fibra\ns_3 holgura del máximo de A\nR_i artificial, debe valer 0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBásica\nx_1\nx_2\ne_1\ne_2\ns_3\nR_1\nR_2\nLD\n\n\n\n\n-Z\n0\n0\n\\tfrac{3}{2}\n\\tfrac{1}{2}\n0\n-\\tfrac{3}{2}+M\n-\\tfrac{1}{2}+M\n-9\n\n\nx_1\n1\n0\n-\\tfrac{3}{2}\n\\tfrac{1}{2}\n0\n\\tfrac{3}{2}\n-\\tfrac{1}{2}\n3\n\n\nx_2\n0\n1\n\\tfrac{1}{2}\n-\\tfrac{1}{2}\n0\n-\\tfrac{1}{2}\n\\tfrac{1}{2}\n1\n\n\ns_3\n0\n0\n\\tfrac{3}{2}\n-\\tfrac{1}{2}\n1\n-\\tfrac{3}{2}\n\\tfrac{1}{2}\n2\n\n\n\n\n\nNingún negativo en la fila -Z (para M grande): óptima. Las artificiales valen 0.\n\n\nx_1 = 3, x_2 = 1, -Z = -9: Z^* = 9 €, como en el método gráfico."
+    "text": "Gran M · tabla 0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBásica\nx_1\nx_2\ne_1\ne_2\ns_3\nR_1\nR_2\nLD\nCociente\n\n\n\n\n-Z\n2-2M\n3-4M\nM\nM\n0\n0\n0\n-10M\n\n\n\nR_1\n1\n1\n-1\n0\n0\n1\n0\n4\n4/1 = 4\n\n\nR_2\n1\n3\n0\n-1\n0\n0\n1\n6\n6/3 = 2\n\n\ns_3\n1\n0\n0\n0\n1\n0\n0\n5\n—\n\n\n\n\n\nEntra x_2: para M grande, 3 - 4M es el más negativo.\n\n\nSale R_2, con cociente 2.\n\n\nDesde aquí es el Símplex de siempre. Dos iteraciones más (entra x_1, sale R_1) y las artificiales valen 0: x_1 = 3, x_2 = 1, Z^* = 9 €, como en el método gráfico y con las dos fases."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#el-método-de-las-dos-fases",
@@ -2394,13 +2359,6 @@
     "text": "Producción de cuatro meses\nHoja 2 · ejercicio 1.7 · apartados a y b\nUn obrador fabrica tartas por lotes. Demanda de los próximos cuatro meses: 3, 2, 4 y 1 lotes.\n\nCada mes puede fabricar hasta 5 lotes; si fabrica, paga 6 de preparación más 2 por lote.\nCada lote en el almacén a final de mes cuesta 1 (todo en cientos de €).\nNo hay inventario al empezar ni debe quedar al final.\n\n\nFormula el problema por etapas: etapa, estado, decisión, transición y f_n(s_n, x_n).\nResuelve por programación dinámica. En las etapas 2, 3 y 4, calcula solo los estados a los que se puede llegar."
   },
   {
-    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#agentes-de-ventas-por-regiones",
-    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#agentes-de-ventas-por-regiones",
-    "title": "Tema 2 · Programación dinámica y multiobjetivo",
-    "section": "Agentes de ventas por regiones",
-    "text": "Agentes de ventas por regiones\nHoja 2 · ejercicio 1.4\nUna editorial tiene 6 agentes de ventas para tres regiones. Cada región debe tener al menos uno, y no más de cuatro. Aumento de ventas (miles de €):\n\n\n\nAgentes\n1\n2\n3\n4\n\n\n\n\nRegión 1\n30\n52\n66\n76\n\n\nRegión 2\n20\n45\n62\n72\n\n\nRegión 3\n35\n50\n60\n66\n\n\n\n\nDefine etapas, estados y decisiones. ¿Qué estados son posibles en cada etapa?\nResuelve por programación dinámica.\n¿Cómo cambiaría la formulación si una región pudiera quedarse sin agentes?"
-  },
-  {
     "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#section-1",
     "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#section-1",
     "title": "Tema 2 · Programación dinámica y multiobjetivo",
@@ -2588,13 +2546,6 @@
     "title": "Tema 2 · Programación dinámica y multiobjetivo",
     "section": "Una frontera en el plano (continuación)",
     "text": "Una frontera en el plano (continuación)\nHoja 2 · ejercicio 2.3 · apartados d y e\nContinúa el ejercicio de la sección anterior:\n\n\\begin{aligned}\n&\\max\\ f_1 = 2x_1 + x_2, \\qquad \\max\\ f_2 = x_1 + 3x_2\\\\\n&\\text{s.a.} \\quad x_1 + x_2 \\le 6, \\quad x_1 \\le 4, \\quad x_2 \\le 4, \\quad x_1, x_2 \\ge 0\n\\end{aligned}\n\n\nResuelve \\max\\ (1 - \\lambda) f_1 + \\lambda f_2 en función de \\lambda \\in (0, 1).\nResuelve \\max\\ f_1 s.a. f_2 \\ge \\varepsilon en función de \\varepsilon. ¿Cuánto f_1 se pierde por cada unidad más de f_2?"
-  },
-  {
-    "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#proyectos-que-los-pesos-no-ven",
-    "href": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#proyectos-que-los-pesos-no-ven",
-    "title": "Tema 2 · Programación dinámica y multiobjetivo",
-    "section": "Proyectos que los pesos no ven",
-    "text": "Proyectos que los pesos no ven\nHoja 2 · ejercicio 2.5\nOcho propuestas para una obra, con su coste (miles de €) y su plazo (semanas), los dos a minimizar:\n\n\n\nPropuesta\nR1\nR2\nR3\nR4\nR5\nR6\nR7\nR8\n\n\n\n\nCoste\n2\n3\n5\n6\n9\n11\n7\n4\n\n\nPlazo\n12\n9\n8\n5\n3\n2\n7\n11\n\n\n\n\n¿Qué propuestas son eficientes?\nCon \\min\\ (1 - \\lambda) \\cdot \\text{coste} + \\lambda \\cdot \\text{plazo}, ¿qué propuesta sale para cada \\lambda \\in (0, 1)? ¿Alguna eficiente no sale nunca?\n¿Con qué problema \\varepsilon-restricción se obtiene la que falta?"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema2-programacion-dinamica-multiobjetivo.html#section-3",

@@ -2066,6 +2066,9 @@ IO.roRegion("ro-nominal", Object.assign({ modo: "nominal" }, window.T3RO));
 <div class="fragment">
 <p>Plan robusto: <span class="math inline">(60, 70)</span>, con <strong>460 €</strong>. Nunca le falta leche: en el peor caso gasta 1.100 L.</p>
 </div>
+<div class="fragment">
+<p>En una restricción «<span class="math inline">\ge</span>», el peor caso es el valor más <strong>bajo</strong>: <span class="math inline">\sum_j (\bar a_j - \hat a_j)\, x_j \ge b</span>.</p>
+</div>
 </div><div class="column" style="width:50%;">
 <div class="grafico-ro">
 <div id="ro-caja">
@@ -2076,32 +2079,6 @@ IO.roRegion("ro-caja", Object.assign({ modo: "estatico", rho: 0.1, gamma: 2 }, w
 </script>
 </div>
 </div></div>
-</section>
-<section id="con-variables-de-cualquier-signo" class="slide level2">
-<h2>Con variables de cualquier signo</h2>
-<div class="notacion">
-<ul>
-<li><span class="math inline">\bar a_j</span> valor nominal</li>
-<li><span class="math inline">\hat a_j</span> desviación máxima</li>
-<li><span class="math inline">y_j</span> auxiliar, <span class="math inline">= |x_j|</span></li>
-</ul>
-</div>
-<div class="propiedad">
-<p><span class="math display">
-\max_{\tilde{\mathbf{a}} \in \mathcal{U}^{\text{caja}}}\ \tilde{\mathbf{a}}^\top\mathbf{x} = \sum_j \bar a_j x_j + \sum_j \hat a_j\, |x_j|.
-</span></p>
-</div>
-<div class="fragment">
-<p>El valor absoluto se linealiza con variables auxiliares <span class="math inline">y_j</span>: <span class="math display">
-\sum_j \bar a_j x_j + \sum_j \hat a_j\, y_j \le b, \qquad -y_j \le x_j \le y_j, \qquad y_j \ge 0.
-</span></p>
-</div>
-<div class="fragment">
-<p>En el óptimo, <span class="math inline">y_j = |x_j|</span>. Es la contrapartida de Soyster (1973), la primera de la optimización robusta.</p>
-</div>
-<div class="fragment">
-<p>En una restricción <span class="math inline">\tilde{\mathbf{a}}^\top\mathbf{x} \ge b</span>, el peor caso es el valor <strong>más bajo</strong>: la protección se resta, <span class="math inline">\sum_j \bar a_j x_j - \sum_j \hat a_j\, y_j \ge b</span>. Con cualquier conjunto, igual.</p>
-</div>
 </section>
 <section id="demasiado-prudente" class="slide level2">
 <h2>Demasiado prudente</h2>
@@ -2400,29 +2377,6 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 <p>Con <span class="math inline">\Gamma = 1</span>, la quesería renuncia a 15 € al día (un 3,1 %) y la probabilidad de quedarse sin leche baja del 50 % a menos del 5 %.</p>
 </div>
 </section>
-<section id="y-la-probabilidad-de-incumplir" class="slide level2">
-<h2>¿Y la probabilidad de incumplir?</h2>
-<div class="notacion">
-<ul>
-<li><span class="math inline">\eta_{ij}</span> desviación relativa</li>
-<li><span class="math inline">J_i</span> inciertos de la fila <span class="math inline">i</span></li>
-<li><span class="math inline">\Gamma_i</span> presupuesto de la fila <span class="math inline">i</span></li>
-</ul>
-</div>
-<div class="teorema" data-titulo="Bertsimas y Sim (2004), teorema 2 (sin demostración)">
-<p>Si las desviaciones <span class="math inline">\eta_{ij}</span> son independientes y simétricas en <span class="math inline">[-1, 1]</span>, la solución robusta con presupuesto <span class="math inline">\Gamma_i</span> incumple la fila <span class="math inline">i</span> con probabilidad <span class="math display">
-\le \exp\!\Big(-\frac{\Gamma_i^2}{2\,|J_i|}\Big).
-</span></p>
-</div>
-<div class="fragment">
-<p>Con 100 coeficientes inciertos en una fila, <span class="math inline">\Gamma_i = 30</span> da una probabilidad de incumplir de, como mucho, un 1,1 %: basta protegerse de 30 desviaciones, no de las 100.</p>
-</div>
-<div class="fragment">
-<div class="observacion">
-<p>Es una cota pensada para filas con muchos coeficientes. En la quesería (<span class="math inline">|J| = 2</span>, <span class="math inline">\Gamma = 1</span>) da 0,78, cuando la probabilidad real es del 4,6 %.</p>
-</div>
-</div>
-</section>
 <section id="la-quesería-con-cuatro-quesos-en-código" class="slide level2" data-subseccion="Con software">
 <h2>La quesería con cuatro quesos, en código</h2>
 <div class="panel-tabset codigo-pequeno">
@@ -2643,32 +2597,6 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 </div>
 <div class="fragment">
 <p>El robusto hornea 50 barras (35 € seguros); el estocástico, 150 (60 € en media).</p>
-</div>
-</section>
-<section id="con-segunda-etapa-la-forma-extensiva-del-peor-caso" class="slide level2">
-<h2>Con segunda etapa: la forma extensiva del peor caso</h2>
-<div class="notacion">
-<ul>
-<li><span class="math inline">t</span> peor coste (auxiliar)</li>
-<li><span class="math inline">\mathbf{y}^s</span> segunda etapa en <span class="math inline">s</span></li>
-<li><span class="math inline">\mathbf{q}_s, \mathbf{T}_s, \mathbf{h}_s</span> datos de <span class="math inline">s</span></li>
-</ul>
-</div>
-<p>En costes, como en la sección 3.4: <span class="math display">
-\begin{aligned}
-\min\ &amp; t\\
-\text{s.a.}\ &amp; t \ge \mathbf{c}^\top\mathbf{x} + \mathbf{q}_s^\top\mathbf{y}^s, &amp;&amp; s = 1, \dots, S\\
-&amp; \mathbf{A}\mathbf{x} = \mathbf{b},\qquad \mathbf{T}_s\mathbf{x} + \mathbf{W}\mathbf{y}^s = \mathbf{h}_s, &amp;&amp; s = 1, \dots, S\\
-&amp; \mathbf{x} \ge \mathbf{0},\ \ \mathbf{y}^s \ge \mathbf{0}
-\end{aligned}
-</span></p>
-<div class="fragment">
-<p>Es la forma extensiva con la media <span class="math inline">\sum_s p_s(\cdot)</span> cambiada por el peor escenario. La usa el caso integrador del agricultor (sección 3.8).</p>
-</div>
-<div class="fragment">
-<div class="observacion">
-<p>Aquí sí hay recurso: la segunda etapa se adapta a cada escenario. Lo que cambia es el criterio, el peor caso en lugar de la media, y que las probabilidades no intervienen.</p>
-</div>
 </div>
 </section>
 <section id="section-6" class="slide level2 cierre">
@@ -3252,7 +3180,7 @@ medio - estocástico: 1457  IC 95 % [1319, 1596]
 </section>
 <section id="escenarios-que-representen-la-incertidumbre" class="slide level2">
 <h2>Escenarios que representen la incertidumbre</h2>
-<p>Remedio (Tema 4): generar los escenarios <strong>muestreando</strong> la distribución de los rendimientos.</p>
+<p>Remedio: generar los escenarios <strong>muestreando</strong> la distribución de los rendimientos.</p>
 <div class="fragment">
 <p>Con 200 años muestreados, el modelo por escenarios (un PL de 1.203 variables) siembra <strong>132,8 ha de trigo, 87,2 de maíz y 279,9 de remolacha</strong>, muy cerca del óptimo de B&amp;L (135,83 / 85,07 / 279,10).</p>
 </div>
