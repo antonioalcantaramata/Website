@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es-ES" xml:lang="es-ES"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Práctica 5 · Un taller de mecanizado con tiempos inciertos – Operations Research · Antonio Alcántara Mata</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto-sin-modulos.js" defer></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-072b4c21faaaf3c4a62210ce25f44ec7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6f42627e65fee73fe71bedbfd08f4bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../assets/css/fuentes.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Operations Research · Antonio Alcántara Mata</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-courses" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Courses</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-courses">    
+        <li>
+    <a class="dropdown-item" href="../../courses/2026-27-adecd-es/index.html">
+ <span class="dropdown-text">Investigación Operativa · 2026–27 · CUNEF (in Spanish)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.antonioalcantara.com/"> 
+<span class="menu-text">antonioalcantara.com</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#el-problema" id="toc-el-problema" class="nav-link active" data-scroll-target="#el-problema">El problema</a></li>
+  <li><a href="#el-modelo" id="toc-el-modelo" class="nav-link" data-scroll-target="#el-modelo">El modelo</a></li>
+  <li><a href="#el-código" id="toc-el-código" class="nav-link" data-scroll-target="#el-código">El código</a></li>
+  <li><a href="#la-ejecución" id="toc-la-ejecución" class="nav-link" data-scroll-target="#la-ejecución">La ejecución</a></li>
+  <li><a href="#la-interpretación" id="toc-la-interpretación" class="nav-link" data-scroll-target="#la-interpretación">La interpretación</a></li>
+  <li><a href="#para-practicar" id="toc-para-practicar" class="nav-link" data-scroll-target="#para-practicar">Para practicar</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div class="column-screen page-columns portal-hero portal-hero-pagina page-full">
+<div class="column-body">
+<p><span class="portal-etiqueta">Práctica 5 · Optimización robusta · R y Python</span></p>
+<section id="un-taller-de-mecanizado-con-tiempos-inciertos" class="level1 unnumbered unlisted">
+<h1 class="unnumbered unlisted">Un taller de mecanizado con tiempos inciertos</h1>
+<p><span class="portal-autor">Presupuesto de incertidumbre, precio de la robustez y evaluación por simulación</span></p>
+<p><a href="../../es/practicas/index.html" class="volver-hero">← Prácticas con software</a></p>
+</section>
+</div>
+</div>
+<section id="el-problema" class="level2">
+<h2 class="anchored" data-anchor-id="el-problema">El problema</h2>
+<p>Un taller de mecanizado fabrica cinco piezas de precisión para fabricantes de maquinaria: <strong>ejes</strong>, <strong>bridas</strong>, <strong>casquillos</strong>, <strong>soportes</strong> y <strong>engranajes</strong>. Trabaja por lotes de 100 piezas y cada lote pasa por tres máquinas: un <strong>torno</strong>, una <strong>fresadora</strong> y una <strong>rectificadora</strong>. Cada lunes el taller compromete con sus clientes cuántos lotes entregará el viernes. Las máquinas trabajan a dos turnos y no hay horas extra: si en alguna faltan horas, algún pedido sale tarde.</p>
+<p>Los tiempos de proceso no se conocen con exactitud. Dependen del desgaste de las herramientas, de la dureza de cada partida de acero y de los reajustes de las máquinas. Para cada pieza y máquina, el taller conoce un tiempo <strong>nominal</strong> y una <strong>desviación máxima</strong>: el tiempo real de la semana estará entre el nominal menos la desviación y el nominal más la desviación. El engranaje es una pieza nueva, en acero templado, y sus tiempos son los más inciertos.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pieza</th>
+<th style="text-align: right;">Margen (€/lote)</th>
+<th style="text-align: right;">Pedidos (lotes, máx.)</th>
+<th style="text-align: right;">Torno (h/lote)</th>
+<th style="text-align: right;">Fresadora (h/lote)</th>
+<th style="text-align: right;">Rectificadora (h/lote)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Eje</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">1,75&nbsp;±&nbsp;0,20</td>
+<td style="text-align: right;">0,50&nbsp;±&nbsp;0,05</td>
+<td style="text-align: right;">1,00&nbsp;±&nbsp;0,10</td>
+</tr>
+<tr class="even">
+<td>Brida</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0,75&nbsp;±&nbsp;0,15</td>
+<td style="text-align: right;">2,00&nbsp;±&nbsp;0,40</td>
+<td style="text-align: right;">0,60&nbsp;±&nbsp;0,10</td>
+</tr>
+<tr class="odd">
+<td>Casquillo</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0,75&nbsp;±&nbsp;0,05</td>
+<td style="text-align: right;">0,50&nbsp;±&nbsp;0,05</td>
+<td style="text-align: right;">0,50&nbsp;±&nbsp;0,05</td>
+</tr>
+<tr class="even">
+<td>Soporte</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0,50&nbsp;±&nbsp;0,05</td>
+<td style="text-align: right;">1,00&nbsp;±&nbsp;0,15</td>
+<td style="text-align: right;">0,50&nbsp;±&nbsp;0,05</td>
+</tr>
+<tr class="odd">
+<td>Engranaje</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1,75&nbsp;±&nbsp;0,45</td>
+<td style="text-align: right;">2,00&nbsp;±&nbsp;0,50</td>
+<td style="text-align: right;">1,25&nbsp;±&nbsp;0,30</td>
+</tr>
+<tr class="even">
+<td><strong>Horas disponibles</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>85</strong></td>
+<td style="text-align: right;"><strong>85</strong></td>
+<td style="text-align: right;"><strong>60</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Los datos están en <a href="codigo/p5_piezas.csv">p5_piezas.csv</a>. Los lotes pueden ser fraccionarios: medio lote son 50 piezas.</p>
+<p>El jefe de producción pregunta:</p>
+<ul>
+<li>qué plan da más margen con los tiempos nominales, y cuántas semanas fallaría;</li>
+<li>cuánto margen hay que sacrificar para que falten horas muy pocas semanas;</li>
+<li>si merece la pena protegerse del peor caso posible: todos los tiempos en su máximo a la vez.</li>
+</ul>
+<p><em>Datos ficticios.</em></p>
+</section>
+<section id="el-modelo" class="level2">
+<h2 class="anchored" data-anchor-id="el-modelo">El modelo</h2>
+<p><strong>Índices.</strong> Piezas <span class="math inline">j = 1, \dots, 5</span> y máquinas <span class="math inline">i = 1, 2, 3</span> (torno, fresadora, rectificadora).</p>
+<p><strong>Datos.</strong> Margen <span class="math inline">c_j</span> y pedidos máximos <span class="math inline">u_j</span> de la pieza <span class="math inline">j</span>; horas disponibles <span class="math inline">b_i</span> de la máquina <span class="math inline">i</span>; tiempo nominal <span class="math inline">\bar a_{ij}</span> y desviación máxima <span class="math inline">\hat a_{ij}</span>. El tiempo real es <span class="math inline">\tilde a_{ij} = \bar a_{ij} + \eta_{ij}\, \hat a_{ij}</span>, con <span class="math inline">|\eta_{ij}| \le 1</span>.</p>
+<p><strong>El problema nominal.</strong> Con <span class="math inline">x_j</span> los lotes de la pieza <span class="math inline">j</span>:</p>
+<p><span class="math display">
+\max\ Z = \sum_j c_j\, x_j \quad \text{s.a.} \quad \sum_j \bar a_{ij}\, x_j \le b_i \ \ \text{para todo } i, \qquad 0 \le x_j \le u_j.
+</span></p>
+<p><strong>El conjunto de incertidumbre.</strong> En cada máquina hay cinco tiempos inciertos. Que los cinco lleguen a la vez a su máximo es poco probable, así que se usa un <strong>presupuesto de incertidumbre</strong> <span class="math inline">\Gamma</span> (sección 3.7): en cada máquina, <span class="math inline">\sum_j |\eta_{ij}| \le \Gamma</span>, con <span class="math inline">0 \le \Gamma \le 5</span>. Con <span class="math inline">\Gamma</span> entero, el plan queda protegido si se desvían del todo <span class="math inline">\Gamma</span> tiempos cualesquiera de cada máquina. La restricción robusta de la máquina <span class="math inline">i</span> es</p>
+<p><span class="math display">
+\sum_j \bar a_{ij}\, x_j + \beta_i(\mathbf{x}, \Gamma) \le b_i,
+</span></p>
+<p>donde la <strong>protección</strong> <span class="math inline">\beta_i(\mathbf{x}, \Gamma)</span> es la suma de las <span class="math inline">\Gamma</span> mayores desviaciones <span class="math inline">\hat a_{ij}\, x_j</span> de esa máquina.</p>
+<p><strong>La contrapartida robusta.</strong> «Las <span class="math inline">\Gamma</span> mayores» no es lineal. Con el truco del umbral de la sección 3.7 (Bertsimas y Sim, 2004, teorema 1, p.&nbsp;7) se escribe como un PL, con una variable <span class="math inline">z_i</span> por máquina y una <span class="math inline">p_{ij}</span> por cada tiempo incierto:</p>
+<p><span class="math display">
+\begin{aligned}
+\max\ &amp; Z = \sum_j c_j\, x_j \\
+\text{s.a. } &amp; \textstyle\sum_j \bar a_{ij}\, x_j + \Gamma z_i + \sum_j p_{ij} \le b_i &amp;&amp; \text{para todo } i \quad \text{(horas)}\\
+&amp; p_{ij} \ge \hat a_{ij}\, x_j - z_i &amp;&amp; \text{para todo } i, j \quad \text{(exceso sobre el umbral)}\\
+&amp; 0 \le x_j \le u_j, \quad z_i \ge 0, \quad p_{ij} \ge 0
+\end{aligned}
+</span></p>
+<p><span class="math inline">\Gamma</span> es un dato: para cada valor se resuelve un PL distinto. Tiene 23 variables y 18 restricciones, sea cual sea <span class="math inline">\Gamma</span>. Con <span class="math inline">\Gamma = 0</span> es el problema nominal, y con <span class="math inline">\Gamma = 5</span>, el del conjunto caja.</p>
+</section>
+<section id="el-código" class="level2">
+<h2 class="anchored" data-anchor-id="el-código">El código</h2>
+<p>Los programas:</p>
+<ol type="1">
+<li>leen los datos de las piezas del CSV y guardan los tiempos en <code>a</code> (nominal) y <code>ah</code> (desviación máxima);</li>
+<li>resuelven la contrapartida robusta dentro de una función <code>robusto(G)</code>, donde <code>G</code> es <span class="math inline">\Gamma</span>;</li>
+<li>hacen un <strong>barrido</strong> de <span class="math inline">\Gamma = 0</span> a <span class="math inline">\Gamma = 5</span> e imprimen el plan, el margen y el precio de la robustez, en euros y en porcentaje del margen nominal;</li>
+<li>calculan, para cada plan, las horas nominales y la protección de cada máquina;</li>
+<li>evalúan cada plan en <strong>10.000 semanas simuladas</strong> y cuentan en cuántas faltan horas.</li>
+</ol>
+<p>La protección se calcula directamente con su definición: se ordenan las desviaciones <span class="math inline">\hat a_{ij}\, x_j</span> de cada máquina y se suman las <span class="math inline">\Gamma</span> mayores. No se imprimen <span class="math inline">z_i</span> y <span class="math inline">p_{ij}</span>, porque pueden no ser únicos: en una máquina que no está al límite, el solver puede devolver cualquier umbral que quepa en las horas sobrantes.</p>
+<p>Para que R y Python den los mismos números, las semanas simuladas están ya sorteadas en <a href="codigo/p5_simulacion.csv">p5_simulacion.csv</a>: una fila por semana y una columna por pareja máquina–pieza (<code>torno_eje</code>, …, <code>rectificadora_engranaje</code>), con el valor de <span class="math inline">\eta_{ij}</span>. Cada <span class="math inline">\eta_{ij}</span> es uniforme en <span class="math inline">[-1, 1]</span> e independiente de los demás. El tiempo real de esa semana es <span class="math inline">\bar a_{ij} + \eta_{ij}\, \hat a_{ij}</span>, igual para todos los lotes de la pieza.</p>
+<p>En R y en Python se usa GLPK.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>ompr</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (Pyomo)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Práctica 5 · Un taller de mecanizado con tiempos inciertos: optimización robusta (PL)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Investigación Operativa (G253) · CUNEF Universidad · Datos ficticios.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Paquetes: ompr, ompr.roi, ROI.plugin.glpk</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ompr); <span class="fu">library</span>(ompr.roi); <span class="fu">library</span>(ROI.plugin.glpk)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Datos ---------------------------------------------------------------</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>piezas <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"p5_piezas.csv"</span>, <span class="at">fileEncoding =</span> <span class="st">"UTF-8"</span>)   <span class="co"># una fila por pieza</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>maq <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"torno"</span>, <span class="st">"fresadora"</span>, <span class="st">"rectificadora"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>horas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">85</span>, <span class="dv">85</span>, <span class="dv">60</span>)                                        <span class="co"># h disponibles a la semana</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>nJ <span class="ot">&lt;-</span> <span class="fu">nrow</span>(piezas); nM <span class="ot">&lt;-</span> <span class="fu">length</span>(maq)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>margen <span class="ot">&lt;-</span> piezas<span class="sc">$</span>margen; max_lotes <span class="ot">&lt;-</span> piezas<span class="sc">$</span>max_lotes        <span class="co"># € por lote; lotes, como mucho</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>a  <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">as.matrix</span>(piezas[, maq]))                             <span class="co"># a[i, j]: h por lote (nominal)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ah <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">as.matrix</span>(piezas[, <span class="fu">paste0</span>(<span class="st">"desv_"</span>, maq)]))            <span class="co"># desviación máxima</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Contrapartida robusta con presupuesto G en cada máquina (Bertsimas y Sim, 2004)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>robusto <span class="ot">&lt;-</span> <span class="cf">function</span>(G) {</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">MIPModel</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_variable</span>(x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>nJ, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>                   <span class="co"># lotes de cada pieza</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">set_bounds</span>(x[j] <span class="sc">&lt;=</span> max_lotes[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>nJ) <span class="sc">|&gt;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_variable</span>(z[i], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span>nM, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>                   <span class="co"># umbral de cada máquina</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_variable</span>(p[i, j], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span>nM, <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>nJ, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>      <span class="co"># exceso sobre el umbral</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">set_objective</span>(<span class="fu">sum_over</span>(margen[j] <span class="sc">*</span> x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>nJ), <span class="st">"max"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_constraint</span>(<span class="fu">sum_over</span>(a[i, j] <span class="sc">*</span> x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>nJ) <span class="sc">+</span> G <span class="sc">*</span> z[i] <span class="sc">+</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">sum_over</span>(p[i, j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>nJ) <span class="sc">&lt;=</span> horas[i], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span>nM) <span class="sc">|&gt;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_constraint</span>(p[i, j] <span class="sc">&gt;=</span> ah[i, j] <span class="sc">*</span> x[j] <span class="sc">-</span> z[i], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span>nM, <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span>nJ) <span class="sc">|&gt;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">solve_model</span>(<span class="fu">with_ROI</span>(<span class="at">solver =</span> <span class="st">"glpk"</span>))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">x =</span> <span class="fu">get_solution</span>(res, x[j])<span class="sc">$</span>value, <span class="at">margen =</span> <span class="fu">objective_value</span>(res))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Barrido de G: de 0 (nominal) a 5 (conjunto caja) --------------------</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> nJ                                   <span class="co"># coeficientes inciertos en cada máquina</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>sol <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">0</span><span class="sc">:</span>n, robusto)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>planes <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(sol, <span class="cf">function</span>(s) s<span class="sc">$</span>x))                     <span class="co"># una fila por valor de G</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(planes) <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span>n, piezas<span class="sc">$</span>pieza)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(planes, <span class="at">margen =</span> <span class="fu">sapply</span>(sol, <span class="cf">function</span>(s) s<span class="sc">$</span>margen))</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>tabla<span class="sc">$</span>precio <span class="ot">&lt;-</span> tabla<span class="sc">$</span>margen[<span class="dv">1</span>] <span class="sc">-</span> tabla<span class="sc">$</span>margen                <span class="co"># precio de la robustez (€)</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>tabla<span class="sc">$</span><span class="st">`</span><span class="at">precio_%</span><span class="st">`</span> <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> tabla<span class="sc">$</span>precio <span class="sc">/</span> tabla<span class="sc">$</span>margen[<span class="dv">1</span>]</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Plan (lotes por semana), margen (€) y precio de la robustez</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(tabla, <span class="dv">2</span>)); <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Horas de cada máquina: nominales y protección -----------------------</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>nominal <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">as.vector</span>(a <span class="sc">%*%</span> x)   <span class="co"># horas que usa el plan con los tiempos nominales</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>proteccion <span class="ot">&lt;-</span> <span class="cf">function</span>(x, G)                <span class="co"># suma de las G mayores desviaciones (por máquina)</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">apply</span>(ah, <span class="dv">1</span>, <span class="cf">function</span>(d) <span class="fu">sum</span>(<span class="fu">sort</span>(d <span class="sc">*</span> x, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="fu">seq_len</span>(G)]))</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>nom <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(planes, <span class="dv">1</span>, nominal))</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>prot <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">0</span><span class="sc">:</span>n, <span class="cf">function</span>(G) <span class="fu">proteccion</span>(planes[G <span class="sc">+</span> <span class="dv">1</span>, ], G)))</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(nom) <span class="ot">&lt;-</span> <span class="fu">dimnames</span>(prot) <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span>n, maq)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Horas nominales del plan; disponibles:"</span>, horas, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(nom, <span class="dv">2</span>)); <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Protección: suma de las G mayores desviaciones (h)</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(prot, <span class="dv">2</span>)); <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Evaluación por simulación: 10.000 semanas con tiempos aleatorios -----</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"p5_simulacion.csv"</span>)      <span class="co"># eta de cada máquina y pieza, en [-1, 1]</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>prob_falta <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {               <span class="co"># proporción de semanas en que faltan horas</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  falta <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>nM, <span class="cf">function</span>(i) {</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    eta <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(sim[, <span class="fu">paste0</span>(maq[i], <span class="st">"_"</span>, piezas<span class="sc">$</span>pieza)])   <span class="co"># semanas x piezas</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>    uso <span class="ot">&lt;-</span> <span class="fu">sum</span>(a[i, ] <span class="sc">*</span> x) <span class="sc">+</span> eta <span class="sc">%*%</span> (ah[i, ] <span class="sc">*</span> x)               <span class="co"># horas reales de cada semana</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    uso <span class="sc">&gt;</span> horas[i]</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">colMeans</span>(falta), <span class="at">alguna =</span> <span class="fu">mean</span>(<span class="fu">apply</span>(falta, <span class="dv">1</span>, any)))</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Probabilidad de que falten horas en"</span>, <span class="fu">nrow</span>(sim), <span class="st">"semanas simuladas</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>prob <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(planes, <span class="dv">1</span>, prob_falta))</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(prob) <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span>n, <span class="fu">c</span>(maq, <span class="st">"alguna"</span>))</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(prob, <span class="dv">4</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Práctica 5 · Un taller de mecanizado con tiempos inciertos: optimización robusta (PL)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Investigación Operativa (G253) · CUNEF Universidad · Datos ficticios.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Paquetes: pyomo, pandas, numpy; solver GLPK (glpsol en el PATH)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pyomo.environ <span class="im">as</span> pyo</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Datos ---------------------------------------------------------------</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>piezas <span class="op">=</span> pd.read_csv(<span class="st">"p5_piezas.csv"</span>, index_col<span class="op">=</span><span class="st">"pieza"</span>)     <span class="co"># una fila por pieza</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> <span class="bu">list</span>(piezas.index)                                       <span class="co"># eje, ..., engranaje</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> [<span class="st">"torno"</span>, <span class="st">"fresadora"</span>, <span class="st">"rectificadora"</span>]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>horas <span class="op">=</span> {<span class="st">"torno"</span>: <span class="dv">85</span>, <span class="st">"fresadora"</span>: <span class="dv">85</span>, <span class="st">"rectificadora"</span>: <span class="dv">60</span>}  <span class="co"># h disponibles a la semana</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>margen, max_lotes <span class="op">=</span> piezas.margen, piezas.max_lotes          <span class="co"># € por lote; lotes, como mucho</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> {(i, j): piezas.loc[j, i] <span class="cf">for</span> i <span class="kw">in</span> M <span class="cf">for</span> j <span class="kw">in</span> J}              <span class="co"># h por lote (nominal)</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>ah <span class="op">=</span> {(i, j): piezas.loc[j, <span class="st">"desv_"</span> <span class="op">+</span> i] <span class="cf">for</span> i <span class="kw">in</span> M <span class="cf">for</span> j <span class="kw">in</span> J}   <span class="co"># desviación máxima</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> robusto(G):</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Contrapartida robusta con presupuesto G en cada máquina (Bertsimas y Sim, 2004)."""</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> pyo.ConcreteModel()</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    m.x <span class="op">=</span> pyo.Var(J, bounds<span class="op">=</span><span class="kw">lambda</span> m, j: (<span class="dv">0</span>, max_lotes[j]))    <span class="co"># lotes de cada pieza</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    m.z <span class="op">=</span> pyo.Var(M, within<span class="op">=</span>pyo.NonNegativeReals)              <span class="co"># umbral de cada máquina</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    m.p <span class="op">=</span> pyo.Var(M, J, within<span class="op">=</span>pyo.NonNegativeReals)           <span class="co"># exceso sobre el umbral</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    m.margen <span class="op">=</span> pyo.Objective(expr<span class="op">=</span><span class="bu">sum</span>(margen[j] <span class="op">*</span> m.x[j] <span class="cf">for</span> j <span class="kw">in</span> J), sense<span class="op">=</span>pyo.maximize)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    m.horas <span class="op">=</span> pyo.Constraint(M, rule<span class="op">=</span><span class="kw">lambda</span> m, i: <span class="bu">sum</span>(a[i, j] <span class="op">*</span> m.x[j] <span class="cf">for</span> j <span class="kw">in</span> J)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>                             <span class="op">+</span> G <span class="op">*</span> m.z[i] <span class="op">+</span> <span class="bu">sum</span>(m.p[i, j] <span class="cf">for</span> j <span class="kw">in</span> J) <span class="op">&lt;=</span> horas[i])</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    m.exceso <span class="op">=</span> pyo.Constraint(M, J, rule<span class="op">=</span><span class="kw">lambda</span> m, i, j:</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>                              m.p[i, j] <span class="op">&gt;=</span> ah[i, j] <span class="op">*</span> m.x[j] <span class="op">-</span> m.z[i])</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    pyo.SolverFactory(<span class="st">"glpk"</span>).solve(m)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([pyo.value(m.x[j]) <span class="cf">for</span> j <span class="kw">in</span> J]), pyo.value(m.margen)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Barrido de G: de 0 (nominal) a 5 (conjunto caja) --------------------</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(J)                                  <span class="co"># coeficientes inciertos en cada máquina</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>planes, margenes <span class="op">=</span> {}, {}</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> G <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    planes[G], margenes[G] <span class="op">=</span> robusto(G)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>tabla <span class="op">=</span> pd.DataFrame(planes, index<span class="op">=</span>J).T.rename_axis(<span class="st">"G"</span>)</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>tabla[<span class="st">"margen"</span>] <span class="op">=</span> pd.Series(margenes)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>tabla[<span class="st">"precio"</span>] <span class="op">=</span> tabla.margen[<span class="dv">0</span>] <span class="op">-</span> tabla.margen               <span class="co"># precio de la robustez (€)</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>tabla[<span class="st">"precio_%"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> tabla.precio <span class="op">/</span> tabla.margen[<span class="dv">0</span>]</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Plan (lotes por semana), margen (€) y precio de la robustez"</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tabla.<span class="bu">round</span>(<span class="dv">2</span>), <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Horas de cada máquina: nominales y protección -----------------------</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>abar <span class="op">=</span> {i: np.array([a[i, j] <span class="cf">for</span> j <span class="kw">in</span> J]) <span class="cf">for</span> i <span class="kw">in</span> M}      <span class="co"># tiempos nominales de la máquina i</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>ahat <span class="op">=</span> {i: np.array([ah[i, j] <span class="cf">for</span> j <span class="kw">in</span> J]) <span class="cf">for</span> i <span class="kw">in</span> M}     <span class="co"># desviaciones máximas</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nominal(x):                 <span class="co"># horas que usa el plan con los tiempos nominales</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [abar[i] <span class="op">@</span> x <span class="cf">for</span> i <span class="kw">in</span> M]</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> proteccion(x, G):           <span class="co"># suma de las G mayores desviaciones de cada máquina</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [np.sort(ahat[i] <span class="op">*</span> x)[::<span class="op">-</span><span class="dv">1</span>][:G].<span class="bu">sum</span>() <span class="cf">for</span> i <span class="kw">in</span> M]</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> por_G(f):                   <span class="co"># tabla con una fila por valor de G</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame([f(G) <span class="cf">for</span> G <span class="kw">in</span> planes], index<span class="op">=</span>tabla.index)</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Horas nominales del plan; disponibles:"</span>, <span class="bu">list</span>(horas.values()))</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(por_G(<span class="kw">lambda</span> G: nominal(planes[G])).set_axis(M, axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">round</span>(<span class="dv">2</span>), <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Protección: suma de las G mayores desviaciones (h)"</span>)</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(por_G(<span class="kw">lambda</span> G: proteccion(planes[G], G)).set_axis(M, axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">round</span>(<span class="dv">2</span>), <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Evaluación por simulación: 10.000 semanas con tiempos aleatorios -----</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> pd.read_csv(<span class="st">"p5_simulacion.csv"</span>)      <span class="co"># eta de cada máquina y pieza, en [-1, 1]</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prob_falta(x):</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Proporción de semanas en que faltan horas en cada máquina y en alguna."""</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>    falta <span class="op">=</span> []</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> M:</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>        eta <span class="op">=</span> sim[[<span class="ss">f"</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>j<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> j <span class="kw">in</span> J]].to_numpy()          <span class="co"># semanas x piezas</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>        uso <span class="op">=</span> abar[i] <span class="op">@</span> x <span class="op">+</span> eta <span class="op">@</span> (ahat[i] <span class="op">*</span> x)                <span class="co"># horas reales de cada semana</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>        falta.append(uso <span class="op">&gt;</span> horas[i])</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>    falta <span class="op">=</span> np.column_stack(falta)</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [<span class="op">*</span>falta.mean(axis<span class="op">=</span><span class="dv">0</span>), falta.<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>).mean()]</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Probabilidad de que falten horas en"</span>, <span class="bu">len</span>(sim), <span class="st">"semanas simuladas"</span>)</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(por_G(<span class="kw">lambda</span> G: prob_falta(planes[G])).set_axis([<span class="op">*</span>M, <span class="st">"alguna"</span>], axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>Descargar: <a href="codigo/p5_robusta.R">p5_robusta.R</a> · <a href="codigo/p5_robusta.py">p5_robusta.py</a> · <a href="codigo/p5_piezas.csv">p5_piezas.csv</a> · <a href="codigo/p5_simulacion.csv">p5_simulacion.csv</a> (1 MB)</p>
+</section>
+<section id="la-ejecución" class="level2">
+<h2 class="anchored" data-anchor-id="la-ejecución">La ejecución</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Salida de R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Salida de Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<pre class="salida"><code>Plan (lotes por semana), margen (€) y precio de la robustez
+    eje brida casquillo soporte engranaje   margen  precio precio_%
+0 15.72 10.32        25      20     12.00 20431.60    0.00     0.00
+1 17.37 11.82        25      20      7.72 19557.51  874.09     4.28
+2 18.91 13.06        25      20      4.35 18951.18 1480.42     7.25
+3 19.39 13.69        25      20      2.78 18614.02 1817.58     8.90
+4 19.35 13.76        25      20      2.22 18395.94 2035.66     9.96
+5 20.59 15.39        25      20      0.00 18261.92 2169.68    10.62
+
+Horas nominales del plan; disponibles: 85 85 60 
+  torno fresadora rectificadora
+0 85.00     85.00         59.41
+1 81.53     80.27         56.61
+2 79.26     76.78         54.69
+3 77.82     75.13         53.58
+4 76.82     74.14         52.88
+5 76.32     73.57         52.32
+
+Protección: suma de las G mayores desviaciones (h)
+  torno fresadora rectificadora
+0  0.00      0.00          0.00
+1  3.47      4.73          2.32
+2  5.74      8.22          3.20
+3  7.18      9.87          4.56
+4  8.18     10.86          5.56
+5  8.68     11.43          5.85
+
+Probabilidad de que falten horas en 10000 semanas simuladas
+   torno fresadora rectificadora alguna
+0 0.4953    0.5046        0.4227 0.8537
+1 0.1410    0.1294        0.0474 0.2889
+2 0.0167    0.0100        0.0003 0.0269
+3 0.0012    0.0004        0.0000 0.0016
+4 0.0000    0.0002        0.0000 0.0002
+5 0.0000    0.0000        0.0000 0.0000
+</code></pre>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<pre class="salida"><code>Plan (lotes por semana), margen (€) y precio de la robustez
+     eje  brida  casquillo  soporte  engranaje    margen   precio  precio_%
+G                                                                          
+0  15.72  10.32       25.0     20.0      12.00  20431.60     0.00      0.00
+1  17.37  11.82       25.0     20.0       7.72  19557.51   874.09      4.28
+2  18.91  13.06       25.0     20.0       4.35  18951.18  1480.42      7.25
+3  19.39  13.69       25.0     20.0       2.78  18614.02  1817.58      8.90
+4  19.35  13.76       25.0     20.0       2.22  18395.94  2035.66      9.96
+5  20.59  15.39       25.0     20.0       0.00  18261.92  2169.68     10.62 
+
+Horas nominales del plan; disponibles: [85, 85, 60]
+   torno  fresadora  rectificadora
+G                                 
+0  85.00      85.00          59.41
+1  81.53      80.27          56.61
+2  79.26      76.78          54.69
+3  77.82      75.13          53.58
+4  76.82      74.14          52.88
+5  76.32      73.57          52.32 
+
+Protección: suma de las G mayores desviaciones (h)
+   torno  fresadora  rectificadora
+G                                 
+0   0.00       0.00           0.00
+1   3.47       4.73           2.32
+2   5.74       8.22           3.20
+3   7.18       9.87           4.56
+4   8.18      10.86           5.56
+5   8.68      11.43           5.85 
+
+Probabilidad de que falten horas en 10000 semanas simuladas
+    torno  fresadora  rectificadora  alguna
+G                                          
+0  0.4953     0.5046         0.4227  0.8537
+1  0.1410     0.1294         0.0474  0.2889
+2  0.0167     0.0100         0.0003  0.0269
+3  0.0012     0.0004         0.0000  0.0016
+4  0.0000     0.0002         0.0000  0.0002
+5  0.0000     0.0000         0.0000  0.0000
+</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="la-interpretación" class="level2">
+<h2 class="anchored" data-anchor-id="la-interpretación">La interpretación</h2>
+<p><strong>¿Qué hace el plan nominal?</strong> Con <span class="math inline">\Gamma = 0</span>, el margen es de 20.431,60 € a la semana. Fabrica todos los casquillos y soportes que se piden y los 12 lotes de engranaje, que es la pieza con más margen. Usa las 85 h del torno y de la fresadora, y 59,41 de las 60 h de la rectificadora. No deja ninguna holgura, y lo paga: <strong>faltan horas en el 85 % de las semanas simuladas</strong>. Cada máquina, por separado, falla aproximadamente una semana de cada dos, como en la quesería de la sección 3.7: el plan usa justo las horas disponibles, y la desviación es positiva la mitad de las veces. La rectificadora falla algo menos (42 %), porque le sobran 0,59 h.</p>
+<p><strong>¿Qué cambia al protegerse?</strong> El engranaje baja de 12 lotes a 7,72 con <span class="math inline">\Gamma = 1</span>, a 4,35 con <span class="math inline">\Gamma = 2</span> y desaparece con la caja. Lo sustituyen ejes y bridas; casquillos y soportes siguen siempre al máximo de los pedidos. La razón está en las desviaciones. En el plan nominal, la mayor desviación de cada máquina es la del engranaje: <span class="math inline">0{,}45 \cdot 12 = 5{,}4</span> h en el torno y <span class="math inline">0{,}5 \cdot 12 = 6</span> h en la fresadora. Con <span class="math inline">\Gamma = 1</span>, la protección es la mayor desviación, y la forma más barata de reducirla es fabricar menos engranajes. El solver los reduce justo hasta que su desviación en el torno se iguala con la del eje: <span class="math inline">0{,}45 \cdot 7{,}72 = 0{,}20 \cdot 17{,}37 = 3{,}47</span> h. Es la misma idea que diversificar una cartera: ninguna pieza debe concentrar demasiada incertidumbre. Bertsimas y Sim (2004, p.&nbsp;23) observan lo mismo en su ejemplo de carteras.</p>
+<p>Con la caja ya no hay nada que repartir: se protege la suma de todas las desviaciones. Cada lote de engranaje cuenta con su tiempo máximo (2,20 h de torno, 2,50 h de fresadora y 1,55 h de rectificadora), y con esos tiempos deja de compensar.</p>
+<p><strong>¿Cómo se lee la protección?</strong> En el torno y en la fresadora, las horas nominales más la protección suman exactamente 85 h para todo <span class="math inline">\Gamma \ge 1</span>. Por ejemplo, con <span class="math inline">\Gamma = 2</span> en la fresadora: <span class="math inline">76{,}78 + 8{,}22 = 85</span>. Son las máquinas que limitan el plan. En la rectificadora siempre sobra algo (por ejemplo, <span class="math inline">54{,}69 + 3{,}20 = 57{,}89 &lt; 60</span> h con <span class="math inline">\Gamma = 2</span>): su restricción robusta no está activa.</p>
+<p><strong>¿Cuánto cuesta?</strong> El precio de la robustez es lo que se deja de ganar frente al plan nominal: 874,09 € a la semana (un 4,28 %) con <span class="math inline">\Gamma = 1</span>, 1.480,42 € (7,25 %) con <span class="math inline">\Gamma = 2</span> y 2.169,68 € (10,62 %) con la caja. Cada unidad más de <span class="math inline">\Gamma</span> cuesta menos que la anterior: 874, 606, 337, 218 y 134 €. Es la curva cóncava de la sección 3.7.</p>
+<p><strong>¿Cuánto protege?</strong> Mucho, ya con valores pequeños de <span class="math inline">\Gamma</span>. Con <span class="math inline">\Gamma = 1</span>, las semanas con horas que faltan bajan del 85 % al 29 %. Con <span class="math inline">\Gamma = 2</span>, al 2,7 %, y con <span class="math inline">\Gamma = 3</span>, al 0,16 % (16 semanas de 10.000). Con la caja no falla ninguna, por construcción: si todos los tiempos están en sus intervalos, el plan de la caja siempre cabe.</p>
+<p>Son estimaciones con 10.000 semanas. Una proporción <span class="math inline">\hat p</span> estimada así tiene un error del orden de <span class="math inline">\sqrt{\hat p\,(1 - \hat p)/10.000}</span>: como mucho medio punto porcentual (cuando <span class="math inline">\hat p</span> ronda el 50 %) y unos 0,16 puntos para el 2,7 %. Basta para distinguir el 85 % del 29 % o del 2,7 %. No basta para afirmar que el plan de <span class="math inline">\Gamma = 4</span> no falla nunca: las 2 semanas de 10.000 que salen podrían ser 0 o 5 con otra muestra.</p>
+<p><strong>¿Qué <span class="math inline">\Gamma</span> elegir?</strong> El modelo no lo dice: depende de cuántas semanas con retraso acepte el taller. Si acepta una de cada veinte (5 %), basta <span class="math inline">\Gamma = 2</span>, con un coste de 1.480,42 € a la semana. Si solo acepta una de cada cien, <span class="math inline">\Gamma = 3</span> (1.817,58 €). Pasar de <span class="math inline">\Gamma = 3</span> a la caja cuesta 352,10 € más a la semana para evitar un 0,16 % de semanas malas. Salvo que un retraso sea muy grave, la caja es demasiado prudente.</p>
+<p><strong>¿Por qué <span class="math inline">\Gamma = 0</span> es el nominal y <span class="math inline">\Gamma = 5</span> la caja?</strong> Con <span class="math inline">\Gamma = 0</span>, el término <span class="math inline">\Gamma z_i</span> desaparece y el solver puede tomar un umbral <span class="math inline">z_i</span> tan alto que todos los <span class="math inline">p_{ij}</span> valgan 0: no se reserva nada. Con <span class="math inline">\Gamma = 5</span>, cualquier umbral positivo cuesta <span class="math inline">5 z_i</span> y ahorra como mucho <span class="math inline">z_i</span> en cada uno de los cinco <span class="math inline">p_{ij}</span>, así que lo mejor es <span class="math inline">z_i = 0</span>, y entonces <span class="math inline">\sum_j p_{ij} = \sum_j \hat a_{ij}\, x_j</span>: todos los tiempos en su máximo, como en el conjunto caja.</p>
+<p><strong>Lo que la robusta no hace.</strong> No usa probabilidades: solo los intervalos y el presupuesto <span class="math inline">\Gamma</span>. La simulación sirve para <strong>evaluar</strong> los planes, no para elegirlos, y supone algo que el modelo no necesita: que los tiempos son uniformes e independientes. Si no lo fueran, las probabilidades cambiarían. Por ejemplo, una partida de acero más dura alargaría a la vez todos los tiempos de una máquina, y <span class="math inline">\Gamma = 2</span> protegería mucho menos. La cota de probabilidad de Bertsimas y Sim (teorema 2) tampoco ayuda aquí: con cinco tiempos por máquina, para <span class="math inline">\Gamma = 2</span> da <span class="math inline">e^{-4/10} \approx 0{,}67</span>, y la probabilidad simulada en cada máquina no pasa del 1,7 %. La cota está pensada para filas con muchos coeficientes inciertos.</p>
+<p><strong>¿Y un modelo estocástico?</strong> Necesitaría escenarios de tiempos con sus probabilidades y, sobre todo, un <strong>recurso</strong>: qué se hace cuando faltan horas (horas extra a un precio, subcontratar, pagar una penalización por retraso). Con eso maximizaría el margen esperado, como en la sección 3.4, y aceptaría algunas semanas malas si su coste es pequeño. La robusta no pone precio a fallar: garantiza el plan frente a un conjunto de tiempos y deja que el taller elija cuánto quiere pagar por esa garantía. Es la comparación de la sección 3.7, «Robusta frente a estocástica».</p>
+</section>
+<div class="column-screen page-columns portal-banda portal-banda-pagina page-full">
+<section id="para-practicar" class="level2 column-body">
+<h2 class="anchored" data-anchor-id="para-practicar">Para practicar</h2>
+<p>Todas se responden con la salida, sin ejecutar nada.</p>
+<ol type="1">
+<li>El taller acepta que haya retrasos, como mucho, en una semana de cada veinte. ¿Qué <span class="math inline">\Gamma</span> elegirías? ¿Cuánto cuesta y cuántos lotes de engranaje se fabrican?</li>
+<li>Para el plan de <span class="math inline">\Gamma = 1</span>, calcula a mano la protección del torno a partir del plan. ¿Seguiría siendo robusto ese plan en el torno con <span class="math inline">\Gamma = 2</span>?</li>
+<li>El plan nominal, ¿cuántas horas necesitaría en el torno si todos sus tiempos llegaran a la vez a su máximo?</li>
+<li>Un compañero propone resolver el problema nominal con todos los tiempos en su valor máximo, «para ir sobre seguro». ¿Qué fila del barrido obtendría? ¿Qué le dirías?</li>
+<li>Con <span class="math inline">\Gamma = 1</span>, el margen baja un 4,28 % y las semanas con retraso pasan del 85 % al 29 %. Con <span class="math inline">\Gamma = 4</span> el margen baja un 9,96 %. ¿Qué compra cada uno de los dos con lo que paga?</li>
+</ol>
+<details>
+<summary>
+Respuestas
+</summary>
+<ol type="1">
+<li><span class="math inline">\Gamma = 2</span>: falla en un 2,7 % de las semanas simuladas, por debajo del 5 %. <span class="math inline">\Gamma = 1</span> no basta (29 %). Cuesta 1.480,42 € a la semana (un 7,25 % del margen nominal) y se fabrican 4,35 lotes de engranaje, frente a 12 en el plan nominal.</li>
+<li>Desviaciones en el torno: eje <span class="math inline">0{,}20 \cdot 17{,}37 = 3{,}47</span>; brida <span class="math inline">0{,}15 \cdot 11{,}82 = 1{,}77</span>; casquillo <span class="math inline">0{,}05 \cdot 25 = 1{,}25</span>; soporte <span class="math inline">0{,}05 \cdot 20 = 1</span>; engranaje <span class="math inline">0{,}45 \cdot 7{,}72 = 3{,}47</span>. Con <span class="math inline">\Gamma = 1</span>, la protección es la mayor, 3,47 h, y <span class="math inline">81{,}53 + 3{,}47 = 85</span> h. Con <span class="math inline">\Gamma = 2</span> harían falta las dos mayores, <span class="math inline">3{,}47 + 3{,}47 = 6{,}95</span> h, y solo sobran 3,47: el plan necesitaría 88,47 h. No es robusto para <span class="math inline">\Gamma = 2</span>.</li>
+<li>Las desviaciones del plan nominal en el torno son <span class="math inline">0{,}20 \cdot 15{,}72 + 0{,}15 \cdot 10{,}32 + 0{,}05 \cdot 25 + 0{,}05 \cdot 20 + 0{,}45 \cdot 12 = 12{,}34</span> h. Necesitaría <span class="math inline">85 + 12{,}34 = 97{,}34</span> h: le faltarían 12,34 h.</li>
+<li>Es el conjunto caja, la fila <span class="math inline">\Gamma = 5</span>: 18.261,92 €, sin engranajes. Nunca falla si los tiempos están en sus intervalos, pero cuesta 2.169,68 € a la semana (10,62 %). Con <span class="math inline">\Gamma = 3</span> cuesta 1.817,58 € y falla en 16 semanas de 10.000. Protegerse de que los cinco tiempos de una máquina lleguen a la vez a su máximo es protegerse de algo casi imposible si los tiempos varían por causas independientes.</li>
+<li>Con <span class="math inline">\Gamma = 1</span>, 874,09 € a la semana compran 56 puntos menos de semanas con retraso (del 85,37 % al 28,89 %). Con <span class="math inline">\Gamma = 4</span>, 2.035,66 € compran 85,35 puntos, pero los últimos 0,14 (de <span class="math inline">\Gamma = 3</span> a <span class="math inline">\Gamma = 4</span>, de 16 semanas a 2) cuestan 218,08 €. Las primeras unidades de <span class="math inline">\Gamma</span> son las que más protegen por euro.</li>
+</ol>
+</details>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Antonio Alcántara Mata · CUNEF Universidad</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Textbook figures are redrawn; sources are cited.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

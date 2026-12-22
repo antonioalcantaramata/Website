@@ -17,7 +17,8 @@
 
    IO.moPuntos(id, cfg): conjunto finito de alternativas con dos objetivos a minimizar.
      cfg = { puntos: [{ n: "A", x: 2, y: 10 }, ...], ejes: [texto x, texto y], xmax, ymax,
-             modo: "estatico" | "ponderacion" | "epsilon", fragmentos: { dominadas, eficientes, ideal, envolvente } } */
+             modo: "estatico" | "ponderacion" | "epsilon", fragmentos: { dominadas, eficientes, ideal, envolvente } }
+   En «ponderacion», se minimiza (1 − λ)·x + λ·y: λ pesa el segundo objetivo (eje vertical), como en la hoja de notación. */
 (function () {
   "use strict";
   const IO = window.IO;
@@ -341,14 +342,15 @@
       const pintar = () => {
         capa.innerHTML = "";
         const l = est.l;
-        const v = (p) => l * p.x + (1 - l) * p.y;
+        // Convención del curso: λ pesa el segundo objetivo (eje vertical), 1 − λ el primero
+        const v = (p) => (1 - l) * p.x + l * p.y;
         const best = Math.min(...P.map(v));
         const opt = P.filter((p) => Math.abs(v(p) - best) < 1e-9);
         opt.forEach((p) => elegidas.add(p.n));
-        // Recta l·x + (1 − l)·y = best
+        // Recta (1 − l)·x + l·y = best
         const pts = [];
-        if (1 - l > 1e-9) { pts.push([0, best / (1 - l)], [cfg.xmax, (best - l * cfg.xmax) / (1 - l)]); }
-        else pts.push([best / l, 0], [best / l, cfg.ymax]);
+        if (l > 1e-9) { pts.push([0, best / l], [cfg.xmax, (best - (1 - l) * cfg.xmax) / l]); }
+        else pts.push([best / (1 - l), 0], [best / (1 - l), cfg.ymax]);
         IO.s("line", { class: "iso acento", x1: L.sx(pts[0][0]), y1: L.sy(pts[0][1]), x2: L.sx(pts[1][0]), y2: L.sy(pts[1][1]) }, capa);
         capaSup.innerHTML = "";
         opt.forEach((p) => IO.s("circle", { class: "punto-alt optima", cx: L.sx(p.x), cy: L.sy(p.y), r: 8 }, capaSup));

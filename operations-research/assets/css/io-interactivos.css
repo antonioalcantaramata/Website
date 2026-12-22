@@ -341,3 +341,34 @@
 .io-plot .etiqueta-alt { font-size: 20px; font-weight: 600; }
 .io-plot .envolvente { fill: none; stroke: var(--io-gris); stroke-width: 1.5; stroke-dasharray: 6 5; }
 .io-plot .excluida { fill: var(--io-gris); fill-opacity: 0.1; stroke: none; }
+
+/* ---------- Programación estocástica (io-ep.js) ---------- */
+.io-fila-ep { align-items: flex-start; gap: 1.2em; }
+.io-ep-grafico { flex: 0 0 58%; min-width: 0; }
+.io-salida-ep { flex: 1 1 auto; font-size: 21px; margin-top: 0.4em; }
+.io-salida-agricultor { font-size: 19px; }
+.io-plot .curva-escenario { fill: none; stroke: var(--io-gris); stroke-width: 1.3; }
+.io-plot .etiqueta-escenario { fill: var(--io-gris); font-size: 16px; }
+.io-plot .curva-esperada { fill: none; stroke: var(--io-acento); stroke-width: 3.2; stroke-linejoin: round; }
+.io-plot .etiqueta-esperada { fill: var(--io-acento); font-size: 17px; font-weight: 600; }
+.io-plot .linea-ws { stroke: var(--io-secundario); stroke-width: 1.4; stroke-dasharray: 6 5; }
+.io-plot .etiqueta-ws { fill: var(--io-secundario); font-size: 16px; }
+.io-plot .punto-promete { fill: var(--io-papel); stroke: var(--io-gris); stroke-width: 2; }
+.io-plot .punto-da { fill: var(--io-tinta); stroke: var(--io-papel); stroke-width: 2; }
+.io-plot .punto-mejor { fill: var(--io-acento); stroke: var(--io-papel); stroke-width: 2; }
+.io-plot .etiqueta-plan { fill: var(--io-gris); font-size: 16px; }
+.io-plot .etiqueta-mejor { fill: var(--io-acento); font-size: 16px; font-weight: 600; }
+.io-plot .linea-x { stroke: var(--io-gris); stroke-width: 1; stroke-dasharray: 3 4; }
+.io-plot .punto-escenario { fill: var(--io-papel); stroke: var(--io-gris); stroke-width: 1.6; }
+.io-plot .punto-x { fill: var(--io-papel); stroke: var(--io-acento); stroke-width: 3; }
+.io-tabla-ep { border-collapse: collapse; margin: 0.2em 0 0.5em; font-variant-numeric: tabular-nums; }
+.io-tabla-ep th, .io-tabla-ep td { padding: 0.12em 0.6em; text-align: right; border: none; }
+.io-tabla-ep th:first-child, .io-tabla-ep td:first-child { text-align: left; }
+.reveal .io-tabla-ep thead th { border-bottom: 1px solid var(--io-tinta); font-weight: 600; }
+.reveal .io-tabla-ep tbody tr:last-child td { border-bottom: 1px solid var(--io-tinta); }
+.io-plot .curva-total { fill: none; stroke: var(--io-tinta); stroke-width: 2; stroke-dasharray: 8 5; }
+.io-plot .etiqueta-total { fill: var(--io-tinta); font-size: 16px; }
+.io-plot .barra-ws { fill: var(--io-secundario); fill-opacity: 0.35; }
+.io-plot .barra-rp { fill: var(--io-acento); }
+.io-plot .barra-eev { fill: var(--io-gris); fill-opacity: 0.55; }
+.io-plot .etiqueta-barra { font-size: 18px; font-weight: 600; }

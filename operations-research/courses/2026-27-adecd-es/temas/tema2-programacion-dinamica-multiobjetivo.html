@@ -99,9 +99,10 @@
     code span.vs { color: #5c5850; } /* VerbatimString */
     code span.wa { color: #b5401c; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-ca0befd7ca2deb193f633c8c08417282.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-6ec55785bec941a79be2dee0d848dc7b.css">
   <link rel="stylesheet" href="../../../assets/css/fuentes.css">
   <link rel="stylesheet" href="../../../assets/css/io-interactivos.css">
+  <link rel="stylesheet" href="../../../assets/css/io-ro.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -217,6 +218,8 @@
   <script src="../../../assets/js/io-bb.js"></script>
   <script src="../../../assets/js/io-pd.js"></script>
   <script src="../../../assets/js/io-mo.js"></script>
+  <script src="../../../assets/js/io-ep.js"></script>
+  <script src="../../../assets/js/io-ro.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -361,13 +364,13 @@ IO.pdRed("pd-red-intro", Object.assign({ soloRed: true }, T2.red));
 <td style="text-align: left;">valor óptimo desde <span class="math inline">s_n</span>: el mejor <span class="math inline">f_n(s_n, x_n)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">x_n^*</span></td>
+<td style="text-align: left;"><span class="math inline">x_n^*(s_n)</span></td>
 <td style="text-align: left;">decisión que lo alcanza</td>
 </tr>
 </tbody>
 </table>
 <div class="fragment">
-<p>En el reparto, <span class="math inline">f_n^*(s)</span> es el coste mínimo para llegar de la ciudad <span class="math inline">s</span> a J.</p>
+<p>En el reparto, <span class="math inline">f_n^*(s)</span> es el coste mínimo para llegar de la ciudad <span class="math inline">s</span> a J. En las tablas de cada etapa se escribe <span class="math inline">s</span> por <span class="math inline">s_n</span> y <span class="math inline">x_n^*</span> por <span class="math inline">x_n^*(s_n)</span>.</p>
 </div>
 </section>
 <section id="el-principio-de-optimalidad" class="slide level2">
@@ -396,6 +399,13 @@ IO.pdRed("pd-red-bellman", Object.assign({ soloRed: true }, T2.red));
 </section>
 <section id="la-ecuación-de-bellman" class="slide level2" data-subseccion="Recursión hacia atrás">
 <h2>La ecuación de Bellman</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">s</span> ciudad en la que se está</li>
+<li><span class="math inline">x_n</span> ciudad a la que se va</li>
+<li><span class="math inline">f_n^*(s)</span> coste mínimo hasta J</li>
+</ul>
+</div>
 <p>Para llegar de <span class="math inline">s</span> a J al mínimo coste: elegir el tramo <span class="math inline">s \to x_n</span> y, desde <span class="math inline">x_n</span>, seguir la mejor ruta.</p>
 <div class="fragment">
 <p><span class="math display">
@@ -457,6 +467,14 @@ IO.pdRed("pd-red-e4", Object.assign({ soloRed: true }, T2.red));
 </section>
 <section id="etapa-3" class="slide level2">
 <h2>Etapa 3</h2>
+<div class="notacion abajo">
+<ul>
+<li><span class="math inline">s</span> ciudad de partida (estado)</li>
+<li><span class="math inline">x_3</span> ciudad a la que se va</li>
+<li><span class="math inline">f_3(s, x_3)</span> coste si se va a <span class="math inline">x_3</span></li>
+<li><span class="math inline">f_3^*(s)</span> el mejor de la fila</li>
+</ul>
+</div>
 <div class="columns">
 <div class="column" style="width:50%;">
 <div id="pd-red-e3">
@@ -619,8 +637,15 @@ IO.pdRed("pd-red-e1", Object.assign({ soloRed: true }, T2.red));
 </section>
 <section id="el-algoritmo" class="slide level2">
 <h2>El algoritmo</h2>
+<div class="notacion abajo">
+<ul>
+<li><span class="math inline">s_n</span> estado en la etapa <span class="math inline">n</span></li>
+<li><span class="math inline">f_n(s_n, x_n)</span> valor si se decide <span class="math inline">x_n</span></li>
+<li><span class="math inline">f_n^*(s_n)</span> valor óptimo desde <span class="math inline">s_n</span></li>
+</ul>
+</div>
 <div class="algoritmo" data-titulo="Programación dinámica (recursión hacia atrás)">
-<p><strong>Inicio.</strong> Valor final <span class="math inline">f_{N+1}^*(s)</span> de cada estado final (en el reparto, <span class="math inline">f_5^*(\text{J}) = 0</span>).</p>
+<p><strong>Inicio.</strong> Valor final <span class="math inline">f_{N+1}^*(s_{N+1})</span> de cada estado final (en el reparto, <span class="math inline">f_5^*(\text{J}) = 0</span>).</p>
 <p><strong>Para</strong> <span class="math inline">n = N, N-1, \dots, 1</span>, y para cada estado <span class="math inline">s_n</span> de la etapa <span class="math inline">n</span>:</p>
 <ol type="1">
 <li>Para cada decisión <span class="math inline">x_n</span> posible: <span class="math inline">f_n(s_n, x_n)</span> = contribución de <span class="math inline">x_n</span> + <span class="math inline">f_{n+1}^*(s_{n+1})</span>, donde <span class="math inline">s_{n+1}</span> es el estado al que lleva <span class="math inline">x_n</span>.</li>
@@ -704,7 +729,7 @@ IO.pdRed("pd-red-pizarra", {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Zona 1: <span class="math inline">p_1</span></td>
+<td style="text-align: left;">Zona 1: <span class="math inline">g_1</span></td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">40</td>
 <td style="text-align: center;">65</td>
@@ -713,7 +738,7 @@ IO.pdRed("pd-red-pizarra", {
 <td style="text-align: center;">100</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Zona 2: <span class="math inline">p_2</span></td>
+<td style="text-align: left;">Zona 2: <span class="math inline">g_2</span></td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">20</td>
 <td style="text-align: center;">50</td>
@@ -722,7 +747,7 @@ IO.pdRed("pd-red-pizarra", {
 <td style="text-align: center;">155</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Zona 3: <span class="math inline">p_3</span></td>
+<td style="text-align: left;">Zona 3: <span class="math inline">g_3</span></td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">40</td>
 <td style="text-align: center;">65</td>
@@ -742,6 +767,12 @@ IO.pdRed("pd-red-pizarra", {
 </section>
 <section id="formularlo-por-etapas" class="slide level2">
 <h2>Formularlo por etapas</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">g_n(x_n)</span> ventas de la zona (tabla)</li>
+<li><span class="math inline">f_n^*(s_n)</span> ventas máximas, de esta zona al final</li>
+</ul>
+</div>
 <div class="fragment">
 <ul>
 <li><strong>Etapa</strong> <span class="math inline">n</span>: la zona <span class="math inline">n</span> (<span class="math inline">N = 3</span>).</li>
@@ -751,20 +782,28 @@ IO.pdRed("pd-red-pizarra", {
 </div>
 <div class="fragment">
 <p>Asignar <span class="math inline">x_n</span> deja <span class="math inline">s_{n+1} = s_n - x_n</span> para las zonas siguientes: <span class="math display">
-f_n^*(s_n) = \max_{0 \le x_n \le s_n} \bigl\{\, p_n(x_n) + f_{n+1}^*(s_n - x_n) \,\bigr\}
+f_n^*(s_n) = \max_{0 \le x_n \le s_n} \bigl\{\, g_n(x_n) + f_{n+1}^*(s_n - x_n) \,\bigr\}
 </span></p>
 </div>
 <div class="fragment">
-<p>En la última zona se ponen todos los que quedan: <span class="math inline">f_3^*(s) = p_3(s)</span>, con <span class="math inline">x_3^* = s</span>.</p>
+<p>En la última zona se ponen todos los que quedan: <span class="math inline">f_3^*(s) = g_3(s)</span>, con <span class="math inline">x_3^* = s</span>.</p>
 </div>
 </section>
 <section id="etapa-2-zonas-2-y-3-juntas" class="slide level2">
 <h2>Etapa 2: zonas 2 y 3 juntas</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">s</span> comerciales que quedan</li>
+<li><span class="math inline">x_2</span> comerciales a la zona 2</li>
+<li><span class="math inline">g_2(x_2)</span> ventas en la zona 2</li>
+<li><span class="math inline">f_3^*(s) = g_3(s)</span> todos a la zona 3</li>
+</ul>
+</div>
 <table class="tabla-pd caption-top">
 <thead>
 <tr class="fila-formula header">
 <th data-quarto-table-cell-role="th"></th>
-<th colspan="6" data-quarto-table-cell-role="th"><span class="math inline">f_2(s, x_2) = p_2(x_2) + f_3^*(s - x_2)</span></th>
+<th colspan="6" data-quarto-table-cell-role="th"><span class="math inline">f_2(s, x_2) = g_2(x_2) + f_3^*(s - x_2)</span></th>
 <th colspan="2" data-quarto-table-cell-role="th"></th>
 </tr>
 <tr class="even">
@@ -858,7 +897,7 @@ f_n^*(s_n) = \max_{0 \le x_n \le s_n} \bigl\{\, p_n(x_n) + f_{n+1}^*(s_n - x_n) 
 <thead>
 <tr class="fila-formula header">
 <th data-quarto-table-cell-role="th"></th>
-<th colspan="6" data-quarto-table-cell-role="th"><span class="math inline">f_1(5, x_1) = p_1(x_1) + f_2^*(5 - x_1)</span></th>
+<th colspan="6" data-quarto-table-cell-role="th"><span class="math inline">f_1(5, x_1) = g_1(x_1) + f_2^*(5 - x_1)</span></th>
 <th colspan="2" data-quarto-table-cell-role="th"></th>
 </tr>
 <tr class="even">
@@ -901,7 +940,7 @@ f_n^*(s_n) = \max_{0 \le x_n \le s_n} \bigl\{\, p_n(x_n) + f_{n+1}^*(s_n - x_n) 
 </div>
 <div class="fragment">
 <div class="observacion">
-<p>Este problema no es un PL: <span class="math inline">p_n</span> no es proporcional a <span class="math inline">x_n</span> (la zona 2 rinde más por comercial cuantos más tiene) y <span class="math inline">x_n</span> tiene que ser entero. A la PD le basta con que el objetivo sea una <strong>suma</strong> de lo que aporta cada etapa.</p>
+<p>Este problema no es un PL: <span class="math inline">g_n</span> no es proporcional a <span class="math inline">x_n</span> (la zona 2 rinde más por comercial cuantos más tiene) y <span class="math inline">x_n</span> tiene que ser entero. A la PD le basta con que el objetivo sea una <strong>suma</strong> de lo que aporta cada etapa.</p>
 </div>
 </div>
 </section>
@@ -920,7 +959,7 @@ f_n^*(s_n) = \max_{0 \le x_n \le s_n} \bigl\{\, p_n(x_n) + f_{n+1}^*(s_n - x_n) 
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Coste <span class="math inline">w_n</span></td>
+<td style="text-align: left;">Coste <span class="math inline">a_n</span></td>
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">3</td>
 <td style="text-align: center;">5</td>
@@ -936,25 +975,31 @@ f_n^*(s_n) = \max_{0 \le x_n \le s_n} \bigl\{\, p_n(x_n) + f_{n+1}^*(s_n - x_n) 
 </tbody>
 </table>
 <div class="fragment">
-<p>Por rentabilidad (<span class="math inline">v_n / w_n</span>): 3, 1… y ya no cabe nada más. Beneficio <strong>16</strong>.</p>
+<p>Por rentabilidad (<span class="math inline">v_n / a_n</span>): 3, 1… y ya no cabe nada más. Beneficio <strong>16</strong>.</p>
 </div>
 <div class="fragment">
-<p>Es una <strong>mochila</strong>: el PLE binario de la sección 1.9, <span class="math inline">\max \sum_n v_n x_n</span> s.a. <span class="math inline">\sum_n w_n x_n \le 10</span>, <span class="math inline">x_n \in \{0, 1\}</span>.</p>
+<p>Es una <strong>mochila</strong>: el PLE binario de la sección 1.9, <span class="math inline">\max \sum_n v_n x_n</span> s.a. <span class="math inline">\sum_n a_n x_n \le 10</span>, <span class="math inline">x_n \in \{0, 1\}</span>.</p>
 </div>
 <p><span class="fuente">Datos ficticios.</span></p>
 </section>
 <section id="la-mochila-por-etapas" class="slide level2">
 <h2>La mochila por etapas</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">a_n</span> coste del proyecto <span class="math inline">n</span></li>
+<li><span class="math inline">v_n</span> beneficio del proyecto <span class="math inline">n</span></li>
+</ul>
+</div>
 <div class="fragment">
 <ul>
 <li><strong>Etapa</strong> <span class="math inline">n</span>: el proyecto <span class="math inline">n</span>.</li>
 <li><strong>Decisión</strong> <span class="math inline">x_n \in \{0, 1\}</span>: hacerlo o no.</li>
-<li><strong>Estado</strong> <span class="math inline">s_n</span>: presupuesto que queda. Empieza en <span class="math inline">s_1 = 10</span>, y <span class="math inline">s_{n+1} = s_n - w_n x_n</span>.</li>
+<li><strong>Estado</strong> <span class="math inline">s_n</span>: presupuesto que queda. Empieza en <span class="math inline">s_1 = 10</span>, y <span class="math inline">s_{n+1} = s_n - a_n x_n</span>.</li>
 </ul>
 </div>
 <div class="fragment">
 <p><span class="math display">
-f_n^*(s) = \max \bigl\{\, \underbrace{f_{n+1}^*(s)}_{\text{no hacerlo}},\ \ \underbrace{v_n + f_{n+1}^*(s - w_n)}_{\text{hacerlo, si } w_n \le s} \,\bigr\}, \qquad f_5^*(s) = 0
+f_n^*(s) = \max \bigl\{\, \underbrace{f_{n+1}^*(s)}_{\text{no hacerlo}},\ \ \underbrace{v_n + f_{n+1}^*(s - a_n)}_{\text{hacerlo, si } a_n \le s} \,\bigr\}, \qquad f_5^*(s) = 0
 </span></p>
 </div>
 <div class="fragment">
@@ -963,6 +1008,13 @@ f_n^*(s) = \max \bigl\{\, \underbrace{f_{n+1}^*(s)}_{\text{no hacerlo}},\ \ \und
 </section>
 <section id="las-tablas-en-una" class="slide level2">
 <h2>Las tablas, en una</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">s</span> presupuesto que queda</li>
+<li><span class="math inline">f_n^*(s)</span> mejor beneficio con los proyectos que quedan</li>
+<li><span class="math inline">a_n, v_n</span> coste y beneficio</li>
+</ul>
+</div>
 <table class="tabla-pd tabla-mochila caption-top">
 <thead>
 <tr class="header">
@@ -1198,6 +1250,12 @@ T2.ofertas = [
 </section>
 <section id="un-problema-con-dos-objetivos" class="slide level2">
 <h2>Un problema con dos objetivos</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">x_1</span> lotes de estándar</li>
+<li><span class="math inline">x_2</span> lotes de bajo consumo</li>
+</ul>
+</div>
 <p><span class="math display">
 \begin{aligned}
 \max\ f_1(\mathbf{x}) &amp;= 5x_1 + 4x_2 \quad \text{(beneficio)}\\
@@ -1218,6 +1276,11 @@ T2.ofertas = [
 </section>
 <section id="dos-espacios" class="slide level2">
 <h2>Dos espacios</h2>
+<div class="notacion">
+<ul>
+<li>puntos: (emisiones, beneficio)</li>
+</ul>
+</div>
 <div id="mo-espacios">
 
 </div>
@@ -1227,6 +1290,14 @@ IO.moBiobjetivo("mo-espacios", Object.assign({ modo: "estatico", fragmentos: { f
 </section>
 <section id="dominancia" class="slide level2" data-subseccion="Dominancia y eficiencia">
 <h2>Dominancia</h2>
+<div class="notacion abajo">
+<ul>
+<li><span class="math inline">p</span> número de objetivos</li>
+<li><span class="math inline">\mathbf{y} \in \mathcal{Y}</span> vector de objetivos</li>
+<li><span class="math inline">y_k</span> valor del objetivo <span class="math inline">k</span></li>
+<li><span class="math inline">(x_1, x_2)</span> plan de lotes</li>
+</ul>
+</div>
 <div class="definicion" data-titulo="Dominancia">
 <p>Con todos los objetivos a minimizar, <span class="math inline">\mathbf{y} \in \mathbb{R}^p</span> <strong>domina</strong> a <span class="math inline">\mathbf{y}'</span> si <span class="math display">
 y_k \le y'_k \ \text{ para todo } k \qquad \text{y} \qquad y_k &lt; y'_k \ \text{ para algún } k.
@@ -1241,6 +1312,12 @@ y_k \le y'_k \ \text{ para todo } k \qquad \text{y} \qquad y_k &lt; y'_k \ \text
 </section>
 <section id="soluciones-eficientes" class="slide level2">
 <h2>Soluciones eficientes</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">\mathcal{X}</span> planes factibles (decisiones)</li>
+<li><span class="math inline">\mathcal{Y}</span> sus imágenes (objetivos)</li>
+</ul>
+</div>
 <div class="definicion" data-titulo="Solución eficiente (óptimo de Pareto)">
 <p><span class="math inline">\mathbf{x}^* \in \mathcal{X}</span> es <strong>eficiente</strong> si no hay ningún <span class="math inline">\mathbf{x} \in \mathcal{X}</span> cuya imagen domine a la de <span class="math inline">\mathbf{x}^*</span>. Su imagen es un <strong>punto no dominado</strong>.</p>
 <p>La <strong>frontera de Pareto</strong> es el conjunto de puntos no dominados de <span class="math inline">\mathcal{Y}</span>.</p>
@@ -1263,6 +1340,13 @@ IO.moBiobjetivo("mo-punto", Object.assign({ modo: "punto", punto: [4, 2] }, T2.l
 </section>
 <section id="la-frontera-de-los-ladrillos" class="slide level2">
 <h2>La frontera de los ladrillos</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">(x_1, x_2)</span> lotes de estándar y de bajo consumo</li>
+<li><span class="math inline">f_1</span> beneficio</li>
+<li><span class="math inline">f_2</span> emisiones</li>
+</ul>
+</div>
 <div class="fragment">
 <p>En el espacio de decisiones, tres aristas: <span class="math inline">x_1 = 0</span> entre <span class="math inline">(0, 4)</span> y <span class="math inline">(0, 6)</span>; el secado, hasta <span class="math inline">(6, 4)</span>; el horno, hasta <span class="math inline">(10, 0)</span>.</p>
 </div>
@@ -1456,10 +1540,17 @@ T2.ofertas = [
 </section>
 <section id="el-método-de-ponderación" class="slide level2" data-subseccion="Método de ponderación">
 <h2>El método de ponderación</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">f_k</span> objetivos, a minimizar</li>
+<li><span class="math inline">p</span> número de objetivos</li>
+<li><span class="math inline">\mathcal{X}</span> conjunto factible</li>
+</ul>
+</div>
 <div class="definicion" data-titulo="Problema ponderado">
 <p>Con pesos <span class="math inline">\lambda_k \ge 0</span>, <span class="math inline">\sum_k \lambda_k = 1</span>: <span class="math display">
 \min_{\mathbf{x} \in \mathcal{X}}\ \sum_{k=1}^{p} \lambda_k f_k(\mathbf{x})
-</span></p>
+</span> Con dos objetivos: <span class="math inline">\min\ (1 - \lambda) f_1 + \lambda f_2</span>, con <span class="math inline">\lambda \in [0, 1]</span>.</p>
 </div>
 <div class="fragment">
 <div class="propiedad">
@@ -1472,7 +1563,15 @@ T2.ofertas = [
 </section>
 <section id="ponderar-es-poner-precio" class="slide level2">
 <h2>Ponderar es poner precio</h2>
-<p>Con los ladrillos: <span class="math inline">\min\ \lambda\, f_2 - (1 - \lambda)\, f_1</span> equivale a <span class="math display">
+<div class="notacion">
+<ul>
+<li><span class="math inline">f_1</span> beneficio, a maximizar</li>
+<li><span class="math inline">f_2</span> emisiones, a minimizar</li>
+<li><span class="math inline">\lambda</span> peso de las emisiones; <span class="math inline">1 - \lambda</span>, del beneficio</li>
+<li><span class="math inline">x_1, x_2</span> lotes de cada ladrillo</li>
+</ul>
+</div>
+<p>Con los ladrillos: <span class="math inline">\min\ (1 - \lambda)(-f_1) + \lambda f_2</span> equivale a <span class="math display">
 \max\ \underbrace{(5x_1 + 4x_2)}_{\text{beneficio}} - w\,\underbrace{(3x_1 + x_2)}_{\text{emisiones}}, \qquad w = \frac{\lambda}{1 - \lambda}
 </span></p>
 <div class="fragment">
@@ -1538,7 +1637,7 @@ IO.moPuntos("mo-ofertas-pond", { puntos: T2.ofertas, ejes: ["Coste (miles de €
   modo: "ponderacion", lambda: 0.5, envolvente: true });
 </script>
 </div><div class="column" style="width:42%;">
-<p><span class="math inline">\min\ \lambda \cdot \text{coste} + (1 - \lambda) \cdot \text{plazo}</span></p>
+<p><span class="math inline">\min\ (1 - \lambda) \cdot \text{coste} + \lambda \cdot \text{plazo}</span></p>
 <div class="fragment">
 <p>B es eficiente, pero <strong>ningún</strong> <span class="math inline">\lambda</span> la elige: queda por encima de la recta de A a C.</p>
 </div>
@@ -1551,9 +1650,16 @@ IO.moPuntos("mo-ofertas-pond", { puntos: T2.ofertas, ejes: ["Coste (miles de €
 </section>
 <section id="el-método-ε-restricción" class="slide level2" data-subseccion="Método ε-restricción">
 <h2>El método ε-restricción</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">f_1</span> objetivo que se optimiza</li>
+<li><span class="math inline">\varepsilon_k</span> cota del objetivo <span class="math inline">k</span></li>
+<li><span class="math inline">\mathcal{X}</span> conjunto factible</li>
+</ul>
+</div>
 <div class="definicion" data-titulo="Problema ε-restricción">
-<p>Se elige un objetivo <span class="math inline">f_j</span> y se acotan los demás: <span class="math display">
-\min_{\mathbf{x} \in \mathcal{X}}\ f_j(\mathbf{x}) \quad \text{s.a.} \quad f_k(\mathbf{x}) \le \varepsilon_k, \quad k \ne j
+<p>Se optimiza un objetivo, que se numera como <span class="math inline">f_1</span>, y se acotan los demás: <span class="math display">
+\min_{\mathbf{x} \in \mathcal{X}}\ f_1(\mathbf{x}) \quad \text{s.a.} \quad f_k(\mathbf{x}) \le \varepsilon_k, \quad k = 2, \dots, p
 </span></p>
 </div>
 <div class="fragment">
@@ -1567,6 +1673,12 @@ IO.moPuntos("mo-ofertas-pond", { puntos: T2.ofertas, ejes: ["Coste (miles de €
 </section>
 <section id="ε-restricción-en-los-ladrillos" class="slide level2">
 <h2>ε-restricción en los ladrillos</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">x_1, x_2</span> lotes de estándar y de bajo consumo</li>
+<li><span class="math inline">\varepsilon</span> tope de emisiones (t)</li>
+</ul>
+</div>
 <p><span class="math display">
 \max\ 5x_1 + 4x_2 \quad \text{s.a.} \quad 3x_1 + x_2 \le \varepsilon \quad \text{y las restricciones de siempre}
 </span></p>
@@ -1706,6 +1818,13 @@ IO.moBiobjetivo("mo-epsilon", Object.assign({ modo: "epsilon", e: 14 }, T2.ladri
 </section>
 <section id="leer-el-barrido" class="slide level2">
 <h2>Leer el barrido</h2>
+<div class="notacion">
+<ul>
+<li><code>eps</code> cota de emisiones (t)</li>
+<li><code>x1</code>, <code>x2</code> lotes de cada ladrillo</li>
+<li><code>precio_sombra</code> dual de la cota</li>
+</ul>
+</div>
 <div class="panel-tabset">
 <ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">R</a></li><li><a href="#tabset-2-2">Python</a></li></ul>
 <div class="tab-content">
@@ -1810,7 +1929,7 @@ IO.moBiobjetivo("mo-epsilon", Object.assign({ modo: "epsilon", e: 14 }, T2.ladri
 \end{aligned}
 </span></p>
 <ol start="4" type="a">
-<li>Resuelve <span class="math inline">\max\ \lambda f_1 + (1 - \lambda) f_2</span> en función de <span class="math inline">\lambda \in (0, 1)</span>.</li>
+<li>Resuelve <span class="math inline">\max\ (1 - \lambda) f_1 + \lambda f_2</span> en función de <span class="math inline">\lambda \in (0, 1)</span>.</li>
 <li>Resuelve <span class="math inline">\max\ f_1</span> s.a. <span class="math inline">f_2 \ge \varepsilon</span> en función de <span class="math inline">\varepsilon</span>. ¿Cuánto <span class="math inline">f_1</span> se pierde por cada unidad más de <span class="math inline">f_2</span>?</li>
 </ol>
 </section>
@@ -1859,7 +1978,7 @@ IO.moBiobjetivo("mo-epsilon", Object.assign({ modo: "epsilon", e: 14 }, T2.ladri
 </table>
 <ol type="a">
 <li>¿Qué propuestas son eficientes?</li>
-<li>Con <span class="math inline">\min\ \lambda \cdot \text{coste} + (1 - \lambda) \cdot \text{plazo}</span>, ¿qué propuesta sale para cada <span class="math inline">\lambda \in (0, 1)</span>? ¿Alguna eficiente no sale nunca?</li>
+<li>Con <span class="math inline">\min\ (1 - \lambda) \cdot \text{coste} + \lambda \cdot \text{plazo}</span>, ¿qué propuesta sale para cada <span class="math inline">\lambda \in (0, 1)</span>? ¿Alguna eficiente no sale nunca?</li>
 <li>¿Con qué problema <span class="math inline">\varepsilon</span>-restricción se obtiene la que falta?</li>
 </ol>
 </section>

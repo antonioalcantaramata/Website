@@ -1,0 +1,13 @@
+escenario,prob,patinete,dron,construccion
+floja-fracaso,0.1,400,240,1200
+floja-discreto,0.05,400,480,1200
+floja-bueno,0.05,400,720,1200
+floja-exito,0.05,400,2000,1200
+normal-fracaso,0.2,500,300,1500
+normal-discreto,0.1,500,600,1500
+normal-bueno,0.1,500,900,1500
+normal-exito,0.1,500,2500,1500
+buena-fracaso,0.1,600,360,1800
+buena-discreto,0.05,600,720,1800
+buena-bueno,0.05,600,1080,1800
+buena-exito,0.05,600,3000,1800

@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="las-prácticas" class="level2 unlisted">
 <h2 class="unlisted anchored" data-anchor-id="las-prácticas">Las prácticas</h2>
 <div class="portal-cursos portal-lista-temas">
-<p><a class="portal-curso" href="../../es/practicas/p1-cosmetica.html"> <span class="curso-anio">1</span> <span class="curso-texto"> <span class="curso-titulo">Plan de producción de una fábrica de cosmética</span> <span class="curso-meta">Programación lineal. Precios sombra, costes reducidos, una restricción ≥ con dual negativo y el rango en el que vale un precio sombra, visto resolviendo muchas veces.</span> </span> <span class="curso-idioma">PL</span> </a> <a class="portal-curso" href="../../es/practicas/p2-planificacion.html"> <span class="curso-anio">2</span> <span class="curso-texto"> <span class="curso-titulo">Seis meses de producción con inventario y horas extra</span> <span class="curso-meta">Programación lineal con índices y datos leídos de un CSV. Adelantar producción frente a pagar horas extra; duales que cambian mes a mes.</span> </span> <span class="curso-idioma">PL</span> </a> <a class="portal-curso" href="../../es/practicas/p3-localizacion.html"> <span class="curso-anio">3</span> <span class="curso-texto"> <span class="curso-titulo">Qué centros logísticos abrir</span> <span class="curso-meta">Programación lineal entera. Costes fijos y capacidades, relajación lineal y su gap, y análisis de escenarios en lugar de duales.</span> </span> <span class="curso-idioma">PLE</span> </a></p>
+<p><a class="portal-curso" href="../../es/practicas/p1-cosmetica.html"> <span class="curso-anio">1</span> <span class="curso-texto"> <span class="curso-titulo">Plan de producción de una fábrica de cosmética</span> <span class="curso-meta">Programación lineal. Precios sombra, costes reducidos, una restricción ≥ con dual negativo y el rango en el que vale un precio sombra, visto resolviendo muchas veces.</span> </span> <span class="curso-idioma">PL</span> </a> <a class="portal-curso" href="../../es/practicas/p2-planificacion.html"> <span class="curso-anio">2</span> <span class="curso-texto"> <span class="curso-titulo">Seis meses de producción con inventario y horas extra</span> <span class="curso-meta">Programación lineal con índices y datos leídos de un CSV. Adelantar producción frente a pagar horas extra; duales que cambian mes a mes.</span> </span> <span class="curso-idioma">PL</span> </a> <a class="portal-curso" href="../../es/practicas/p3-localizacion.html"> <span class="curso-anio">3</span> <span class="curso-texto"> <span class="curso-titulo">Qué centros logísticos abrir</span> <span class="curso-meta">Programación lineal entera. Costes fijos y capacidades, relajación lineal y su gap, y análisis de escenarios en lugar de duales.</span> </span> <span class="curso-idioma">PLE</span> </a> <a class="portal-curso" href="../../es/practicas/p4-estocastica.html"> <span class="curso-anio">4</span> <span class="curso-texto"> <span class="curso-titulo">Qué juguetes pedir antes de conocer la demanda</span> <span class="curso-meta">Programación estocástica de dos etapas. Forma extensiva con doce escenarios leídos de un CSV, plan de valor medio, EVPI y VSS.</span> </span> <span class="curso-idioma">PE</span> </a> <a class="portal-curso" href="../../es/practicas/p5-robusta.html"> <span class="curso-anio">5</span> <span class="curso-texto"> <span class="curso-titulo">Un taller de mecanizado con tiempos inciertos</span> <span class="curso-meta">Optimización robusta. Presupuesto de incertidumbre, precio de la robustez y evaluación de cada plan simulando semanas.</span> </span> <span class="curso-idioma">Robusta</span> </a></p>
 </div>
 </section>
 <div class="column-screen portal-banda">
@@ -202,7 +202,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="tema-num">4</span><span class="tema-titulo">La ejecución</span><span class="tema-texto">La salida real de cada programa, tal cual.</span>
 </div>
 <div>
-<span class="tema-num">5</span><span class="tema-titulo">La interpretación</span><span class="tema-texto">Qué decisión se toma, por qué, y qué dicen los duales o los escenarios.</span>
+<span class="tema-num">5</span><span class="tema-titulo">La interpretación</span><span class="tema-texto">Qué decisión se toma, por qué, y qué dicen los duales, los escenarios o la simulación.</span>
 </div>
 <div>
 <span class="tema-num">6</span><span class="tema-titulo">Para practicar</span><span class="tema-texto">Variaciones con la respuesta escondida, para comprobar que se ha entendido.</span>
@@ -212,7 +212,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="descargar-el-código" class="level2 unlisted">
 <h2 class="unlisted anchored" data-anchor-id="descargar-el-código">Descargar el código</h2>
-<p><a href="codigo/practicas-software.zip" class="enlace-fuerte">Todo el código en un ZIP</a>: los seis scripts (R y Python) y los CSV de datos. Cada práctica enlaza también sus archivos por separado. Los scripts se ejecutan desde la carpeta en la que están los CSV.</p>
+<p><a href="codigo/practicas-software.zip" class="enlace-fuerte">Todo el código en un ZIP</a>: los diez scripts (R y Python) y los CSV de datos. Cada práctica enlaza también sus archivos por separado. Los scripts se ejecutan desde la carpeta en la que están los CSV.</p>
 </section>
 <section id="instalar" class="level2 unlisted">
 <h2 class="unlisted anchored" data-anchor-id="instalar">Qué hace falta instalar</h2>
@@ -224,8 +224,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>En macOS y Linux, <code>ROI.plugin.glpk</code> necesita la biblioteca GLPK del sistema (<code>brew install glpk</code> en macOS, <code>sudo apt install libglpk-dev</code> en Ubuntu).</p>
 </div>
 <div>
-<p><span class="sobre-titulo">Python</span>Pyomo, pandas y HiGHS con <code>pip</code>; GLPK, que usan las prácticas 1 y 2 para leer los duales, con <code>conda</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install pyomo pandas highspy</span>
+<p><span class="sobre-titulo">Python</span>Pyomo, pandas y HiGHS con <code>pip</code>; GLPK, que usan las prácticas 1, 2, 4 y 5, con <code>conda</code>. La práctica 5 usa además numpy.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install pyomo pandas numpy highspy</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> install <span class="at">-c</span> conda-forge glpk</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>

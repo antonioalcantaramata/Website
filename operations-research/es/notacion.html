@@ -187,8 +187,9 @@ window.Quarto = {
   <li><a href="#tema-3-programación-estocástica-y-robusta" id="toc-tema-3-programación-estocástica-y-robusta" class="nav-link" data-scroll-target="#tema-3-programación-estocástica-y-robusta">Tema 3 · Programación estocástica y robusta</a>
   <ul class="collapse">
   <li><a href="#dos-etapas-con-recurso-como-en-bl" id="toc-dos-etapas-con-recurso-como-en-bl" class="nav-link" data-scroll-target="#dos-etapas-con-recurso-como-en-bl">Dos etapas con recurso (como en B&amp;L)</a></li>
+  <li><a href="#ejemplos-del-tema" id="toc-ejemplos-del-tema" class="nav-link" data-scroll-target="#ejemplos-del-tema">Ejemplos del tema</a></li>
   <li><a href="#valor-de-la-información-problemas-de-mínimo-como-en-bl" id="toc-valor-de-la-información-problemas-de-mínimo-como-en-bl" class="nav-link" data-scroll-target="#valor-de-la-información-problemas-de-mínimo-como-en-bl">Valor de la información (problemas de mínimo, como en B&amp;L)</a></li>
-  <li><a href="#optimización-robusta-provisional" id="toc-optimización-robusta-provisional" class="nav-link" data-scroll-target="#optimización-robusta-provisional">Optimización robusta (provisional)</a></li>
+  <li><a href="#optimización-robusta-como-en-bertsimas-y-sim-2004" id="toc-optimización-robusta-como-en-bertsimas-y-sim-2004" class="nav-link" data-scroll-target="#optimización-robusta-como-en-bertsimas-y-sim-2004">Optimización robusta (como en Bertsimas y Sim, 2004)</a></li>
   </ul></li>
   <li><a href="#tema-4-simulación-y-teoría-de-juegos" id="toc-tema-4-simulación-y-teoría-de-juegos" class="nav-link" data-scroll-target="#tema-4-simulación-y-teoría-de-juegos">Tema 4 · Simulación y teoría de juegos</a></li>
   </ul>
@@ -206,7 +207,7 @@ window.Quarto = {
 <section id="notación-del-curso" class="level1 unnumbered unlisted">
 <h1 class="unnumbered unlisted">Notación del curso</h1>
 <p><span class="portal-autor">Símbolos y convenciones de las slides y de las hojas de ejercicios</span></p>
-<p>Esta hoja fija la notación que usan las presentaciones y las hojas de ejercicios. Los dos libros de referencia, Hillier y Lieberman (H&amp;L) y Birge y Louveaux (B&amp;L), no siguen las mismas convenciones. Cuando el curso se aparta de un libro, la slide correspondiente lo indica con una nota breve.</p>
+<p>Esta hoja fija la notación que usan las presentaciones y las hojas de ejercicios. Los dos libros de referencia, Hillier y Lieberman (H&amp;L) y Birge y Louveaux (B&amp;L), no siguen las mismas convenciones; en optimización robusta se sigue a Bertsimas y Sim (2004). Cuando el curso se aparta de un libro, la slide correspondiente lo indica con una nota breve.</p>
 <p><a href="../index.html" class="volver-hero">← Todos los cursos</a></p>
 </section>
 </div>
@@ -278,6 +279,16 @@ window.Quarto = {
 <td><span class="math inline">j = 1,\dots,n</span> (variables), <span class="math inline">i = 1,\dots,m</span> (restricciones)</td>
 <td></td>
 </tr>
+<tr class="odd">
+<td>Fila y columna de una matriz</td>
+<td>fila <span class="math inline">i</span>: <span class="math inline">\mathbf{a}_i^\top</span>; columna <span class="math inline">j</span>: <span class="math inline">\mathbf{a}_j</span></td>
+<td><span class="math inline">\mathbf{a}_i^\top\mathbf{x} \le b_i</span>; <span class="math inline">\mathbf{a}_j^\top\mathbf{y}</span></td>
+</tr>
+<tr class="even">
+<td>Número «muy grande»</td>
+<td><span class="math inline">M</span> (gran <span class="math inline">M</span> del Símplex y <em>big-M</em> de la PLE: el mismo papel)</td>
+<td><span class="math inline">x \le M y</span></td>
+</tr>
 </tbody>
 </table>
 <p><span class="nota-notacion">Diferencia con B&amp;L: el libro escribe en negrita tanto los vectores como las variables aleatorias. Aquí los vectores van en negrita <strong>recta</strong> (<span class="math inline">\mathbf{x}</span>) y las variables aleatorias en negrita <strong>cursiva</strong> (<span class="math inline">\boldsymbol{\xi}</span>).</span></p>
@@ -327,6 +338,10 @@ window.Quarto = {
 <tr class="odd">
 <td><span class="math inline">Z</span></td>
 <td>valor de la función objetivo del problema (primal)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">I_t</span></td>
+<td>en modelos multiperiodo, inventario al final del periodo <span class="math inline">t</span> (no es la matriz identidad <span class="math inline">\mathbf{I}</span>)</td>
 </tr>
 </tbody>
 </table>
@@ -378,16 +393,12 @@ window.Quarto = {
 <td>coste reducido de <span class="math inline">x_j</span>: cuánto cambia <span class="math inline">Z</span> por unidad de <span class="math inline">x_j</span> que entra en la base</td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">x_k</span></td>
-<td>variable que entra (columna pivote <span class="math inline">k</span>)</td>
+<td>columna, fila y elemento pivote</td>
+<td>los de la variable que entra, la fila que gana el cociente mínimo y su cruce</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">r</span></td>
-<td>fila pivote; <span class="math inline">\bar a_{rk}</span> es el elemento pivote</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\theta</span></td>
-<td>cociente mínimo: <span class="math inline">\theta = \min\{\bar b_i / \bar a_{ik} : \bar a_{ik} &gt; 0\}</span></td>
+<td><span class="math inline">F_i</span>, <span class="math inline">F_Z</span></td>
+<td>fila <span class="math inline">i</span> de la tabla y fila de la función objetivo; <span class="math inline">F_i'</span>, la fila pivote ya dividida por el elemento pivote</td>
 </tr>
 </tbody>
 </table>
@@ -396,6 +407,7 @@ window.Quarto = {
 <li>entra la variable con el coeficiente más negativo de la fila <span class="math inline">Z</span> (regla de Dantzig);</li>
 <li>la tabla es óptima cuando ningún coeficiente de la fila <span class="math inline">Z</span> es negativo.</li>
 </ul>
+<p>En la gran <span class="math inline">M</span> y en las dos fases, un problema de mínimo se resuelve como <span class="math inline">\max\,(-Z)</span>, y la fila de la tabla se llama <span class="math inline">-Z</span> (o <span class="math inline">-Z_{\mathrm{aux}}</span> en la fase 1).</p>
 <p><span class="nota-notacion">Diferencia con H&amp;L: el libro numera las holguras como <span class="math inline">x_{n+1}, x_{n+2},\dots</span> y escribe las artificiales como <span class="math inline">\bar x_j</span>. Aquí se usan <span class="math inline">s_i</span>, <span class="math inline">e_i</span> y <span class="math inline">R_i</span> para que se vea de qué tipo es cada variable. En las tablas se omiten las columnas «Ec.» y «<span class="math inline">Z</span>» del libro.</span></p>
 </section>
 <section id="dualidad-y-sensibilidad" class="level3">
@@ -425,7 +437,7 @@ window.Quarto = {
 <td><strong>precio sombra</strong> del recurso <span class="math inline">i</span>: cuánto mejora <span class="math inline">Z^*</span> por unidad más de <span class="math inline">b_i</span> (dentro del rango de factibilidad)</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\bar c_j = c_j - \mathbf{y}^\top \mathbf{a}_j</span></td>
+<td><span class="math inline">\bar c_j = c_j - \mathbf{a}_j^\top \mathbf{y}</span></td>
 <td>coste reducido, con <span class="math inline">\mathbf{a}_j</span> la columna <span class="math inline">j</span> de <span class="math inline">\mathbf{A}</span></td>
 </tr>
 <tr class="odd">
@@ -467,9 +479,13 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">u_i</span>, <span class="math inline">v_j</span></td>
-<td>potenciales del método MODI; <span class="math inline">\bar c_{ij} = c_{ij} - u_i - v_j</span></td>
+<td>potenciales del método MODI; <span class="math inline">\bar c_{ij} = c_{ij} - u_i - v_j</span>; se fija a 0 el de la primera fila</td>
 </tr>
 <tr class="odd">
+<td><span class="math inline">\theta</span></td>
+<td>unidades que se mueven por el ciclo en una iteración de MODI</td>
+</tr>
+<tr class="even">
 <td><span class="math inline">x_{ij} \in \{0,1\}</span></td>
 <td>asignación: vale 1 si el agente <span class="math inline">i</span> hace la tarea <span class="math inline">j</span></td>
 </tr>
@@ -500,8 +516,16 @@ window.Quarto = {
 <td>variable binaria (decisión sí/no, costes fijos, restricciones lógicas)</td>
 </tr>
 <tr class="odd">
+<td><span class="math inline">Z^*_{\mathrm{PLE}}</span>, <span class="math inline">Z^*_{\mathrm{LP}}</span></td>
+<td>valor óptimo del problema entero y de su relajación lineal</td>
+</tr>
+<tr class="even">
 <td><span class="math inline">Z_{\mathrm{LP}}</span></td>
-<td>valor óptimo de la relajación lineal (cota en el nodo)</td>
+<td>valor de la relajación lineal en un nodo del árbol (su cota)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">L</span></td>
+<td>lote mínimo (si se produce, al menos <span class="math inline">L</span>): <span class="math inline">L\,y \le x \le M y</span></td>
 </tr>
 <tr class="even">
 <td><span class="math inline">Z^{\mathrm{inc}}</span></td>
@@ -550,8 +574,16 @@ window.Quarto = {
 <td>valor óptimo de las etapas <span class="math inline">n,\dots,N</span> partiendo del estado <span class="math inline">s_n</span></td>
 </tr>
 <tr class="even">
-<td><span class="math inline">c_{ij}</span></td>
-<td>coste (o contribución) de pasar del estado <span class="math inline">i</span> al estado <span class="math inline">j</span> en una red por etapas</td>
+<td><span class="math inline">c_{s x_n}</span></td>
+<td>coste (o contribución) de ir del estado <span class="math inline">s</span> al estado <span class="math inline">x_n</span> en una red por etapas</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">g_n(x_n)</span></td>
+<td>contribución de la etapa <span class="math inline">n</span> si se decide <span class="math inline">x_n</span> (por ejemplo, ventas con <span class="math inline">x_n</span> comerciales)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">a_n</span>, <span class="math inline">v_n</span></td>
+<td>en la mochila: consumo de presupuesto y valor del elemento <span class="math inline">n</span></td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">f_1(\mathbf{x}),\dots,f_p(\mathbf{x})</span></td>
@@ -562,12 +594,20 @@ window.Quarto = {
 <td>conjunto factible y su imagen en el espacio de objetivos</td>
 </tr>
 <tr class="odd">
+<td><span class="math inline">p</span></td>
+<td>número de objetivos</td>
+</tr>
+<tr class="even">
 <td><span class="math inline">\lambda_k \ge 0</span>, <span class="math inline">\sum_k \lambda_k = 1</span></td>
-<td>pesos del método de ponderación</td>
+<td>pesos del método de ponderación; con dos objetivos, <span class="math inline">\min\,(1-\lambda) f_1 + \lambda f_2</span>: <span class="math inline">\lambda</span> pesa el <strong>segundo</strong></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">w = \lambda/(1-\lambda)</span></td>
+<td>con dos objetivos, precio interno de una unidad del segundo objetivo</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\varepsilon_k</span></td>
-<td>cota del objetivo <span class="math inline">k</span> en el método <span class="math inline">\varepsilon</span>-restricción (<em>ε-constraint</em>)</td>
+<td>cota del objetivo <span class="math inline">k</span> en el método <span class="math inline">\varepsilon</span>-restricción (<em>ε-constraint</em>): <span class="math inline">\min f_1</span> s.a. <span class="math inline">f_k \le \varepsilon_k</span>, <span class="math inline">k = 2,\dots,p</span> (el objetivo que se optimiza se numera como el primero)</td>
 </tr>
 <tr class="odd">
 <td>punto ideal, punto nadir</td>
@@ -575,7 +615,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><span class="nota-notacion">En PD se sigue a H&amp;L (<span class="math inline">s_n</span> para el estado, <span class="math inline">f_n</span> para el valor). No se confunde con las holguras porque no aparecen juntas, y la <span class="math inline">f</span> de PD (una función de valor por etapa) tampoco con los objetivos <span class="math inline">f_k(\mathbf{x})</span> del multiobjetivo, que se ven en otra sección. En multiobjetivo, las definiciones se escriben con todos los objetivos a minimizar (un máximo se escribe como <span class="math inline">\min -f</span>); en los ejemplos cada objetivo conserva su sentido natural.</span></p>
+<p><span class="nota-notacion">En PD se sigue a H&amp;L (<span class="math inline">s_n</span> para el estado, <span class="math inline">f_n</span> para el valor). En las tablas de cada etapa se escribe <span class="math inline">s</span> por <span class="math inline">s_n</span> y <span class="math inline">x_n^*</span> por <span class="math inline">x_n^*(s_n)</span>, como en el libro. No se confunde con las holguras porque no aparecen juntas, y la <span class="math inline">f</span> de PD (una función de valor por etapa) tampoco con los objetivos <span class="math inline">f_k(\mathbf{x})</span> del multiobjetivo, que se ven en otra sección. En multiobjetivo, las definiciones se escriben con todos los objetivos a minimizar (un máximo se escribe como <span class="math inline">\min -f</span>); en los ejemplos cada objetivo conserva su sentido natural.</span></p>
 </section>
 <section id="tema-3-programación-estocástica-y-robusta" class="level2">
 <h2 class="anchored" data-anchor-id="tema-3-programación-estocástica-y-robusta">Tema 3 · Programación estocástica y robusta</h2>
@@ -630,9 +670,58 @@ Q(\mathbf{x},\xi) = \min_{\mathbf{y}}\ \big\{\, \mathbf{q}^\top\mathbf{y} \ :\ \
 <td><span class="math inline">\mathbf{T}</span>, <span class="math inline">\mathbf{W}</span>, <span class="math inline">\mathbf{h}</span>, <span class="math inline">\mathbf{q}</span></td>
 <td>matriz de tecnología, matriz de recurso, lado derecho y costes de la segunda etapa</td>
 </tr>
+<tr class="even">
+<td><span class="math inline">w</span>, <span class="math inline">y</span>, <span class="math inline">\ell</span></td>
+<td>en los ejemplos, decisiones de segunda etapa: unidades <strong>vendidas</strong>, <strong>compradas</strong> o repuestas y <strong>liquidadas</strong> (saldos), con índice de escenario <span class="math inline">s</span></td>
+</tr>
 </tbody>
 </table>
-<p><span class="nota-notacion">En la segunda etapa se mantiene la <span class="math inline">\mathbf{y}</span> de B&amp;L. No se confunde con las variables duales del Tema 1 porque no aparecen juntas.</span></p>
+</section>
+<section id="ejemplos-del-tema" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplos-del-tema">Ejemplos del tema</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Símbolo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">x_i</span>, <span class="math inline">\tau_{is}</span></td>
+<td>agricultor: hectáreas del cultivo <span class="math inline">i</span> y su rendimiento (t/ha) en el escenario <span class="math inline">s</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">c</span>, <span class="math inline">q</span>, <span class="math inline">r</span></td>
+<td>newsvendor (como en B&amp;L): coste de cada unidad, precio de venta y valor de rescate de lo que sobra</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">c_u = q - c</span>, <span class="math inline">c_o = c - r</span></td>
+<td>coste de quedarse corto en una unidad y de pasarse en una</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\alpha = c_u/(c_u + c_o)</span></td>
+<td>cociente crítico; se pide <span class="math inline">x^* = F^{-1}(\alpha)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">F</span></td>
+<td>función de distribución de la demanda: <span class="math inline">F(x) = P(\boldsymbol{\xi} \le x)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">z_\alpha</span></td>
+<td>cuantil <span class="math inline">\alpha</span> de la normal estándar (para una demanda normal, <span class="math inline">x^* = \mu + z_\alpha \sigma</span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">f(\mathbf{x}, \xi)</span></td>
+<td>valor total (coste o beneficio) del plan <span class="math inline">\mathbf{x}</span> si sale <span class="math inline">\xi</span>, con la segunda etapa óptima</td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota-notacion">En la segunda etapa se mantiene la <span class="math inline">\mathbf{y}</span> de B&amp;L. No se confunde con las variables duales del Tema 1 porque no aparecen juntas. En el newsvendor, la <span class="math inline">q</span> es el precio de venta (como en B&amp;L); en la forma general, <span class="math inline">\mathbf{q}</span> son los costes de la segunda etapa: vender una unidad a <span class="math inline">q</span> es un coste <span class="math inline">-q</span>.</span></p>
 </section>
 <section id="valor-de-la-información-problemas-de-mínimo-como-en-bl" class="level3">
 <h3 class="anchored" data-anchor-id="valor-de-la-información-problemas-de-mínimo-como-en-bl">Valor de la información (problemas de mínimo, como en B&amp;L)</h3>
@@ -676,8 +765,8 @@ Q(\mathbf{x},\xi) = \min_{\mathbf{y}}\ \big\{\, \mathbf{q}^\top\mathbf{y} \ :\ \
 </table>
 <p><span class="nota-notacion">En un problema de máximo, las diferencias cambian de signo: <span class="math inline">\mathrm{EVPI} = \mathrm{WS} - \mathrm{RP}</span> y <span class="math inline">\mathrm{VSS} = \mathrm{RP} - \mathrm{EEV}</span>.</span></p>
 </section>
-<section id="optimización-robusta-provisional" class="level3">
-<h3 class="anchored" data-anchor-id="optimización-robusta-provisional">Optimización robusta (provisional)</h3>
+<section id="optimización-robusta-como-en-bertsimas-y-sim-2004" class="level3">
+<h3 class="anchored" data-anchor-id="optimización-robusta-como-en-bertsimas-y-sim-2004">Optimización robusta (como en Bertsimas y Sim, 2004)</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -699,16 +788,36 @@ Q(\mathbf{x},\xi) = \min_{\mathbf{y}}\ \big\{\, \mathbf{q}^\top\mathbf{y} \ :\ \
 <td>valor nominal y desviación máxima: <span class="math inline">\tilde a_{ij} \in [\bar a_{ij} - \hat a_{ij},\ \bar a_{ij} + \hat a_{ij}]</span></td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">\mathcal{U}</span></td>
-<td>conjunto de incertidumbre (caja, poliédrico)</td>
+<td><span class="math inline">\eta_{ij}</span></td>
+<td>desviación en escala: <span class="math inline">\tilde a_{ij} = \bar a_{ij} + \eta_{ij}\,\hat a_{ij}</span>, con <span class="math inline">\lvert\eta_{ij}\rvert \le 1</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">J_i</span></td>
+<td>coeficientes inciertos de la restricción <span class="math inline">i</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\mathcal{U}</span>, <span class="math inline">\mathcal{U}_i</span></td>
+<td>conjunto de incertidumbre (de la restricción <span class="math inline">i</span>): caja <span class="math inline">\mathcal{U}^{\text{caja}}</span> o con presupuesto <span class="math inline">\mathcal{U}^{\Gamma}</span></td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\Gamma_i</span></td>
-<td>presupuesto de incertidumbre de la restricción <span class="math inline">i</span></td>
+<td>presupuesto de incertidumbre de la restricción <span class="math inline">i</span>: <span class="math inline">\sum_{j \in J_i} \lvert\eta_{ij}\rvert \le \Gamma_i</span>, con <span class="math inline">0 \le \Gamma_i \le \lvert J_i\rvert</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\beta_i(\mathbf{x}, \Gamma_i)</span></td>
+<td>función de protección: peor desviación de la restricción <span class="math inline">i</span> con presupuesto <span class="math inline">\Gamma_i</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">z_i</span>, <span class="math inline">p_{ij}</span>, <span class="math inline">y_j</span></td>
+<td>variables auxiliares de la contrapartida robusta lineal (<span class="math inline">y_j = \lvert x_j\rvert</span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">t</span></td>
+<td>variable auxiliar del robusto por escenarios: el peor valor del objetivo</td>
 </tr>
 </tbody>
 </table>
-<p><span class="nota-notacion">Notación provisional hasta fijar la bibliografía de optimización robusta.</span></p>
+<p><span class="nota-notacion">Diferencias con Bertsimas y Sim: el artículo escribe el valor nominal sin barra (<span class="math inline">a_{ij}</span>) y llama <span class="math inline">z_{ij}</span> a las variables del problema que define la función de protección; aquí son <span class="math inline">\eta_{ij}</span>. Las <span class="math inline">y_j</span> de la contrapartida robusta son auxiliares: no son las variables de segunda etapa.</span></p>
 </section>
 </section>
 <section id="tema-4-simulación-y-teoría-de-juegos" class="level2">

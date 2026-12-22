@@ -1,0 +1,32 @@
+/* io-ro.css · Estilos del interactivo de optimización robusta (io-ro.js). */
+.io-fila-ro { align-items: flex-start; gap: 1.4em; }
+.io-ro-grafico { flex: 0 0 56%; min-width: 0; }
+.io-ro-grafico.solo { width: 100%; }
+.io-ro-panel { flex: 1 1 auto; min-width: 0; }
+.io-int .io-plot.io-ro-plot { max-height: 500px; }
+.io-ro-controles .io-deslizador { grid-template-columns: 7.2em 1fr 3.6em; }
+.io-salida-ro { font-size: 0.95em; margin-top: 0.9em; }
+.io-salida-ro p { margin: 0.5em 0 0 0; }
+.io-salida-ro .io-nota { margin-top: 0.7em; }
+
+/* Región nominal (lo que se pierde) y región robusta */
+.io-plot .region-nominal { fill: var(--io-region); fill-opacity: 0.35; stroke: none; }
+.io-plot .borde-nominal { fill: none; stroke: var(--io-gris); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.io-plot .restriccion.nominal-ro { stroke: var(--io-gris); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.io-plot .restriccion.robusta-ro { stroke: var(--io-acento); stroke-width: 2; }
+.io-plot .etiqueta-restriccion.nominal-ro { fill: var(--io-gris); }
+.io-plot .optimo-nominal-ro { fill: var(--io-papel); stroke: var(--io-gris); stroke-width: 2.4; }
+.io-plot .etiqueta-optimo-nominal-ro { fill: var(--io-gris); font-size: 19px; }
+.io-plot .etiqueta-optimo { font-size: 19px; }
+
+/* Tabla de resultados */
+.io-tabla-ro { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.io-tabla-ro th, .io-tabla-ro td { padding: 0.15em 0.6em; text-align: right; border: none; white-space: nowrap; }
+.io-tabla-ro th:first-child, .io-tabla-ro td:first-child { text-align: left; color: var(--io-gris); }
+.reveal .io-tabla-ro thead th { border-top: 1.5px solid var(--io-tinta); border-bottom: 1px solid var(--io-tinta); font-weight: 400; }
+.reveal .io-tabla-ro tbody tr:last-child td { border-bottom: 1.5px solid var(--io-tinta); }
+.io-tabla-ro td.rob, .io-tabla-ro th:last-child { color: var(--io-acento); }
+
+/* Gráfico estático junto a texto */
+.grafico-ro .io-int { font-size: 0.7em; }
+.grafico-ro .io-plot.io-ro-plot { max-height: 470px; }
