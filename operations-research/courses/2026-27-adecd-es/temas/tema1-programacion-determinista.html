@@ -2563,6 +2563,24 @@ x_1 + s_3 &amp;= 5
 </ul>
 </div>
 <p>Si el grano se reduce a 4 sacos (<span class="math inline">x_2 \le 4</span>), tres fronteras pasan por <span class="math inline">(3, 4)</span>:</p>
+<div class="columns">
+<div class="column" style="width:34%;">
+<div id="g-degenerado" class="grafico-lp">
+
+</div>
+<script>
+new IO.LP2D("g-degenerado", {
+  ancho: 430, alto: 290, xmax: 8, ymax: 8, paso: 2, margen: { izq: 34, der: 24, arr: 26, aba: 34 },
+  titulo: "Región del tostadero con 4 sacos de grano: tostado, envasado y grano se cortan en (3, 4)",
+  restricciones: [
+    { a: [2, 1], b: 10, op: "<=", etiqueta: "Tostado", en: [1.5, 7.4] },
+    { a: [1, 1], b: 7, op: "<=", etiqueta: "Envasado", en: [5.4, 2.0] },
+    { a: [0, 1], b: 4, op: "<=", etiqueta: "Grano", en: [6.1, 4.3] },
+  ],
+  c: [4, 3], optimo: true, resaltar: [0, 1, 2], etiquetaOptimoZ: false, offsetOptimo: [10, -14, "start"],
+});
+</script>
+</div><div class="column" style="width:66%;">
 <div class="tabla-simplex con-cociente muy-denso">
 <table class="caption-top">
 <colgroup>
@@ -2631,8 +2649,9 @@ x_1 + s_3 &amp;= 5
 </tbody>
 </table>
 </div>
+</div></div>
 <div class="fragment" data-fragment-index="4">
-<p>Empate en el cociente mínimo (4 y 4). Sale <span class="math inline">s_2</span> y en la tabla siguiente <strong><span class="math inline">s_3</span> es básica y vale 0</strong>.</p>
+<p>Empate en el cociente mínimo (4 y 4). Sale <span class="math inline">s_2</span> y en la tabla siguiente <strong><span class="math inline">s_3</span> es básica y vale 0</strong>. El vértice es el mismo; lo que cambia es qué variables llamamos básicas.</p>
 </div>
 <div class="fragment" data-fragment-index="5">
 <div class="definicion" data-titulo="SBF degenerada">
@@ -3529,12 +3548,46 @@ IO.sensibilidad("int-sens", {
 <div class="definicion" data-titulo="Rango de optimalidad">
 <p>El <strong>rango de optimalidad</strong> de <span class="math inline">c_j</span> es el intervalo de valores de <span class="math inline">c_j</span> en el que la solución óptima actual <strong>sigue siendo óptima</strong> (el valor <span class="math inline">Z^*</span> sí cambia).</p>
 </div>
+<div class="columns">
+<div class="column" style="width:46%;">
+<div id="g-rango-c" class="grafico-lp">
+
+</div>
+<script>
+(function () {
+  const g = new IO.LP2D("g-rango-c", {
+    ancho: 520, alto: 400, xmax: 8, ymax: 8, paso: 2, margen: { izq: 38, der: 24, arr: 28, aba: 38 },
+    titulo: "La recta de isobeneficio gira alrededor de (3, 4) entre las rectas de envasado y de tostado",
+    restricciones: [
+      { a: [2, 1], b: 10, op: "<=", etiqueta: "Tostado (c_1 = 6)", en: [1.5, 7.45] },
+      { a: [1, 1], b: 7, op: "<=", etiqueta: "Envasado (c_1 = 3)", en: [5.1, 2.3] },
+      { a: [0, 1], b: 5, op: "<=", etiqueta: "Grano", en: [6.4, 5.25] },
+    ],
+    c: [4, 3], optimo: true, isoOptima: true, etiquetaOptimoZ: false, offsetOptimo: [14, -8, "start"], posIso: 0.12, etiquetaIso: "Z",
+  });
+  // Abanico de rectas de isobeneficio con las que (3, 4) sigue siendo óptimo
+  const antes = g.svg.querySelector(".capa-region");
+  [[[3, 4], [1, 8], [0, 8], [0, 7]], [[3, 4], [5, 0], [7, 0]]].forEach((p) => {
+    const q = IO.s("polygon", { points: p.map((v) => g.sx(v[0]) + "," + g.sy(v[1])).join(" "), style: "fill: var(--io-acento-suave)" }, g.svg);
+    g.svg.insertBefore(q, antes);
+  });
+})();
+</script>
+</div><div class="column" style="width:54%;">
 <div class="fragment">
-<p>En dos dimensiones se ve: la recta de isobeneficio, de pendiente <span class="math inline">-c_1/c_2</span>, tiene que quedar entre las de las restricciones activas.</p>
-<p><span class="math display">
--2 \le -\frac{c_1}{c_2} \le -1 \quad\Longrightarrow\quad 3 \le c_1 \le 6 \ \ (c_2 = 3), \qquad 2 \le c_2 \le 4 \ \ (c_1 = 4)
+<p>La recta de isobeneficio, de pendiente <span class="math inline">-c_1/c_2</span>, puede girar por <span class="math inline">(3, 4)</span> mientras quede entre las dos restricciones activas: <span class="math display">
+-2 \le -\frac{c_1}{c_2} \le -1
 </span></p>
 </div>
+<div class="fragment">
+<p><span class="math display">
+\begin{aligned}
+3 \le c_1 &amp;\le 6 &amp;&amp; (c_2 = 3)\\
+2 \le c_2 &amp;\le 4 &amp;&amp; (c_1 = 4)
+\end{aligned}
+</span></p>
+</div>
+</div></div>
 </section>
 <section id="con-la-tabla-óptima" class="slide level2">
 <h2>Con la tabla óptima</h2>

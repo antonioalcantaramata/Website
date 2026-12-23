@@ -854,6 +854,13 @@
     "text": "Comparar los planes\n\n\n\n\n\n\n\n\n\n\n\n\n\nPlan\nSiembra (ha)\nBueno\nMedio\nMalo\nMedia\nPeor\n\n\n\n\nValor medio\n120 / 80 / 300\n148.000\n118.600\n55.120\n107.240\n55.120\n\n\nEstocástico\n170 / 80 / 250\n167.000\n109.350\n48.820\n108.390\n48.820\n\n\nRobusto\n100 / 25 / 375\n113.250\n86.600\n59.950\n86.600\n59.950\n\n\nRobusto, \\Gamma = 1\n80 / 80 / 340\n132.800\n105.200\n57.440\n98.480\n57.440\n\n\n\n\n\nEl estocástico es el mejor en media y el peor en el año malo. El robusto, al revés.\n\nBeneficio en euros con los tres escenarios de B&L (probabilidad 1/3)."
   },
   {
+    "objectID": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#media-frente-a-peor-año",
+    "href": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#media-frente-a-peor-año",
+    "title": "Tema 3 · Optimización bajo incertidumbre",
+    "section": "Media frente a peor año",
+    "text": "Media frente a peor año\n\n\n\n\n\n\n\n\nDos objetivos, como en el Tema 2: mejor cuanto más arriba y a la derecha.\n\nLa frontera da la mejor media posible para cada peor año. Solo el estocástico y el robusto están en ella; al del valor medio le faltan 167 €.\n\n\nEl codo, 100 / 100 / 300: frente al estocástico, 7.980 € más en el peor año a cambio de 1.290 € de media.\n\n\nDe ahí al robusto, 3.150 € más de garantía cuestan 20.500 € de media.\n\n\n\nTres escenarios de B&L. Siembra: trigo / maíz / remolacha."
+  },
+  {
     "objectID": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#lo-que-cuesta-cada-cosa",
     "href": "courses/2026-27-adecd-es/temas/tema3-incertidumbre.html#lo-que-cuesta-cada-cosa",
     "title": "Tema 3 · Optimización bajo incertidumbre",
@@ -1390,7 +1397,7 @@
     "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#degeneración",
     "title": "Tema 1 · Programación matemática determinista",
     "section": "Degeneración",
-    "text": "Degeneración\n\n\ns_2 holgura de envasado\ns_3 holgura de grano\n\n\nSi el grano se reduce a 4 sacos (x_2 \\le 4), tres fronteras pasan por (3, 4):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBásica\nx_1\nx_2\ns_1\ns_2\ns_3\nLD\nCociente\n\n\n\n\nZ\n0\n-1\n2\n0\n0\n20\n\n\n\nx_1\n1\n\\tfrac{1}{2}\n\\tfrac{1}{2}\n0\n0\n5\n5/(\\tfrac{1}{2}) = 10\n\n\ns_2\n0\n\\tfrac{1}{2}\n-\\tfrac{1}{2}\n1\n0\n2\n2/(\\tfrac{1}{2}) = 4\n\n\ns_3\n0\n1\n0\n0\n1\n4\n4/1 = 4\n\n\n\n\n\nEmpate en el cociente mínimo (4 y 4). Sale s_2 y en la tabla siguiente s_3 es básica y vale 0.\n\n\n\nUna SBF es degenerada si alguna variable básica vale 0."
+    "text": "Degeneración\n\n\ns_2 holgura de envasado\ns_3 holgura de grano\n\n\nSi el grano se reduce a 4 sacos (x_2 \\le 4), tres fronteras pasan por (3, 4):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBásica\nx_1\nx_2\ns_1\ns_2\ns_3\nLD\nCociente\n\n\n\n\nZ\n0\n-1\n2\n0\n0\n20\n\n\n\nx_1\n1\n\\tfrac{1}{2}\n\\tfrac{1}{2}\n0\n0\n5\n5/(\\tfrac{1}{2}) = 10\n\n\ns_2\n0\n\\tfrac{1}{2}\n-\\tfrac{1}{2}\n1\n0\n2\n2/(\\tfrac{1}{2}) = 4\n\n\ns_3\n0\n1\n0\n0\n1\n4\n4/1 = 4\n\n\n\n\n\n\nEmpate en el cociente mínimo (4 y 4). Sale s_2 y en la tabla siguiente s_3 es básica y vale 0. El vértice es el mismo; lo que cambia es qué variables llamamos básicas.\n\n\n\nUna SBF es degenerada si alguna variable básica vale 0."
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#empates-qué-hacer",
@@ -1621,7 +1628,7 @@
     "href": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#rango-de-optimalidad",
     "title": "Tema 1 · Programación matemática determinista",
     "section": "Rango de optimalidad",
-    "text": "Rango de optimalidad\n\nEl rango de optimalidad de c_j es el intervalo de valores de c_j en el que la solución óptima actual sigue siendo óptima (el valor Z^* sí cambia).\n\n\nEn dos dimensiones se ve: la recta de isobeneficio, de pendiente -c_1/c_2, tiene que quedar entre las de las restricciones activas.\n\n-2 \\le -\\frac{c_1}{c_2} \\le -1 \\quad\\Longrightarrow\\quad 3 \\le c_1 \\le 6 \\ \\ (c_2 = 3), \\qquad 2 \\le c_2 \\le 4 \\ \\ (c_1 = 4)"
+    "text": "Rango de optimalidad\n\nEl rango de optimalidad de c_j es el intervalo de valores de c_j en el que la solución óptima actual sigue siendo óptima (el valor Z^* sí cambia).\n\n\n\n\n\n\n\n\n\nLa recta de isobeneficio, de pendiente -c_1/c_2, puede girar por (3, 4) mientras quede entre las dos restricciones activas: \n-2 \\le -\\frac{c_1}{c_2} \\le -1\n\n\n\n\n\\begin{aligned}\n3 \\le c_1 &\\le 6 && (c_2 = 3)\\\\\n2 \\le c_2 &\\le 4 && (c_1 = 4)\n\\end{aligned}"
   },
   {
     "objectID": "courses/2026-27-adecd-es/temas/tema1-programacion-determinista.html#con-la-tabla-óptima",

@@ -18,15 +18,16 @@
     const sx = (x) => m.l + ((x - dom[0][0]) / (dom[0][1] - dom[0][0])) * (W - m.l - m.r);
     const sy = (y) => H - m.b - ((y - dom[1][0]) / (dom[1][1] - dom[1][0])) * (H - m.t - m.b);
     const g = IO.s("g", { class: "ejes" }, svg);
-    IO.s("line", { x1: sx(dom[0][0]), y1: sy(0), x2: sx(dom[0][1]), y2: sy(0) }, g);
+    const y0 = opc.base !== undefined ? opc.base : 0;   // altura del eje horizontal
+    IO.s("line", { x1: sx(dom[0][0]), y1: sy(y0), x2: sx(dom[0][1]), y2: sy(y0) }, g);
     IO.s("line", { x1: sx(dom[0][0]), y1: sy(dom[1][0]), x2: sx(dom[0][0]), y2: sy(dom[1][1]) }, g);
     const paso = (r) => { const s = r / 5, p = Math.pow(10, Math.floor(Math.log10(s))), f = s / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; };
     const px = paso(dom[0][1] - dom[0][0]), py = paso(dom[1][1] - dom[1][0]);
     const dec = (st) => (st >= 1 ? 0 : st >= 0.1 ? 1 : 2);
     const miles = (v, d) => (d === 0 && Math.abs(v) >= 10000 ? String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") : IO.num(v, d));
     if (!opc.sinX) for (let v = Math.ceil(dom[0][0] / px) * px; v <= dom[0][1] + 1e-9; v += px) {
-      IO.s("line", { x1: sx(v), y1: sy(0), x2: sx(v), y2: sy(0) + 5 }, g);
-      IO.s("text", { class: "num-eje", x: sx(v), y: sy(0) + 22, "text-anchor": "middle", text: miles(v, dec(px)) }, g);
+      IO.s("line", { x1: sx(v), y1: sy(y0), x2: sx(v), y2: sy(y0) + 5 }, g);
+      IO.s("text", { class: "num-eje", x: sx(v), y: sy(y0) + 22, "text-anchor": "middle", text: miles(v, dec(px)) }, g);
     }
     for (let v = Math.ceil(dom[1][0] / py) * py; v <= dom[1][1] + 1e-9; v += py) {
       IO.s("line", { x1: sx(dom[0][0]) - 5, y1: sy(v), x2: sx(dom[0][0]), y2: sy(v) }, g);
@@ -252,6 +253,26 @@
     IO.deslizador(controles, { tex: "r", min: 0, max: cfg.coste - 0.01, paso: 0.01, valor: est.r, formato: (v) => IO.num(v, 2) + " €", alCambiar: (v) => { est.r = v; pintar(); } });
     pintar();
     return {};
+  };
+
+  // =====================================================================
+  // IO.epFrontera(id, cfg): planes en el plano (peor año, media), con la frontera de los mejores
+  // compromisos. cfg = { dom, frontera: [[peor, media], …], planes: [{ p, texto, off, clase, fragmento }],
+  //   fragmentoFrontera }. En miles de €. Más arriba y más a la derecha es mejor.
+  IO.epFrontera = function (id, cfg) {
+    const raiz = IO.contenedor(id);
+    const W = 680, H = 470, M = { l: 62, r: 26, t: 44, b: 62 };
+    const svg = IO.s("svg", { class: "io-plot", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Beneficio medio frente a beneficio del peor año de cada plan" }, raiz);
+    const { sx, sy } = ejes(svg, W, H, M, cfg.dom, ["beneficio del peor año (miles de €)", "beneficio medio (miles de €)"], { base: cfg.dom[1][0] });
+    const capa = (f) => IO.s("g", f === undefined ? {} : { class: "fragment", "data-fragment-index": f }, svg);
+    const gF = capa(cfg.fragmentoFrontera);
+    IO.s("path", { class: "curva-esperada", d: "M" + cfg.frontera.map((q) => sx(q[0]).toFixed(1) + "," + sy(q[1]).toFixed(1)).join("L") }, gF);
+    cfg.planes.forEach((q) => {
+      const g = capa(q.fragmento), o = q.off || [12, 6, "start"];
+      IO.s("circle", { class: q.clase || "punto-da", cx: sx(q.p[0]), cy: sy(q.p[1]), r: 8 }, g);
+      q.texto.forEach((t, i) => IO.s("text", { class: q.clase === "punto-x" ? "etiqueta-esperada" : "etiqueta-punto", x: sx(q.p[0]) + o[0], y: sy(q.p[1]) + o[1] + 20 * i, "text-anchor": o[2], text: t }, g));
+    });
+    return svg;
   };
 
   // =====================================================================

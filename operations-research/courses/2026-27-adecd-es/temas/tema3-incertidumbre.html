@@ -3043,6 +3043,42 @@ muestreo 200   132.8   87.2  279.9  155257  114492   53202  107650
 </div>
 <p><span class="fuente">Beneficio en euros con los tres escenarios de B&amp;L (probabilidad 1/3).</span></p>
 </section>
+<section id="media-frente-a-peor-año" class="slide level2">
+<h2>Media frente a peor año</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div id="ep-frontera">
+
+</div>
+<script>
+IO.epFrontera("ep-frontera", {
+  dom: [[46, 62], [84, 112]], fragmentoFrontera: 1,
+  frontera: [[48.82, 108.39], [50.5, 108.25], [56.8, 107.1], [57.64, 103.3133], [58.2, 99.9889], [59.95, 86.6]],
+  planes: [
+    { p: [48.82, 108.39], texto: ["estocástico"], off: [-6, -16, "start"] },
+    { p: [55.12, 107.24], texto: ["valor medio"], off: [-2, 28, "end"] },
+    { p: [57.44, 98.48], texto: ["robusto, Γ = 1"], off: [-14, 6, "end"] },
+    { p: [59.95, 86.6], texto: ["robusto"], off: [-14, 6, "end"] },
+    { p: [56.8, 107.1], texto: ["100 / 100 / 300"], off: [12, -14, "start"], clase: "punto-x", fragmento: 2 },
+  ],
+});
+</script>
+</div><div class="column" style="width:40%;">
+<div class="denso">
+<p>Dos objetivos, como en el Tema 2: mejor cuanto más arriba y a la derecha.</p>
+<div class="fragment" data-fragment-index="1">
+<p>La <strong>frontera</strong> da la mejor media posible para cada peor año. Solo el estocástico y el robusto están en ella; al del valor medio le faltan 167 €.</p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p>El codo, 100 / 100 / 300: frente al estocástico, <strong>7.980 €</strong> más en el peor año a cambio de <strong>1.290 €</strong> de media.</p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<p>De ahí al robusto, <strong>3.150 €</strong> más de garantía cuestan <strong>20.500 €</strong> de media.</p>
+</div>
+</div>
+</div></div>
+<p><span class="fuente">Tres escenarios de B&amp;L. Siembra: trigo / maíz / remolacha.</span></p>
+</section>
 <section id="lo-que-cuesta-cada-cosa" class="slide level2">
 <h2>Lo que cuesta cada cosa</h2>
 <div class="notacion">
