@@ -99,7 +99,7 @@
     code span.vs { color: #5c5850; } /* VerbatimString */
     code span.wa { color: #b5401c; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-6ec55785bec941a79be2dee0d848dc7b.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-dae2cca808bcf55db081790107b9cd96.css">
   <link rel="stylesheet" href="../../../assets/css/fuentes.css">
   <link rel="stylesheet" href="../../../assets/css/io-interactivos.css">
   <link rel="stylesheet" href="../../../assets/css/io-ro.css">
@@ -427,7 +427,7 @@ f_n^*(s) = \min_{x_n} \bigl\{\, \underbrace{c_{s x_n}}_{\text{tramo de hoy}} + \
 
 </div>
 <script>
-IO.pdRed("pd-red-e4", Object.assign({ soloRed: true }, T2.red));
+IO.pdRed("pd-red-e4", Object.assign({ soloRed: true, paso: 1, fragmento: 2 }, T2.red));
 </script>
 </div><div class="column" style="width:50%;">
 <p>Desde H o desde I solo queda ir a J:</p>
@@ -441,27 +441,27 @@ IO.pdRed("pd-red-e4", Object.assign({ soloRed: true }, T2.red));
 <tr class="even">
 <th data-quarto-table-cell-role="th"><span class="math inline">s</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_4 = \text{J}</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">f_4^*(s)</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">x_4^*</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="2"><span class="math inline">f_4^*(s)</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="2"><span class="math inline">x_4^*</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">H</th>
-<td class="opt">5</td>
-<td class="col-opt fragment" data-fragment-index="1">5</td>
-<td class="col-opt fragment" data-fragment-index="1">J</td>
+<td><span class="fragment" data-fragment-index="1"><span class="fragment resalta" data-fragment-index="2">5</span></span></td>
+<td class="col-opt fragment" data-fragment-index="2">5</td>
+<td class="col-opt fragment" data-fragment-index="2">J</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">I</th>
-<td class="opt">9</td>
-<td class="col-opt fragment" data-fragment-index="1">9</td>
-<td class="col-opt fragment" data-fragment-index="1">J</td>
+<td><span class="fragment" data-fragment-index="1"><span class="fragment resalta" data-fragment-index="2">9</span></span></td>
+<td class="col-opt fragment" data-fragment-index="2">9</td>
+<td class="col-opt fragment" data-fragment-index="2">J</td>
 </tr>
 </tbody>
 </table>
-<div class="fragment" data-fragment-index="2">
-<p>Una fila por estado, una columna por decisión. A la derecha, el óptimo de cada fila.</p>
+<div class="fragment" data-fragment-index="3">
+<p>Una fila por estado, una columna por decisión. A la derecha, el óptimo de cada fila, que se anota también sobre su ciudad.</p>
 </div>
 </div></div>
 </section>
@@ -481,7 +481,7 @@ IO.pdRed("pd-red-e4", Object.assign({ soloRed: true }, T2.red));
 
 </div>
 <script>
-IO.pdRed("pd-red-e3", Object.assign({ soloRed: true }, T2.red));
+IO.pdRed("pd-red-e3", Object.assign({ soloRed: true, paso: 2, fragmento: 4 }, T2.red));
 </script>
 </div><div class="column" style="width:50%;">
 <p>Cada casilla: el tramo más lo mejor desde su destino.</p>
@@ -496,35 +496,35 @@ IO.pdRed("pd-red-e3", Object.assign({ soloRed: true }, T2.red));
 <th data-quarto-table-cell-role="th"><span class="math inline">s</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_3 = \text{H}</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_3 = \text{I}</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">f_3^*(s)</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">x_3^*</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="4"><span class="math inline">f_3^*(s)</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="4"><span class="math inline">x_3^*</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">E</th>
-<td class="opt">11</td>
-<td>14</td>
-<td class="col-opt fragment" data-fragment-index="1">11</td>
-<td class="col-opt fragment" data-fragment-index="1">H</td>
+<td><span class="fragment" data-fragment-index="1"><span class="fragment resalta" data-fragment-index="4">11</span></span></td>
+<td><span class="fragment" data-fragment-index="1">14</span></td>
+<td class="col-opt fragment" data-fragment-index="4">11</td>
+<td class="col-opt fragment" data-fragment-index="4">H</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">F</th>
-<td class="opt">9</td>
-<td>12</td>
-<td class="col-opt fragment" data-fragment-index="1">9</td>
-<td class="col-opt fragment" data-fragment-index="1">H</td>
+<td><span class="fragment" data-fragment-index="2"><span class="fragment resalta" data-fragment-index="4">9</span></span></td>
+<td><span class="fragment" data-fragment-index="2">12</span></td>
+<td class="col-opt fragment" data-fragment-index="4">9</td>
+<td class="col-opt fragment" data-fragment-index="4">H</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">G</th>
-<td class="opt">9</td>
-<td>11</td>
-<td class="col-opt fragment" data-fragment-index="1">9</td>
-<td class="col-opt fragment" data-fragment-index="1">H</td>
+<td><span class="fragment" data-fragment-index="3"><span class="fragment resalta" data-fragment-index="4">9</span></span></td>
+<td><span class="fragment" data-fragment-index="3">11</span></td>
+<td class="col-opt fragment" data-fragment-index="4">9</td>
+<td class="col-opt fragment" data-fragment-index="4">H</td>
 </tr>
 </tbody>
 </table>
-<div class="fragment" data-fragment-index="2">
+<div class="fragment" data-fragment-index="1">
 <p>Por ejemplo, <span class="math inline">f_3(\text{E}, \text{I}) = 5 + f_4^*(\text{I}) = 5 + 9 = 14</span>.</p>
 </div>
 </div></div>
@@ -537,7 +537,7 @@ IO.pdRed("pd-red-e3", Object.assign({ soloRed: true }, T2.red));
 
 </div>
 <script>
-IO.pdRed("pd-red-e2", Object.assign({ soloRed: true }, T2.red));
+IO.pdRed("pd-red-e2", Object.assign({ soloRed: true, paso: 3, fragmento: 4 }, T2.red));
 </script>
 </div><div class="column" style="width:50%;">
 <p>Ya no hace falta mirar las etapas 3 y 4: todo está resumido en <span class="math inline">f_3^*</span>.</p>
@@ -553,34 +553,34 @@ IO.pdRed("pd-red-e2", Object.assign({ soloRed: true }, T2.red));
 <th data-quarto-table-cell-role="th"><span class="math inline">x_2 = \text{E}</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_2 = \text{F}</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_2 = \text{G}</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">f_2^*(s)</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">x_2^*</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="4"><span class="math inline">f_2^*(s)</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="4"><span class="math inline">x_2^*</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">B</th>
-<td>13</td>
-<td class="opt">10</td>
-<td>13</td>
-<td class="col-opt fragment" data-fragment-index="1">10</td>
-<td class="col-opt fragment" data-fragment-index="1">F</td>
+<td><span class="fragment" data-fragment-index="1">13</span></td>
+<td><span class="fragment" data-fragment-index="1"><span class="fragment resalta" data-fragment-index="4">10</span></span></td>
+<td><span class="fragment" data-fragment-index="1">13</span></td>
+<td class="col-opt fragment" data-fragment-index="4">10</td>
+<td class="col-opt fragment" data-fragment-index="4">F</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">C</th>
-<td>19</td>
-<td>18</td>
-<td class="opt">16</td>
-<td class="col-opt fragment" data-fragment-index="1">16</td>
-<td class="col-opt fragment" data-fragment-index="1">G</td>
+<td><span class="fragment" data-fragment-index="2">19</span></td>
+<td><span class="fragment" data-fragment-index="2">18</span></td>
+<td><span class="fragment" data-fragment-index="2"><span class="fragment resalta" data-fragment-index="4">16</span></span></td>
+<td class="col-opt fragment" data-fragment-index="4">16</td>
+<td class="col-opt fragment" data-fragment-index="4">G</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">D</th>
-<td>17</td>
-<td class="opt">16</td>
-<td>18</td>
-<td class="col-opt fragment" data-fragment-index="1">16</td>
-<td class="col-opt fragment" data-fragment-index="1">F</td>
+<td><span class="fragment" data-fragment-index="3">17</span></td>
+<td><span class="fragment" data-fragment-index="3"><span class="fragment resalta" data-fragment-index="4">16</span></span></td>
+<td><span class="fragment" data-fragment-index="3">18</span></td>
+<td class="col-opt fragment" data-fragment-index="4">16</td>
+<td class="col-opt fragment" data-fragment-index="4">F</td>
 </tr>
 </tbody>
 </table>
@@ -594,7 +594,7 @@ IO.pdRed("pd-red-e2", Object.assign({ soloRed: true }, T2.red));
 
 </div>
 <script>
-IO.pdRed("pd-red-e1", Object.assign({ soloRed: true }, T2.red));
+IO.pdRed("pd-red-e1", Object.assign({ soloRed: true, paso: 4, fragmento: 2, fragmentoRuta: 5 }, T2.red));
 </script>
 </div><div class="column" style="width:50%;">
 <table class="tabla-pd caption-top">
@@ -609,28 +609,28 @@ IO.pdRed("pd-red-e1", Object.assign({ soloRed: true }, T2.red));
 <th data-quarto-table-cell-role="th"><span class="math inline">x_1 = \text{B}</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_1 = \text{C}</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_1 = \text{D}</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">f_1^*(s)</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">x_1^*</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="2"><span class="math inline">f_1^*(s)</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="2"><span class="math inline">x_1^*</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">A</th>
-<td class="opt">16</td>
-<td>18</td>
-<td>25</td>
-<td class="col-opt fragment" data-fragment-index="1">16</td>
-<td class="col-opt fragment" data-fragment-index="1">B</td>
+<td><span class="fragment" data-fragment-index="1"><span class="fragment resalta" data-fragment-index="2">16</span></span></td>
+<td><span class="fragment" data-fragment-index="1">18</span></td>
+<td><span class="fragment" data-fragment-index="1">25</span></td>
+<td class="col-opt fragment" data-fragment-index="2">16</td>
+<td class="col-opt fragment" data-fragment-index="2">B</td>
 </tr>
 </tbody>
 </table>
-<div class="fragment" data-fragment-index="2">
+<div class="fragment" data-fragment-index="3">
 <p>El coste mínimo es <span class="math inline">f_1^*(\text{A}) = 16</span>.</p>
 </div>
-<div class="fragment" data-fragment-index="3">
+<div class="fragment" data-fragment-index="4">
 <p>La ruta se lee <strong>hacia delante</strong>: de A, <span class="math inline">x_1^* = \text{B}</span>; de B, <span class="math inline">x_2^* = \text{F}</span>; de F, <span class="math inline">x_3^* = \text{H}</span>; de H, J.</p>
 </div>
-<div class="fragment" data-fragment-index="4">
+<div class="fragment" data-fragment-index="5">
 <p><strong>A → B → F → H → J</strong>, con coste 16.</p>
 </div>
 </div></div>
@@ -758,7 +758,7 @@ IO.pdRed("pd-red-pizarra", {
 </tbody>
 </table>
 <div class="fragment">
-<p>Repartirlos uno a uno, cada uno a la zona donde más suma en ese momento, da <span class="math inline">(3, 0, 2)</span>: <strong>150</strong>.</p>
+<p>Repartirlos uno a uno, cada uno a la zona donde más suma en ese momento, da, por ejemplo, <span class="math inline">(3, 0, 2)</span>: <strong>150</strong>.</p>
 </div>
 <div class="fragment">
 <p>La zona 2 rinde poco con uno o dos comerciales, pero mucho con un equipo grande. ¿Merece la pena concentrar?</p>
@@ -814,80 +814,80 @@ f_n^*(s_n) = \max_{0 \le x_n \le s_n} \bigl\{\, g_n(x_n) + f_{n+1}^*(s_n - x_n) 
 <th data-quarto-table-cell-role="th"><span class="math inline">x_2 = 3</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_2 = 4</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_2 = 5</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">f_2^*(s)</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">x_2^*</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="5"><span class="math inline">f_2^*(s)</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="5"><span class="math inline">x_2^*</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
-<td class="opt">0</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td class="col-opt fragment" data-fragment-index="1">0</td>
-<td class="col-opt fragment" data-fragment-index="1">0</td>
+<td><span class="fragment" data-fragment-index="1"><span class="fragment resalta" data-fragment-index="5">0</span></span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td class="col-opt fragment" data-fragment-index="5">0</td>
+<td class="col-opt fragment" data-fragment-index="5">0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
-<td class="opt">40</td>
-<td>20</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td class="col-opt fragment" data-fragment-index="1">40</td>
-<td class="col-opt fragment" data-fragment-index="1">0</td>
+<td><span class="fragment" data-fragment-index="1"><span class="fragment resalta" data-fragment-index="5">40</span></span></td>
+<td><span class="fragment" data-fragment-index="1">20</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td class="col-opt fragment" data-fragment-index="5">40</td>
+<td class="col-opt fragment" data-fragment-index="5">0</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
-<td class="opt">65</td>
-<td>60</td>
-<td>50</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td class="col-opt fragment" data-fragment-index="1">65</td>
-<td class="col-opt fragment" data-fragment-index="1">0</td>
+<td><span class="fragment" data-fragment-index="1"><span class="fragment resalta" data-fragment-index="5">65</span></span></td>
+<td><span class="fragment" data-fragment-index="1">60</span></td>
+<td><span class="fragment" data-fragment-index="1">50</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td><span class="fragment" data-fragment-index="1">–</span></td>
+<td class="col-opt fragment" data-fragment-index="5">65</td>
+<td class="col-opt fragment" data-fragment-index="5">0</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
-<td>85</td>
-<td>85</td>
-<td class="opt">90</td>
-<td>85</td>
-<td>–</td>
-<td>–</td>
-<td class="col-opt fragment" data-fragment-index="1">90</td>
-<td class="col-opt fragment" data-fragment-index="1">2</td>
+<td><span class="fragment" data-fragment-index="2">85</span></td>
+<td><span class="fragment" data-fragment-index="2">85</span></td>
+<td><span class="fragment" data-fragment-index="2"><span class="fragment resalta" data-fragment-index="5">90</span></span></td>
+<td><span class="fragment" data-fragment-index="2">85</span></td>
+<td><span class="fragment" data-fragment-index="2">–</span></td>
+<td><span class="fragment" data-fragment-index="2">–</span></td>
+<td class="col-opt fragment" data-fragment-index="5">90</td>
+<td class="col-opt fragment" data-fragment-index="5">2</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
-<td>100</td>
-<td>105</td>
-<td>115</td>
-<td class="opt">125</td>
-<td>120</td>
-<td>–</td>
-<td class="col-opt fragment" data-fragment-index="1">125</td>
-<td class="col-opt fragment" data-fragment-index="1">3</td>
+<td><span class="fragment" data-fragment-index="3">100</span></td>
+<td><span class="fragment" data-fragment-index="3">105</span></td>
+<td><span class="fragment" data-fragment-index="3">115</span></td>
+<td><span class="fragment" data-fragment-index="3"><span class="fragment resalta" data-fragment-index="5">125</span></span></td>
+<td><span class="fragment" data-fragment-index="3">120</span></td>
+<td><span class="fragment" data-fragment-index="3">–</span></td>
+<td class="col-opt fragment" data-fragment-index="5">125</td>
+<td class="col-opt fragment" data-fragment-index="5">3</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">5</th>
-<td>110</td>
-<td>120</td>
-<td>135</td>
-<td>150</td>
-<td class="opt">160</td>
-<td>155</td>
-<td class="col-opt fragment" data-fragment-index="1">160</td>
-<td class="col-opt fragment" data-fragment-index="1">4</td>
+<td><span class="fragment" data-fragment-index="4">110</span></td>
+<td><span class="fragment" data-fragment-index="4">120</span></td>
+<td><span class="fragment" data-fragment-index="4">135</span></td>
+<td><span class="fragment" data-fragment-index="4">150</span></td>
+<td><span class="fragment" data-fragment-index="4"><span class="fragment resalta" data-fragment-index="5">160</span></span></td>
+<td><span class="fragment" data-fragment-index="4">155</span></td>
+<td class="col-opt fragment" data-fragment-index="5">160</td>
+<td class="col-opt fragment" data-fragment-index="5">4</td>
 </tr>
 </tbody>
 </table>
-<div class="fragment" data-fragment-index="2">
+<div class="fragment" data-fragment-index="6">
 <p>Con 4 comerciales para las dos últimas zonas, lo mejor es 3 a la zona 2 y 1 a la zona 3: <span class="math inline">f_2^*(4) = 85 + 40 = 125</span>.</p>
 </div>
 </section>
@@ -908,28 +908,28 @@ f_n^*(s_n) = \max_{0 \le x_n \le s_n} \bigl\{\, g_n(x_n) + f_{n+1}^*(s_n - x_n) 
 <th data-quarto-table-cell-role="th"><span class="math inline">x_1 = 3</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_1 = 4</span></th>
 <th data-quarto-table-cell-role="th"><span class="math inline">x_1 = 5</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">f_1^*(s)</span></th>
-<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="1"><span class="math inline">x_1^*</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="2"><span class="math inline">f_1^*(s)</span></th>
+<th class="col-opt fragment" data-quarto-table-cell-role="th" data-fragment-index="2"><span class="math inline">x_1^*</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">5</th>
-<td>160</td>
-<td class="opt">165</td>
-<td>155</td>
-<td>150</td>
-<td>135</td>
-<td>100</td>
-<td class="col-opt fragment" data-fragment-index="1">165</td>
-<td class="col-opt fragment" data-fragment-index="1">1</td>
+<td><span class="fragment" data-fragment-index="1">160</span></td>
+<td><span class="fragment" data-fragment-index="1"><span class="fragment resalta" data-fragment-index="2">165</span></span></td>
+<td><span class="fragment" data-fragment-index="1">155</span></td>
+<td><span class="fragment" data-fragment-index="1">150</span></td>
+<td><span class="fragment" data-fragment-index="1">135</span></td>
+<td><span class="fragment" data-fragment-index="1">100</span></td>
+<td class="col-opt fragment" data-fragment-index="2">165</td>
+<td class="col-opt fragment" data-fragment-index="2">1</td>
 </tr>
 </tbody>
 </table>
-<div class="fragment" data-fragment-index="2">
+<div class="fragment" data-fragment-index="3">
 <p>Hacia delante: <span class="math inline">x_1^* = 1</span>, así que quedan <span class="math inline">s_2 = 4</span>; <span class="math inline">x_2^*(4) = 3</span>, quedan <span class="math inline">s_3 = 1</span>; <span class="math inline">x_3^* = 1</span>.</p>
 </div>
-<div class="fragment" data-fragment-index="3">
+<div class="fragment" data-fragment-index="4">
 <p>Reparto óptimo <span class="math inline">(1, 3, 1)</span>: <span class="math inline">40 + 85 + 40 = 165</span> <strong>mil € al mes</strong>, 15 más que el reparto miope.</p>
 </div>
 </section>
@@ -1241,8 +1241,11 @@ T2.ofertas = [
 
 </div>
 <script>
-IO.moBiobjetivo("mo-espacios", Object.assign({ modo: "estatico", fragmentos: { frontera: 1, ideal: 2 } }, T2.ladrillos));
+IO.moBiobjetivo("mo-espacios", Object.assign({ modo: "estatico", mostrarFrontera: false, mostrarIdeal: false }, T2.ladrillos));
 </script>
+<div class="fragment">
+<p>En el dibujo de la derecha, ¿hacia dónde está lo bueno?</p>
+</div>
 </section>
 <section id="dominancia" class="slide level2" data-subseccion="Dominancia y eficiencia">
 <h2>Dominancia</h2>
@@ -1291,26 +1294,25 @@ y_k \le y'_k \ \text{ para todo } k \qquad \text{y} \qquad y_k &lt; y'_k \ \text
 
 </div>
 <script>
-IO.moBiobjetivo("mo-punto", Object.assign({ modo: "punto", punto: [4, 2] }, T2.ladrillos));
+IO.moBiobjetivo("mo-punto", Object.assign({ modo: "punto", punto: [4, 2], mostrarFrontera: false, mostrarIdeal: false }, T2.ladrillos));
 </script>
 </section>
 <section id="la-frontera-de-los-ladrillos" class="slide level2">
 <h2>La frontera de los ladrillos</h2>
-<div class="notacion">
-<ul>
-<li><span class="math inline">(x_1, x_2)</span> lotes de estándar y de bajo consumo</li>
-<li><span class="math inline">f_1</span> beneficio</li>
-<li><span class="math inline">f_2</span> emisiones</li>
-</ul>
+<div id="mo-frontera" style="max-width: 70%; margin: 0 auto;">
+
 </div>
-<div class="fragment">
-<p>En el espacio de decisiones, tres aristas: <span class="math inline">x_1 = 0</span> entre <span class="math inline">(0, 4)</span> y <span class="math inline">(0, 6)</span>; el secado, hasta <span class="math inline">(6, 4)</span>; el horno, hasta <span class="math inline">(10, 0)</span>.</p>
+<script>
+IO.moBiobjetivo("mo-frontera", Object.assign({ modo: "estatico", mostrarIdeal: false, fragmentos: { frontera: 2 } }, T2.ladrillos));
+</script>
+<div class="fragment" data-fragment-index="1">
+<p>Para cada nivel de emisiones, el mejor plan es el punto <strong>más alto</strong> de la imagen.</p>
 </div>
-<div class="fragment">
-<p>El vértice <span class="math inline">(4, 0)</span> no es eficiente: <span class="math inline">(0, 6)</span> da más beneficio (2.400 frente a 2.000 €) con menos emisiones (6 frente a 12 t).</p>
+<div class="fragment" data-fragment-index="2">
+<p>Desde el plan que menos emite, <span class="math inline">(0, 4)</span>, hasta el de más beneficio, <span class="math inline">(10, 0)</span>, esos puntos forman la frontera. Más beneficio, más emisiones: es el <em>trade-off</em>.</p>
 </div>
-<div class="fragment">
-<p>En el espacio de objetivos: de <span class="math inline">(4\text{ t};\ 1.600\text{ €})</span> a <span class="math inline">(30\text{ t};\ 5.000\text{ €})</span>. Cuanto más beneficio, más emisiones: es el <em>trade-off</em>.</p>
+<div class="fragment" data-fragment-index="3">
+<p><span class="math inline">(4, 0)</span> queda fuera: <span class="math inline">(0, 6)</span> gana más (2.400 frente a 2.000 €) y emite menos (6 frente a 12 t).</p>
 </div>
 </section>
 <section id="punto-ideal-y-punto-nadir" class="slide level2">
@@ -1321,12 +1323,25 @@ IO.moBiobjetivo("mo-punto", Object.assign({ modo: "punto", punto: [4, 2] }, T2.l
 <li><strong>Punto nadir</strong>: el peor valor de cada objetivo <strong>dentro de la frontera</strong>.</li>
 </ul>
 </div>
-<div class="fragment">
-<p>Ladrillos: ideal <span class="math inline">= (4\text{ t};\ 5.000\text{ €})</span>, que no se alcanza; nadir <span class="math inline">= (30\text{ t};\ 1.600\text{ €})</span>.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="fragment" data-fragment-index="1">
+<p>Ladrillos: ideal <span class="math inline">= (4\text{ t};\ 5.000\text{ €})</span>, que no se alcanza.</p>
 </div>
-<div class="fragment">
+<div class="fragment" data-fragment-index="2">
+<p>Nadir <span class="math inline">= (30\text{ t};\ 1.600\text{ €})</span>.</p>
+</div>
+<div class="fragment" data-fragment-index="3">
 <p>Entre los dos está el rango de la frontera: sirven para comparar objetivos con unidades distintas y para elegir los valores de <span class="math inline">\varepsilon</span> (sección siguiente).</p>
 </div>
+</div><div class="column" style="width:50%;">
+<div id="mo-ideal" style="max-width: 430px; margin: 0 auto;">
+
+</div>
+<script>
+IO.moBiobjetivo("mo-ideal", Object.assign({ modo: "estatico", soloObjetivos: true, fragmentos: { ideal: 1, nadir: 2 } }, T2.ladrillos));
+</script>
+</div></div>
 </section>
 <section id="seis-ofertas" class="slide level2" data-subseccion="Alternativas discretas">
 <h2>Seis ofertas</h2>
@@ -1491,7 +1506,7 @@ T2.ofertas = [
 </ul>
 </div>
 <div class="fragment">
-<p>Al mover el parámetro, la solución recorre la frontera.</p>
+<p>Cada valor del parámetro da un punto de la frontera.</p>
 </div>
 </section>
 <section id="el-método-de-ponderación" class="slide level2" data-subseccion="Método de ponderación">
@@ -1626,6 +1641,9 @@ IO.moPuntos("mo-ofertas-pond", { puntos: T2.ofertas, ejes: ["Coste (miles de €
 <div class="fragment">
 <p>En las ofertas: <span class="math inline">\min\ \text{coste}</span> s.a. <span class="math inline">\text{plazo} \le 7</span> elige B.</p>
 </div>
+<div class="fragment">
+<p><strong>Cuidado con los empates.</strong> En los portátiles, <span class="math inline">\min\ \text{precio}</span> s.a. <span class="math inline">\text{peso} \le 1{,}6</span> da P3 o P7, y P7 está dominado. Entre los empatados se elige el que menos pesa.</p>
+</div>
 </section>
 <section id="ε-restricción-en-los-ladrillos" class="slide level2">
 <h2>ε-restricción en los ladrillos</h2>
@@ -1712,7 +1730,7 @@ IO.moBiobjetivo("mo-epsilon", Object.assign({ modo: "epsilon", e: 14 }, T2.ladri
 <p>Es la <strong>tasa de intercambio</strong> (<em>trade-off</em>): lo que se pierde de beneficio por cada tonelada que se deja de emitir. Bajar de 30 a 22 t es barato; bajar de 6 a 4, caro.</p>
 </div>
 <div class="fragment">
-<p>Son los mismos números en los que cambia la ponderación (0,5; 1,375 y 4): un plan es óptimo para el precio <span class="math inline">w</span> si su <em>trade-off</em> a cada lado lo deja en medio.</p>
+<p>Son los mismos números en los que cambia la ponderación (0,5; 1,375 y 4). El plan <span class="math inline">(6, 4)</span> es óptimo si la tonelada vale entre 50 y 137,5 €: emitir una más solo da 50 €, y ahorrar una cuesta 137,5 €.</p>
 </div>
 </section>
 <section id="la-frontera-con-software" class="slide level2">
@@ -1837,13 +1855,13 @@ IO.moBiobjetivo("mo-epsilon", Object.assign({ modo: "epsilon", e: 14 }, T2.ladri
 </tr>
 <tr class="even">
 <td style="text-align: left;">Qué encuentra</td>
-<td style="text-align: left;">vértices; solo soluciones soportadas</td>
+<td style="text-align: left;">solo soportadas (en un PL, vértices)</td>
 <td style="text-align: left;">todas las eficientes</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Al mover el parámetro</td>
-<td style="text-align: left;">la solución salta</td>
-<td style="text-align: left;">la solución se desliza</td>
+<td style="text-align: left;">en un PL, salta de vértice en vértice</td>
+<td style="text-align: left;">en un PL, se desliza</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Interpretación</td>
@@ -1852,8 +1870,8 @@ IO.moBiobjetivo("mo-epsilon", Object.assign({ modo: "epsilon", e: 14 }, T2.ladri
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Cuidado con</td>
-<td style="text-align: left;">unidades de los objetivos</td>
-<td style="text-align: left;">valores infactibles de <span class="math inline">\varepsilon</span></td>
+<td style="text-align: left;">unidades de los objetivos; pesos nulos</td>
+<td style="text-align: left;"><span class="math inline">\varepsilon</span> infactible; empates (puede salir una dominada)</td>
 </tr>
 </tbody>
 </table>
@@ -1891,7 +1909,7 @@ IO.moBiobjetivo("mo-epsilon", Object.assign({ modo: "epsilon", e: 14 }, T2.ladri
 </section>
 <section id="section-3" class="slide level2 cierre">
 <h2></h2>
-<p><span class="idea">La ponderación pone precio a los objetivos y salta de vértice en vértice; la ε-restricción pone límites y recorre la frontera entera. Sus parámetros son el lenguaje de los <em>trade-offs</em>: cuánto de un objetivo vale una unidad del otro.</span></p>
+<p><span class="idea">La ponderación pone precio a los objetivos y, en un PL, salta de vértice en vértice; la ε-restricción pone límites y recorre la frontera entera. Sus parámetros son el lenguaje de los <em>trade-offs</em>: cuánto de un objetivo vale una unidad del otro.</span></p>
 
 
 </section></section>

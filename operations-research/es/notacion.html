@@ -434,7 +434,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">y_i^*</span></td>
-<td><strong>precio sombra</strong> del recurso <span class="math inline">i</span>: cuánto mejora <span class="math inline">Z^*</span> por unidad más de <span class="math inline">b_i</span> (dentro del rango de factibilidad)</td>
+<td><strong>precio sombra</strong> de la restricción <span class="math inline">i</span>: cuánto aumenta <span class="math inline">Z^*</span> por cada unidad más de <span class="math inline">b_i</span>, con su signo (dentro del rango de factibilidad). En un problema de mínimo, una restricción <span class="math inline">\le</span> tiene precio sombra <span class="math inline">\le 0</span> y una <span class="math inline">\ge</span>, <span class="math inline">\ge 0</span></td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\bar c_j = c_j - \mathbf{a}_j^\top \mathbf{y}</span></td>
@@ -808,8 +808,8 @@ Q(\mathbf{x},\xi) = \min_{\mathbf{y}}\ \big\{\, \mathbf{q}^\top\mathbf{y} \ :\ \
 <td>función de protección: peor desviación de la restricción <span class="math inline">i</span> con presupuesto <span class="math inline">\Gamma_i</span></td>
 </tr>
 <tr class="even">
-<td><span class="math inline">z_i</span>, <span class="math inline">p_{ij}</span>, <span class="math inline">y_j</span></td>
-<td>variables auxiliares de la contrapartida robusta lineal (<span class="math inline">y_j = \lvert x_j\rvert</span>)</td>
+<td><span class="math inline">z_i</span>, <span class="math inline">p_{ij}</span></td>
+<td>variables auxiliares de la contrapartida robusta lineal: umbral de la restricción <span class="math inline">i</span> y exceso de cada desviación sobre él</td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">t</span></td>
@@ -817,7 +817,7 @@ Q(\mathbf{x},\xi) = \min_{\mathbf{y}}\ \big\{\, \mathbf{q}^\top\mathbf{y} \ :\ \
 </tr>
 </tbody>
 </table>
-<p><span class="nota-notacion">Diferencias con Bertsimas y Sim: el artículo escribe el valor nominal sin barra (<span class="math inline">a_{ij}</span>) y llama <span class="math inline">z_{ij}</span> a las variables del problema que define la función de protección; aquí son <span class="math inline">\eta_{ij}</span>. Las <span class="math inline">y_j</span> de la contrapartida robusta son auxiliares: no son las variables de segunda etapa.</span></p>
+<p><span class="nota-notacion">Diferencias con Bertsimas y Sim: el artículo escribe el valor nominal sin barra (<span class="math inline">a_{ij}</span>) y llama <span class="math inline">z_{ij}</span> a las variables del problema que define la función de protección; aquí son <span class="math inline">\eta_{ij}</span>. En el curso siempre <span class="math inline">\mathbf{x} \ge \mathbf{0}</span>, así que no hacen falta las variables <span class="math inline">y_j = \lvert x_j\rvert</span> del artículo.</span></p>
 </section>
 </section>
 <section id="tema-4-simulación-y-teoría-de-juegos" class="level2">
@@ -844,7 +844,7 @@ Q(\mathbf{x},\xi) = \min_{\mathbf{y}}\ \big\{\, \mathbf{q}^\top\mathbf{y} \ :\ \
 </tr>
 <tr class="odd">
 <td><span class="math inline">\bar X_n \pm t_{n-1,\,1-\alpha/2}\, S_n/\sqrt{n}</span></td>
-<td>intervalo de confianza al <span class="math inline">(1-\alpha)</span> para la media</td>
+<td>intervalo de confianza al <span class="math inline">(1-\alpha)</span> para la media (con <span class="math inline">n</span> grande y al 95 %, el cuantil es 1,96)</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">U \sim \mathrm{U}(0,1)</span></td>
@@ -872,7 +872,7 @@ Q(\mathbf{x},\xi) = \min_{\mathbf{y}}\ \big\{\, \mathbf{q}^\top\mathbf{y} \ :\ \
 </tr>
 </tbody>
 </table>
-<p><span class="nota-notacion">Diferencia con H&amp;L: el libro escribe las estrategias mixtas como <span class="math inline">x_i</span> e <span class="math inline">y_j</span>. Aquí son <span class="math inline">\mathbf{p}</span> y <span class="math inline">\mathbf{q}</span>, para no confundirlas con variables de decisión ni duales.</span></p>
+<p><span class="nota-notacion">Las observaciones simuladas y sus estadísticos (<span class="math inline">X_i</span>, <span class="math inline">\bar X_n</span>, <span class="math inline">S_n</span>, <span class="math inline">U</span>) van en mayúscula y sin negrita, como en estadística: es la excepción a la regla general de las variables aleatorias. Diferencia con H&amp;L: el libro escribe las estrategias mixtas como <span class="math inline">x_i</span> e <span class="math inline">y_j</span>. Aquí son <span class="math inline">\mathbf{p}</span> y <span class="math inline">\mathbf{q}</span>, para no confundirlas con variables de decisión ni duales.</span></p>
 
 
 </section>

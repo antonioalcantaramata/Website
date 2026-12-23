@@ -8,7 +8,9 @@
        eje: [i, j]           objetivo del eje horizontal (i) y del vertical (j) del espacio de objetivos
        xmax, ymax            límites del espacio de decisiones; fmax: [máx. horizontal, máx. vertical]
        modo: "estatico" | "punto" | "ponderacion" | "epsilon"
-       fragmentos: { frontera: k, ideal: k }   (solo en modo estático)
+       fragmentos: { frontera: k, ideal: k, nadir: k }   (solo en modo estático; el nadir solo se dibuja si se pide)
+       mostrarFrontera: false, mostrarIdeal: false       no dibujar la frontera o el punto ideal
+       soloObjetivos: true                               solo el espacio de objetivos
        wmax: límite del deslizador de ponderación (precio del objetivo horizontal en unidades del vertical)
      }
    En «ponderacion», se maximiza f_vertical − w·f_horizontal (objetivo vertical a maximizar y
@@ -142,6 +144,7 @@
     const salida = cfg.modo && cfg.modo !== "estatico" ? IO.h("div", { class: "io-salida io-salida-mo" }, raiz) : null;
     const W = 520, H = 405, M = { l: 58, r: 22, t: 40, b: 58 };
     const D = lienzo(zD, W, H, M, [[0, cfg.xmax], [0, cfg.ymax]], cfg.ejesDecision || ["x_1", "x_2"], "io-mo-decision");
+    if (cfg.soloObjetivos) { zD.style.display = "none"; zO.classList.add("unico"); }
     const O = lienzo(zO, W, H, M, [[0, cfg.fmax[0]], [0, cfg.fmax[1]]], [oh.nombre, ov.nombre], "io-mo-objetivos");
     IO.s("path", { class: "region", d: camino(R, D.sx, D.sy, true) }, D.svg);
     IO.s("path", { class: "region", d: camino(R.map(img), O.sx, O.sy, true) }, O.svg);
@@ -150,6 +153,7 @@
     // Aristas eficientes (en los dos espacios)
     const gF = fragmento(IO.s("g", { class: "capa-frontera" }, D.svg), cfg.modo === "estatico" && cfg.fragmentos ? cfg.fragmentos.frontera : null);
     const gFO = fragmento(IO.s("g", { class: "capa-frontera" }, O.svg), cfg.modo === "estatico" && cfg.fragmentos ? cfg.fragmentos.frontera : null);
+    if (cfg.mostrarFrontera === false) { gF.style.display = "none"; gFO.style.display = "none"; }
     for (let i = 0; i < R.length; i++) {
       const p = R[i], q = R[(i + 1) % R.length];
       if (efV[i] && efV[(i + 1) % R.length] && eficiente([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2])) {
@@ -165,6 +169,13 @@
       const gI = fragmento(IO.s("g", {}, O.svg), cfg.modo === "estatico" && cfg.fragmentos ? cfg.fragmentos.ideal : null);
       IO.s("circle", { class: "ideal", cx: O.sx(ideal[0]), cy: O.sy(ideal[1]), r: 7 }, gI);
       IO.s("text", { class: "etiqueta-ideal", x: O.sx(ideal[0]) + 12, y: O.sy(ideal[1]) + 6, text: "ideal" }, gI);
+    }
+    // Punto nadir: el peor valor de cada objetivo en la frontera
+    if (cfg.fragmentos && cfg.fragmentos.nadir !== undefined) {
+      const nadir = [sh > 0 ? Math.max(...hs) : Math.min(...hs), sv > 0 ? Math.max(...vs) : Math.min(...vs)];
+      const gN = fragmento(IO.s("g", {}, O.svg), cfg.fragmentos.nadir);
+      IO.s("circle", { class: "ideal", cx: O.sx(nadir[0]), cy: O.sy(nadir[1]), r: 7 }, gN);
+      IO.s("text", { class: "etiqueta-ideal", x: O.sx(nadir[0]) - 12, y: O.sy(nadir[1]) + 6, "text-anchor": "end", text: "nadir" }, gN);
     }
     const capaD = IO.s("g", { "clip-path": D.clip }, D.svg), capaO = IO.s("g", { "clip-path": O.clip }, O.svg);
     if (!cfg.modo || cfg.modo === "estatico") return { frontera: frontV };

@@ -8,6 +8,10 @@
      arcos:  { AB: 6, AC: 2, ... },                   contribución de cada tramo (clave origen+destino)
      sentido: "min" | "max",
      soloRed: true                                   solo la red, sin controles (para presentar el problema)
+     paso: k                                         con soloRed, la red del paso k (1 = última etapa, …, N = primera):
+                                                     f_n* sobre los nodos ya resueltos y la mejor decisión desde cada uno
+     fragmento: j                                    con paso, lo que se resuelve en ese paso sale en el fragmento j
+     fragmentoRuta: r                                con paso, la ruta óptima se marca en el fragmento r
    }
    Notación de Hillier y Lieberman (cap. 10): f_n(s, x_n) = c_{s x_n} + f_{n+1}^*(x_n). */
 (function () {
@@ -46,7 +50,9 @@
     const E = cfg.etapas, N = E.length - 1;
     const sol = IO.pdResolver(cfg);
     // Pasos: 0 = solo la red; 1..N = etapas N, N-1, ..., 1; N+1 = ruta óptima
-    const estado = { k: cfg.soloRed ? 0 : 0 };
+    const fijo = cfg.soloRed && cfg.paso ? cfg.paso : 0;      // red estática en un paso dado
+    const conValores = !cfg.soloRed || fijo > 0;
+    const estado = { k: fijo };
     const total = N + 2;
 
     let contador = null;
@@ -77,12 +83,20 @@
     const pos = {};
     E.forEach((col, n) => col.forEach((s, i) => { pos[s] = { x: px(n), y: py(n, i), n }; }));
 
+    // Grupo del SVG que aparece en un fragmento de la slide (o siempre, si no se da índice)
+    function capa(svg, indice) {
+      const g = IO.s("g", {}, svg);
+      if (indice) { g.classList.add("fragment"); g.setAttribute("data-fragment-index", indice); }
+      return g;
+    }
+
     function dibujaRed(k) {
       zonaRed.innerHTML = "";
       const svg = IO.s("svg", { class: "io-plot io-red-svg", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Red por etapas" }, zonaRed);
       // etapas resueltas en este paso: n >= nResuelta
       const nResuelta = k === 0 ? N + 1 : k <= N ? N + 1 - k : 1;
       const rutaVisible = k === N + 1;
+      const esNueva = (n) => fijo > 0 && n === nResuelta;     // etapa que se resuelve en esta slide
       const enRuta = (a, b) => rutaVisible && sol.ruta.indexOf(a) >= 0 && sol.ruta[sol.ruta.indexOf(a) + 1] === b;
       // Etiquetas de etapa
       for (let n = 0; n < N; n++) {
@@ -92,22 +106,29 @@
       Object.keys(cfg.arcos).forEach((ab) => {
         const a = ab[0], b = ab[1], pa = pos[a], pb = pos[b];
         const n = pa.n + 1; // etapa del tramo
-        const politica = !cfg.soloRed && n >= nResuelta && sol.fs[n][a] && sol.fs[n][a].xs.indexOf(b) >= 0;
-        const cls = enRuta(a, b) ? "arco-pd ruta" : politica ? "arco-pd politica" : "arco-pd";
-        IO.s("line", { class: cls, x1: pa.x + 17, y1: pa.y, x2: pb.x - 17, y2: pb.y }, svg);
+        const politica = conValores && n >= nResuelta && sol.fs[n][a] && sol.fs[n][a].xs.indexOf(b) >= 0;
+        const linea = { x1: pa.x + 17, y1: pa.y, x2: pb.x - 17, y2: pb.y };
+        const cls = enRuta(a, b) ? "arco-pd ruta" : politica && !esNueva(n) ? "arco-pd politica" : "arco-pd";
+        IO.s("line", Object.assign({ class: cls }, linea), svg);
+        if (politica && esNueva(n)) IO.s("line", Object.assign({ class: "arco-pd politica" }, linea), capa(svg, cfg.fragmento));
+        const r = sol.ruta.indexOf(a);
+        if (fijo && cfg.fragmentoRuta && r >= 0 && sol.ruta[r + 1] === b) {
+          IO.s("line", Object.assign({ class: "arco-pd ruta" }, linea), capa(svg, cfg.fragmentoRuta));
+        }
         const t = 0.25, lx = pa.x + 17 + t * (pb.x - pa.x - 34), ly = pa.y + t * (pb.y - pa.y);
         IO.s("text", { class: "peso-arco" + (enRuta(a, b) ? " ruta" : ""), x: lx, y: ly - 5, "text-anchor": "middle", text: IO.num(cfg.arcos[ab], 0) }, svg);
       });
       // Nodos
       E.forEach((col, n) => col.forEach((s) => {
         const p = pos[s];
-        const resuelto = !cfg.soloRed && (n + 1 >= nResuelta || (n === N && k > 0));
+        const resuelto = conValores && (n + 1 >= nResuelta || (n === N && k > 0));
         const cls = "nodo-pd" + (rutaVisible && sol.ruta.indexOf(s) >= 0 ? " ruta" : "") + (k >= 1 && k <= N && n + 1 === nResuelta ? " actual" : "");
         IO.s("circle", { class: cls, cx: p.x, cy: p.y, r: 17 }, svg);
         IO.s("text", { class: "nombre-nodo-pd", x: p.x, y: p.y + 6, "text-anchor": "middle", text: s }, svg);
         if (resuelto) {
           const v = n === N ? 0 : sol.fs[n + 1][s] ? sol.fs[n + 1][s].opt : null;
-          if (v !== null) IO.s("text", { class: "valor-nodo-pd", x: p.x, y: p.y - 25, "text-anchor": "middle", text: IO.num(v, 0) }, svg);
+          const donde = esNueva(n + 1) ? capa(svg, cfg.fragmento) : svg;
+          if (v !== null) IO.s("text", { class: "valor-nodo-pd", x: p.x, y: p.y - 25, "text-anchor": "middle", text: IO.num(v, 0) }, donde);
         }
       }));
     }

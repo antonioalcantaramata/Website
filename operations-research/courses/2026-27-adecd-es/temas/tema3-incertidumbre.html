@@ -99,7 +99,7 @@
     code span.vs { color: #5c5850; } /* VerbatimString */
     code span.wa { color: #b5401c; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-6ec55785bec941a79be2dee0d848dc7b.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-dae2cca808bcf55db081790107b9cd96.css">
   <link rel="stylesheet" href="../../../assets/css/fuentes.css">
   <link rel="stylesheet" href="../../../assets/css/io-interactivos.css">
   <link rel="stylesheet" href="../../../assets/css/io-ro.css">
@@ -358,7 +358,7 @@
 <p>En media: <span class="math inline">0{,}3 \cdot 25 + 0{,}4 \cdot 70 + 0{,}3 \cdot 70 =</span> <strong>56,5 €</strong>. Prometía 70.</p>
 </div>
 <div class="fragment" data-fragment-index="5">
-<p>Cuando sobra pan, se pierde; cuando falta, no se gana más de 70. La media de los resultados no es el resultado de la media.</p>
+<p>Cuando sobra pan, se gana menos; cuando falta, no se gana más de 70. La media de los resultados no es el resultado de la media.</p>
 </div>
 </section>
 <section id="el-valor-esperado-de-una-decisión" class="slide level2" data-subseccion="Evaluar con escenarios">
@@ -425,7 +425,10 @@
 </tbody>
 </table>
 <div class="fragment">
-<p>Lo mejor en media es hornear <strong>150</strong>, el escenario alto: una barra que sobra cuesta 0,20 €; una que falta deja de ganar 0,70 €.</p>
+<p>Lo mejor en media es hornear <strong>150</strong>. De 100 a 150, cada barra más gana 0,70 € si se vende (solo si la demanda es 150) y pierde 0,20 € si sobra:</p>
+<p><span class="math display">
+0{,}3 \cdot 0{,}70 - 0{,}7 \cdot 0{,}20 = +0{,}07\ \text{€ por barra: compensa, por poco.}
+</span></p>
 </div>
 </section>
 <section id="hornear-interactivo" class="slide level2">
@@ -492,7 +495,7 @@ IO.epPanaderia("ep-panaderia", { precio: 1, coste: 0.3, rescate: 0.1, demandas: 
 <li><strong>Datos históricos</strong>: cuántos días se vendieron 50, 100 o 150 barras.</li>
 <li><strong>Opinión de expertos</strong>: año bueno, medio o malo, con su probabilidad.</li>
 <li><strong>Discretizar</strong> una distribución continua en unos pocos valores representativos.</li>
-<li><strong>Muestrear</strong> muchos escenarios por simulación (Tema 4).</li>
+<li><strong>Muestrear</strong> muchos escenarios por simulación (sección 3.8).</li>
 </ul>
 </div>
 <div class="fragment">
@@ -503,9 +506,9 @@ IO.epPanaderia("ep-panaderia", { precio: 1, coste: 0.3, rescate: 0.1, demandas: 
 <h2>Antes y después de saber</h2>
 <svg class="diagrama-etapas" viewbox="0 0 900 170" role="img" aria-label="Secuencia: decisión de primera etapa, se revela el dato, decisión de segunda etapa">
   <g class="etapa"><rect x="20" y="40" width="230" height="80" rx="0"></rect><text x="135" y="75" text-anchor="middle" class="t1">decidir x</text><text x="135" y="102" text-anchor="middle" class="t2">primera etapa</text></g>
-  <line x1="250" y1="80" x2="335" y2="80" class="flecha"></line><polygon points="335,73 349,80 335,87" class="punta"></polygon>
-  <g class="azar"><circle cx="440" cy="80" r="60"></circle><text x="440" y="75" text-anchor="middle" class="t1">se revela ξ</text><text x="440" y="102" text-anchor="middle" class="t2">escenario s</text></g>
-  <line x1="500" y1="80" x2="635" y2="80" class="flecha"></line><polygon points="635,73 649,80 635,87" class="punta"></polygon>
+  <line x1="250" y1="80" x2="343" y2="80" class="flecha"></line><polygon points="343,73 357,80 343,87" class="punta"></polygon>
+  <g class="azar"><circle cx="440" cy="80" r="78"></circle><text x="440" y="75" text-anchor="middle" class="t1">se revela ξ</text><text x="440" y="102" text-anchor="middle" class="t2">escenario s</text></g>
+  <line x1="518" y1="80" x2="635" y2="80" class="flecha"></line><polygon points="635,73 649,80 635,87" class="punta"></polygon>
   <g class="etapa recurso"><rect x="650" y="40" width="230" height="80" rx="0"></rect><text x="765" y="75" text-anchor="middle" class="t1">decidir y</text><text x="765" y="102" text-anchor="middle" class="t2">segunda etapa (recurso)</text></g>
 </svg>
 <div class="definicion" data-titulo="Primera y segunda etapa">
@@ -964,7 +967,7 @@ IO.epAgricultor("ep-agricultor", { x: [120, 80], planes: [["Rendimientos medios"
 </section>
 <section id="la-cooperativa-ante-la-cosecha" class="slide level2 pizarra" data-subseccion="Para practicar">
 <h2>La cooperativa ante la cosecha</h2>
-<p><span class="ref-hoja">Hoja 3 · ejercicio 2.2</span></p>
+<p><span class="ref-hoja">Hoja 3 · ejercicio 2.2 · apartados a–c</span></p>
 <div class="columns muy-denso">
 <div class="column" style="width:60%;">
 <p>Una cooperativa de cereal tiene 120 ha y un contrato con una fábrica de piensos: debe entregarle 300 t de cebada y 360 t de maíz. Sembrar cuesta 1.500&nbsp;€/ha de cebada y 1.000&nbsp;€/ha de maíz. Si la cosecha no llega para el contrato, compra lo que falta a otros productores (600&nbsp;€/t la cebada y 400&nbsp;€/t el maíz); lo que sobra lo vende en el mercado (200&nbsp;€/t la cebada y 50&nbsp;€/t el maíz). El rendimiento depende del año:</p>
@@ -1005,8 +1008,65 @@ IO.epAgricultor("ep-agricultor", { x: [120, 80], planes: [["Rendimientos medios"
 <li>El plan del valor medio siembra lo justo para el contrato con los rendimientos medios. ¿Cuántas hectáreas de cada cereal? ¿Qué coste promete?</li>
 <li>Calcula para ese plan, en cada escenario, la producción, las compras, las ventas y el coste neto (siembra + compras − ventas). ¿Cuál es su coste esperado?</li>
 <li>Una técnica propone sembrar 45 ha de maíz en lugar de 36, para cumplir el contrato de maíz incluso en un año malo, y dejar igual la cebada. Repite b). ¿Qué plan es mejor en media?</li>
-<li>¿Por qué compensa sembrar 9 ha más de maíz, si en el año normal sobra? ¿Compensaría también sembrar más cebada?</li>
 </ol>
+</div>
+</section>
+<section id="la-forma-extensiva-de-la-cooperativa" class="slide level2 pizarra">
+<h2>La forma extensiva de la cooperativa</h2>
+<p><span class="ref-hoja">Hoja 3 · ejercicio 2.4 · apartados a y b</span></p>
+<p>Vuelve a la cooperativa del ejercicio 2.2.</p>
+<ol type="a">
+<li>Define las variables de primera etapa y las de segunda etapa de cada escenario.</li>
+<li>Escribe el problema de dos etapas en forma extensiva (equivalente determinista) con los tres escenarios.</li>
+</ol>
+<div class="muy-denso">
+<table class="caption-top">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Siembra (€/ha)</th>
+<th style="text-align: center;">Compra (€/t)</th>
+<th style="text-align: center;">Venta (€/t)</th>
+<th style="text-align: center;">Contrato (t)</th>
+<th style="text-align: center;">Malo (0,25)</th>
+<th style="text-align: center;">Normal (0,5)</th>
+<th style="text-align: center;">Bueno (0,25)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cebada</td>
+<td style="text-align: center;">1.500</td>
+<td style="text-align: center;">600</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">300</td>
+<td style="text-align: center;">4 t/ha</td>
+<td style="text-align: center;">5 t/ha</td>
+<td style="text-align: center;">6 t/ha</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: center;">1.000</td>
+<td style="text-align: center;">400</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">360</td>
+<td style="text-align: center;">8 t/ha</td>
+<td style="text-align: center;">10 t/ha</td>
+<td style="text-align: center;">12 t/ha</td>
+</tr>
+</tbody>
+</table>
+<p>Tierra: 120 ha.</p>
 </div>
 </section>
 <section id="section-2" class="slide level2 cierre">
@@ -1050,7 +1110,7 @@ IO.epAgricultor("ep-agricultor", { x: [120, 80], planes: [["Rendimientos medios"
 </tr>
 <tr class="odd">
 <td style="text-align: left;">compras y ventas</td>
-<td style="text-align: left;"><span class="math inline">\mathbf{y}</span>, segunda etapa</td>
+<td style="text-align: left;"><span class="math inline">\mathbf{y}</span>, segunda etapa (reúne las <span class="math inline">y</span> y las <span class="math inline">w</span>)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">precios de compra y venta</td>
@@ -1083,6 +1143,23 @@ Q(\mathbf{x}, \xi) = \min_{\mathbf{y}} \big\{\, \mathbf{q}^\top\mathbf{y} \ :\ \
 </div>
 <div class="fragment">
 <p><span class="math inline">Q(\mathbf{x}, \xi)</span>: el mejor coste de la segunda etapa si se decidió <span class="math inline">\mathbf{x}</span> y ocurrió <span class="math inline">\xi</span>.</p>
+</div>
+</section>
+<section id="las-piezas-en-el-maíz-del-agricultor" class="slide level2">
+<h2>Las piezas, en el maíz del agricultor</h2>
+<p>En el año <span class="math inline">s</span>, lo cosechado más lo comprado menos lo vendido cubre el ganado: <span class="math display">
+\tau_{2s}x_2 + y_{2s} - w_{2s} \ge 240.
+</span></p>
+<div class="fragment">
+<p>Con una holgura <span class="math inline">u_s \ge 0</span> y las <span class="math inline">x</span> a la derecha, es <span class="math inline">\mathbf{W}\mathbf{y} = \mathbf{h} - \mathbf{T}\mathbf{x}</span>: <span class="math display">
+\underbrace{\begin{pmatrix} 1 &amp; -1 &amp; -1 \end{pmatrix}}_{\mathbf{W}}
+\begin{pmatrix} y_{2s}\\ w_{2s}\\ u_s \end{pmatrix}
+= \underbrace{240}_{\mathbf{h}} - \underbrace{\begin{pmatrix} 0 &amp; \tau_{2s} &amp; 0 \end{pmatrix}}_{\mathbf{T}}
+\begin{pmatrix} x_1\\ x_2\\ x_3 \end{pmatrix}
+</span></p>
+</div>
+<div class="fragment">
+<p>Costes: <span class="math inline">\mathbf{q} = (210, -150, 0)</span>, porque comprar cuesta y vender ingresa. Del año solo depende <span class="math inline">\mathbf{T}</span>.</p>
 </div>
 </section>
 <section id="función-de-recurso-y-equivalente-determinista" class="slide level2">
@@ -1133,11 +1210,24 @@ IO.epRecurso("ep-recurso", { precio: 1, coste: 0.3, rescate: 0.1, demandas: [50,
 <div class="fragment">
 <ul>
 <li>Lineal a trozos: en cada escenario, <span class="math inline">Q(\mathbf{x}, \xi^s)</span> es el valor óptimo de un PL, que cambia de fórmula cuando cambia la base óptima.</li>
-<li>Convexa: es la media de funciones convexas.</li>
+<li>Convexa: cada <span class="math inline">Q(\mathbf{x}, \xi^s)</span> lo es, y la media de funciones convexas es convexa. En la panadería, cada barra más ingresa 1 € hasta llegar a la demanda y solo 0,10 € después: ayuda cada vez menos.</li>
 </ul>
 </div>
 <div class="fragment">
 <p>Por eso el problema sigue siendo un PL (en la forma extensiva), y por eso los algoritmos específicos funcionan bien.</p>
+</div>
+</section>
+<section id="tipos-de-recurso" class="slide level2" data-subseccion="Tipos de recurso">
+<h2>Tipos de recurso</h2>
+<div class="definicion" data-titulo="Recurso completo y relativamente completo">
+<ul>
+<li><strong>Recurso relativamente completo</strong>: para toda <span class="math inline">\mathbf{x}</span> que cumple la primera etapa y todo escenario, la segunda etapa tiene solución.</li>
+<li><strong>Recurso completo</strong>: la segunda etapa tiene solución con cualquier vector a la derecha del igual, salga o no de alguna <span class="math inline">\mathbf{x}</span>. Depende solo de <span class="math inline">\mathbf{W}</span>.</li>
+<li><strong>Recurso simple</strong>: <span class="math inline">\mathbf{W} = [\,\mathbf{I}, -\mathbf{I}\,]</span>: en cada restricción, una variable cubre lo que falta y otra lo que sobra.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>El agricultor tiene recurso relativamente completo: siembre lo que siembre, siempre puede comprar lo que le falte. Si no pudiera comprar, un año malo podría dejar el modelo sin solución.</p>
 </div>
 </section>
 <section id="la-función-de-recurso-de-un-restaurante" class="slide level2 pizarra" data-subseccion="Practicar la función de recurso">
@@ -1240,19 +1330,6 @@ IO.epRecurso("ep-recurso", { precio: 1, coste: 0.3, rescate: 0.1, demandas: [50,
 <p>Los escenarios solo se tocan a través de <span class="math inline">\mathbf{x}</span>. Con muchos escenarios el PL crece mucho, pero esta estructura permite descomponerlo.</p>
 </div>
 </section>
-<section id="tipos-de-recurso" class="slide level2" data-subseccion="Tipos de recurso">
-<h2>Tipos de recurso</h2>
-<div class="definicion" data-titulo="Recurso completo y relativamente completo">
-<ul>
-<li><strong>Recurso relativamente completo</strong>: para toda <span class="math inline">\mathbf{x}</span> que cumple la primera etapa y todo escenario, la segunda etapa tiene solución.</li>
-<li><strong>Recurso completo</strong>: la segunda etapa tiene solución para cualquier lado derecho <span class="math inline">\mathbf{h} - \mathbf{T}\mathbf{x}</span>.</li>
-<li><strong>Recurso simple</strong>: <span class="math inline">\mathbf{W} = [\,\mathbf{I}, -\mathbf{I}\,]</span>: en cada restricción, una variable cubre lo que falta y otra lo que sobra.</li>
-</ul>
-</div>
-<div class="fragment">
-<p>El agricultor tiene recurso relativamente completo: siembre lo que siembre, siempre puede comprar lo que le falte. Si no pudiera comprar, un año malo podría dejar el modelo sin solución.</p>
-</div>
-</section>
 <section id="el-agricultor-en-código" class="slide level2" data-subseccion="Con software">
 <h2>El agricultor en código</h2>
 <div class="panel-tabset codigo-pequeno">
@@ -1260,39 +1337,36 @@ IO.epRecurso("ep-recurso", { precio: 1, coste: 0.3, rescate: 0.1, demandas: [50,
 <div class="tab-content codigo-pequeno">
 <div id="tabset-1-1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ompr); <span class="fu">library</span>(ompr.roi); <span class="fu">library</span>(ROI.plugin.glpk)</span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Agricultor de B&amp;L (§1.1) en forma extensiva. Cultivos i: 1 trigo, 2 maíz, 3 remolacha;</span></span>
-<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="co"># escenarios s: 1 alto, 2 medio, 3 bajo</span></span>
-<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>); rend <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="dv">3</span>, <span class="dv">20</span>); factor <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.2</span>, <span class="dv">1</span>, <span class="fl">0.8</span>); coste <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">150</span>, <span class="dv">230</span>, <span class="dv">260</span>)</span>
-<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">MIPModel</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_variable</span>(x[i], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>             <span class="co"># primera etapa: ha</span></span>
-<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_variable</span>(w[i, s], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> <span class="co"># ventas de trigo y maíz</span></span>
-<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_variable</span>(y[i, s], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> <span class="co"># compras de trigo y maíz</span></span>
-<span id="cb1-9"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_variable</span>(w3[s], <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>            <span class="co"># remolacha a 36 €</span></span>
-<span id="cb1-10"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_variable</span>(w4[s], <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>            <span class="co"># remolacha a 10 €</span></span>
-<span id="cb1-11"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_objective</span>(<span class="sc">-</span><span class="fu">sum_over</span>(coste[i] <span class="sc">*</span> x[i], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb1-12"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum_over</span>(p[s] <span class="sc">*</span> (<span class="dv">170</span> <span class="sc">*</span> w[<span class="dv">1</span>, s] <span class="sc">-</span> <span class="dv">238</span> <span class="sc">*</span> y[<span class="dv">1</span>, s] <span class="sc">+</span> <span class="dv">150</span> <span class="sc">*</span> w[<span class="dv">2</span>, s] <span class="sc">-</span> <span class="dv">210</span> <span class="sc">*</span> y[<span class="dv">2</span>, s] <span class="sc">+</span></span>
-<span id="cb1-13"><a aria-hidden="true" tabindex="-1"></a>                     <span class="dv">36</span> <span class="sc">*</span> w3[s] <span class="sc">+</span> <span class="dv">10</span> <span class="sc">*</span> w4[s]), <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>), <span class="st">"max"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-14"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(<span class="fu">sum_over</span>(x[i], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">&lt;=</span> <span class="dv">500</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-15"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(factor[s] <span class="sc">*</span> rend[<span class="dv">1</span>] <span class="sc">*</span> x[<span class="dv">1</span>] <span class="sc">+</span> y[<span class="dv">1</span>, s] <span class="sc">-</span> w[<span class="dv">1</span>, s] <span class="sc">&gt;=</span> <span class="dv">200</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-16"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(factor[s] <span class="sc">*</span> rend[<span class="dv">2</span>] <span class="sc">*</span> x[<span class="dv">2</span>] <span class="sc">+</span> y[<span class="dv">2</span>, s] <span class="sc">-</span> w[<span class="dv">2</span>, s] <span class="sc">&gt;=</span> <span class="dv">240</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-17"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(w3[s] <span class="sc">+</span> w4[s] <span class="sc">&lt;=</span> factor[s] <span class="sc">*</span> rend[<span class="dv">3</span>] <span class="sc">*</span> x[<span class="dv">3</span>], <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-18"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(w3[s] <span class="sc">&lt;=</span> <span class="dv">6000</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>)</span>
-<span id="cb1-19"><a aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">solve_model</span>(modelo, <span class="fu">with_ROI</span>(<span class="at">solver =</span> <span class="st">"glpk"</span>))</span>
-<span id="cb1-20"><a aria-hidden="true" tabindex="-1"></a><span class="fu">solver_status</span>(res); <span class="fu">objective_value</span>(res)</span>
-<span id="cb1-21"><a aria-hidden="true" tabindex="-1"></a><span class="fu">get_solution</span>(res, x[i])</span>
-<span id="cb1-22"><a aria-hidden="true" tabindex="-1"></a><span class="fu">get_solution</span>(res, w[i, s]) <span class="sc">|&gt;</span> <span class="fu">subset</span>(value <span class="sc">&gt;</span> <span class="dv">0</span>); <span class="fu">get_solution</span>(res, y[i, s]) <span class="sc">|&gt;</span> <span class="fu">subset</span>(value <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
-<span id="cb1-23"><a aria-hidden="true" tabindex="-1"></a><span class="fu">get_solution</span>(res, w3[s])</span>
-<span id="cb1-24"><a aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Agricultor de B&amp;L (§1.1). Cultivos i: 1 trigo, 2 maíz, 3 remolacha; años s: 1 bueno, 2 medio, 3 malo</span></span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>); rend <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="dv">3</span>, <span class="dv">20</span>); factor <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.2</span>, <span class="dv">1</span>, <span class="fl">0.8</span>); coste <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">150</span>, <span class="dv">230</span>, <span class="dv">260</span>)</span>
+<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">MIPModel</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_variable</span>(x[i], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>             <span class="co"># primera etapa: ha</span></span>
+<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_variable</span>(w[i, s], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> <span class="co"># ventas de trigo y maíz</span></span>
+<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_variable</span>(y[i, s], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> <span class="co"># compras de trigo y maíz</span></span>
+<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_variable</span>(w3[s], <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> <span class="fu">add_variable</span>(w4[s], <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>  <span class="co"># remolacha a 36 € y a 10 €</span></span>
+<span id="cb1-9"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_objective</span>(<span class="sc">-</span><span class="fu">sum_over</span>(coste[i] <span class="sc">*</span> x[i], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-10"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum_over</span>(p[s] <span class="sc">*</span> (<span class="dv">170</span> <span class="sc">*</span> w[<span class="dv">1</span>, s] <span class="sc">-</span> <span class="dv">238</span> <span class="sc">*</span> y[<span class="dv">1</span>, s] <span class="sc">+</span> <span class="dv">150</span> <span class="sc">*</span> w[<span class="dv">2</span>, s] <span class="sc">-</span> <span class="dv">210</span> <span class="sc">*</span> y[<span class="dv">2</span>, s] <span class="sc">+</span></span>
+<span id="cb1-11"><a aria-hidden="true" tabindex="-1"></a>                     <span class="dv">36</span> <span class="sc">*</span> w3[s] <span class="sc">+</span> <span class="dv">10</span> <span class="sc">*</span> w4[s]), <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>), <span class="st">"max"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(<span class="fu">sum_over</span>(x[i], <span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">&lt;=</span> <span class="dv">500</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-13"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(factor[s] <span class="sc">*</span> rend[<span class="dv">1</span>] <span class="sc">*</span> x[<span class="dv">1</span>] <span class="sc">+</span> y[<span class="dv">1</span>, s] <span class="sc">-</span> w[<span class="dv">1</span>, s] <span class="sc">&gt;=</span> <span class="dv">200</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(factor[s] <span class="sc">*</span> rend[<span class="dv">2</span>] <span class="sc">*</span> x[<span class="dv">2</span>] <span class="sc">+</span> y[<span class="dv">2</span>, s] <span class="sc">-</span> w[<span class="dv">2</span>, s] <span class="sc">&gt;=</span> <span class="dv">240</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(w3[s] <span class="sc">+</span> w4[s] <span class="sc">&lt;=</span> factor[s] <span class="sc">*</span> rend[<span class="dv">3</span>] <span class="sc">*</span> x[<span class="dv">3</span>], <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-16"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_constraint</span>(w3[s] <span class="sc">&lt;=</span> <span class="dv">6000</span>, <span class="at">s =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>)</span>
+<span id="cb1-17"><a aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">solve_model</span>(modelo, <span class="fu">with_ROI</span>(<span class="at">solver =</span> <span class="st">"glpk"</span>)); <span class="fu">solver_status</span>(res); <span class="fu">objective_value</span>(res)</span>
+<span id="cb1-18"><a aria-hidden="true" tabindex="-1"></a><span class="fu">get_solution</span>(res, x[i])</span>
+<span id="cb1-19"><a aria-hidden="true" tabindex="-1"></a><span class="fu">get_solution</span>(res, w[i, s]) <span class="sc">|&gt;</span> <span class="fu">subset</span>(value <span class="sc">&gt;</span> <span class="dv">0</span>); <span class="fu">get_solution</span>(res, y[i, s]) <span class="sc">|&gt;</span> <span class="fu">subset</span>(value <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb1-20"><a aria-hidden="true" tabindex="-1"></a><span class="fu">get_solution</span>(res, w3[s])</span>
+<span id="cb1-21"><a aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-1-2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pyomo.environ <span class="im">as</span> pyo</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Agricultor de Birge y Louveaux (§1.1) en forma extensiva: 3 escenarios de rendimiento</span></span>
 <span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> [<span class="st">"trigo"</span>, <span class="st">"maiz"</span>, <span class="st">"remolacha"</span>]</span>
-<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> [<span class="st">"alto"</span>, <span class="st">"medio"</span>, <span class="st">"bajo"</span>]</span>
-<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> {<span class="st">"alto"</span>: <span class="dv">1</span><span class="op">/</span><span class="dv">3</span>, <span class="st">"medio"</span>: <span class="dv">1</span><span class="op">/</span><span class="dv">3</span>, <span class="st">"bajo"</span>: <span class="dv">1</span><span class="op">/</span><span class="dv">3</span>}</span>
+<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> [<span class="st">"bueno"</span>, <span class="st">"medio"</span>, <span class="st">"malo"</span>]</span>
+<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> {<span class="st">"bueno"</span>: <span class="dv">1</span><span class="op">/</span><span class="dv">3</span>, <span class="st">"medio"</span>: <span class="dv">1</span><span class="op">/</span><span class="dv">3</span>, <span class="st">"malo"</span>: <span class="dv">1</span><span class="op">/</span><span class="dv">3</span>}</span>
 <span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a>rend <span class="op">=</span> {<span class="st">"trigo"</span>: <span class="fl">2.5</span>, <span class="st">"maiz"</span>: <span class="dv">3</span>, <span class="st">"remolacha"</span>: <span class="dv">20</span>}                 <span class="co"># t por ha (medio)</span></span>
-<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a>factor <span class="op">=</span> {<span class="st">"alto"</span>: <span class="fl">1.2</span>, <span class="st">"medio"</span>: <span class="fl">1.0</span>, <span class="st">"bajo"</span>: <span class="fl">0.8</span>}</span>
+<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a>factor <span class="op">=</span> {<span class="st">"bueno"</span>: <span class="fl">1.2</span>, <span class="st">"medio"</span>: <span class="fl">1.0</span>, <span class="st">"malo"</span>: <span class="fl">0.8</span>}</span>
 <span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a>coste <span class="op">=</span> {<span class="st">"trigo"</span>: <span class="dv">150</span>, <span class="st">"maiz"</span>: <span class="dv">230</span>, <span class="st">"remolacha"</span>: <span class="dv">260</span>}             <span class="co"># € por ha</span></span>
 <span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> pyo.ConcreteModel()</span>
@@ -1368,9 +1442,9 @@ IO.epRecurso("ep-recurso", { precio: 1, coste: 0.3, rescate: 0.1, demandas: [50,
 Beneficio esperado: 108390.0
 Primera etapa (ha): {'trigo': 170.0, 'maiz': 80.0, 'remolacha': 250.0}
 Segunda etapa (t):   venta trigo  compra trigo  venta maíz  compra maíz  remolacha 36 €  remolacha 10 €
-  alto                 310.0           0.0        48.0          0.0          6000.0             0.0
+  bueno                310.0           0.0        48.0          0.0          6000.0             0.0
   medio                225.0           0.0         0.0          0.0          5000.0             0.0
-  bajo                 140.0           0.0         0.0         48.0          4000.0             0.0
+  malo                 140.0           0.0         0.0         48.0          4000.0             0.0
 
 </code></pre>
 </div>
@@ -1410,7 +1484,7 @@ Segunda etapa (t):   venta trigo  compra trigo  venta maíz  compra maíz  remol
 </tbody>
 </table>
 <div class="fragment">
-<p>Con unos cientos de escenarios, cualquier solver lo resuelve en segundos. Con millones hacen falta muestreo (Tema 4) o métodos de descomposición.</p>
+<p>Con unos cientos de escenarios, cualquier solver lo resuelve en segundos. Con millones hacen falta muestreo (sección 3.8) o métodos de descomposición.</p>
 </div>
 </section>
 <section id="leer-la-solución-de-un-modelo-de-dos-etapas" class="slide level2 pizarra" data-subseccion="Para practicar">
@@ -1432,11 +1506,11 @@ Segunda etapa (t):   venta trigo  compra trigo  venta maíz  compra maíz  remol
 <h2>Leer la solución de un modelo de dos etapas</h2>
 <p><span class="ref-hoja">Hoja 3 · ejercicio 2.6 · apartados a–e</span></p>
 <div class="columns">
-<div class="column" style="width:45%;">
+<div class="column" style="width:52%;">
 <pre class="salida salida-ancha"><code>Estado: success 
 
 PRIMERA ETAPA (antes de la temporada)
-    prenda fabricadas horas
+    prenda encargadas horas
    abrigos        350   700
  chaquetas        300   300
 
@@ -1450,7 +1524,7 @@ SEGUNDA ETAPA (en cada escenario)
      suave  0.3 chaquetas     500      400       100      0
 
 </code></pre>
-</div><div class="column" style="width:55%;">
+</div><div class="column" style="width:48%;">
 <pre class="salida salida-ancha"><code>BENEFICIO POR ESCENARIO (€)
  escenario prob beneficio
       frío  0.3     32000
@@ -1459,7 +1533,7 @@ SEGUNDA ETAPA (en cada escenario)
 
 Beneficio esperado: 29500 
 
-PLAN ÓPTIMO SI SE CONOCIERA EL ESCENARIO (cada escenario por separado)
+PLAN ÓPTIMO SI SE CONOCIERA EL ESCENARIO (uno a uno)
  escenario abrigos chaquetas beneficio
       frío     500         0     41500
     normal     300       300     36000
@@ -1527,13 +1601,13 @@ F(x) &lt; \frac{c_u}{c_u + c_o} = \frac{q - c}{q - r}.
 <div class="propiedad" data-titulo="Solución del newsvendor">
 <p>Con el <strong>cociente crítico</strong> <span class="math inline">\alpha = \dfrac{q - c}{q - r} = \dfrac{c_u}{c_u + c_o}</span>, el pedido óptimo es el cuantil <span class="math inline">\alpha</span> de la demanda: <span class="math display">
 x^* = F^{-1}(\alpha).
-</span> Con demanda discreta: el menor <span class="math inline">x</span> con <span class="math inline">F(x) \ge \alpha</span>.</p>
+</span> Con demanda discreta: el menor <span class="math inline">x</span> con <span class="math inline">F(x) \ge \alpha</span>. Si <span class="math inline">F(x) = \alpha</span>, da igual pedir <span class="math inline">x</span> o cualquier cantidad hasta la demanda siguiente.</p>
 </div>
 <div class="fragment">
 <p>Panadería: <span class="math inline">\alpha = 0{,}7/0{,}9 = 0{,}78</span>. Como <span class="math inline">F(100) = 0{,}7 &lt; 0{,}78 \le F(150) = 1</span>: <span class="math inline">x^* = 150</span>, como en la sección 3.1.</p>
 </div>
 <div class="fragment">
-<p>Si quedarse corto cuesta más que pasarse (<span class="math inline">c_u &gt; c_o</span>), <span class="math inline">\alpha &gt; 1/2</span> y se pide por encima de la mediana.</p>
+<p>Si quedarse corto cuesta más que pasarse (<span class="math inline">c_u &gt; c_o</span>), <span class="math inline">\alpha &gt; 1/2</span> y se pide la mediana o más.</p>
 </div>
 </section>
 <section id="con-demanda-continua" class="slide level2">
@@ -1604,8 +1678,8 @@ IO.epNewsvendor("ep-newsvendor", { precio: 3, coste: 1, rescate: 0, dist: { tipo
 <tr class="header">
 <th style="text-align: left;">Problema</th>
 <th style="text-align: left;">Primera etapa <span class="math inline">x</span></th>
-<th style="text-align: left;">Si falta</th>
-<th style="text-align: left;">Si sobra</th>
+<th style="text-align: left;">Si <span class="math inline">x</span> se queda corta</th>
+<th style="text-align: left;">Si <span class="math inline">x</span> se pasa</th>
 </tr>
 </thead>
 <tbody>
@@ -1629,14 +1703,14 @@ IO.epNewsvendor("ep-newsvendor", { precio: 3, coste: 1, rescate: 0, dist: { tipo
 </tr>
 <tr class="even">
 <td style="text-align: left;"><em>Overbooking</em></td>
-<td style="text-align: left;">plazas vendidas</td>
-<td style="text-align: left;">recolocar pasajeros</td>
+<td style="text-align: left;">reservas de más</td>
 <td style="text-align: left;">asientos vacíos</td>
+<td style="text-align: left;">recolocar pasajeros</td>
 </tr>
 </tbody>
 </table>
 <div class="fragment">
-<p>Con un solo producto, la regla del cociente crítico basta. Con varios productos que comparten recursos, hace falta la forma extensiva de la sección 3.4.</p>
+<p>Con un solo producto y un coste fijo por unidad que falta y por unidad que sobra, basta la regla. Con varios productos que comparten recursos, o reposición con tope, hace falta la forma extensiva (sección 3.4).</p>
 </div>
 </section>
 <section id="roscones-de-reyes" class="slide level2 pizarra" data-subseccion="Para practicar">
@@ -1744,6 +1818,9 @@ IO.epNewsvendor("ep-newsvendor", { precio: 3, coste: 1, rescate: 0, dist: { tipo
 </div>
 </div>
 <div class="fragment">
+<p>En un problema de <strong>máximo</strong>, al revés: <span class="math inline">\mathrm{WS} \ge \mathrm{RP} \ge \mathrm{EEV}</span>, <span class="math inline">\mathrm{EVPI} = \mathrm{WS} - \mathrm{RP}</span> y <span class="math inline">\mathrm{VSS} = \mathrm{RP} - \mathrm{EEV}</span>. Ninguno de los dos puede salir negativo.</p>
+</div>
+<div class="fragment">
 <ul>
 <li><strong>EVPI</strong>: lo máximo que convendría pagar por saber el futuro antes de decidir.</li>
 <li><strong>VSS</strong>: lo que se pierde por decidir con las medias en vez de con los escenarios.</li>
@@ -1821,7 +1898,7 @@ IO.epNewsvendor("ep-newsvendor", { precio: 3, coste: 1, rescate: 0, dist: { tipo
 <p>Si solo son aleatorios <span class="math inline">\mathbf{h}</span> y <span class="math inline">\mathbf{T}</span> (con <span class="math inline">\mathbf{q}</span> y <span class="math inline">\mathbf{W}</span> fijos): <span class="math inline">\mathrm{EV} \le \mathrm{WS}</span> en mínimo. En máximo, <span class="math inline">\mathrm{EV} \ge \mathrm{WS}</span>.</p>
 </div>
 <div class="fragment">
-<p>El plan del valor medio promete más incluso que la información perfecta:</p>
+<p>El plan del valor medio promete al menos tanto como la información perfecta:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1859,12 +1936,12 @@ IO.epNewsvendor("ep-newsvendor", { precio: 3, coste: 1, rescate: 0, dist: { tipo
 <div class="fragment">
 <ul>
 <li>Uno puede ser cero y el otro no, y cualquiera de los dos puede ser mayor.</li>
-<li>Los dos crecen, en general, con la dispersión de los escenarios.</li>
+<li>En muchos problemas crecen con la dispersión de los escenarios (el agricultor, en la slide siguiente), pero no siempre: pueden bajar.</li>
 </ul>
 </div>
 </section>
-<section id="más-incertidumbre-más-valor" class="slide level2">
-<h2>Más incertidumbre, más valor</h2>
+<section id="el-agricultor-con-más-o-menos-incertidumbre" class="slide level2">
+<h2>El agricultor, con más o menos incertidumbre</h2>
 <div id="ep-valor-info">
 
 </div>
@@ -1968,11 +2045,11 @@ IO.roRegion("ro-nominal", Object.assign({ modo: "nominal" }, window.T3RO));
 <p>Si los dos quesos llegan al +10 %: <span class="math inline">5{,}5 \cdot 40 + 11 \cdot 90 = 1.210</span> L. Faltan 110 L.</p>
 </div>
 <div class="fragment">
-<p>Si cada coeficiente varía al azar, de forma simétrica alrededor de su valor nominal, el plan nominal se queda sin leche <strong>uno de cada dos días</strong>.</p>
+<p>Si los dos coeficientes varían al azar, independientes y con una distribución continua y simétrica alrededor del valor nominal, el plan nominal se queda sin leche <strong>uno de cada dos días</strong>.</p>
 </div>
 <div class="fragment">
 <p><em>«En las aplicaciones reales de la programación lineal no se puede ignorar que una pequeña incertidumbre en los datos puede dejar la solución óptima habitual sin ningún sentido práctico.»</em></p>
-<p><span class="tenue pequeno">Ben-Tal y Nemirovski, citados por Bertsimas y Sim (2004, p.&nbsp;2). Traducción propia.</span></p>
+<p><span class="tenue pequeno">Ben-Tal y Nemirovski, citados en la introducción de Bertsimas y Sim (2004). Traducción propia.</span></p>
 </div>
 </section>
 <section id="protegerse-sin-probabilidades" class="slide level2" data-subseccion="La idea">
@@ -1984,7 +2061,7 @@ IO.roRegion("ro-nominal", Object.assign({ modo: "nominal" }, window.T3RO));
 <li>Entre esos planes, elige el mejor.</li>
 </ol>
 <div class="fragment">
-<p>Frente a la programación estocástica: no hace falta una distribución, protege del <strong>peor caso</strong> (no de la media) y no hay recurso: el plan tiene que valer tal cual, para cualquier dato de <span class="math inline">\mathcal{U}</span>.</p>
+<p>Frente a la programación estocástica: no hace falta una distribución, se fija en el <strong>peor caso</strong> y no en la media y, en su versión básica, no hay recurso: el plan tiene que valer tal cual, para cualquier dato de <span class="math inline">\mathcal{U}</span>.</p>
 </div>
 </section>
 <section id="conjunto-de-incertidumbre-y-contrapartida-robusta" class="slide level2">
@@ -2004,7 +2081,7 @@ IO.roRegion("ro-nominal", Object.assign({ modo: "nominal" }, window.T3RO));
 </ul>
 </div>
 <div class="fragment">
-<p>Cada restricción robusta son infinitas restricciones: una por cada valor de <span class="math inline">\mathcal{U}_i</span>.</p>
+<p>Si <span class="math inline">\mathcal{U}_i</span> es un intervalo o una región, cada restricción robusta son infinitas restricciones: una por cada valor posible.</p>
 </div>
 </section>
 <section id="para-todo-mathcalu-equivale-a-para-el-peor-caso" class="slide level2">
@@ -2018,9 +2095,6 @@ IO.roRegion("ro-nominal", Object.assign({ modo: "nominal" }, window.T3RO));
 </div>
 <div class="fragment">
 <p>El trabajo consiste en calcular ese máximo, el <strong>peor caso para el plan <span class="math inline">\mathbf{x}</span></strong>, y escribirlo con restricciones lineales. Cómo se hace depende de la forma de <span class="math inline">\mathcal{U}</span>.</p>
-</div>
-<div class="fragment">
-<p>El peor caso depende del plan: si se hace mucho curado, lo peor es que suba el coeficiente del curado; si se hace mucho fresco, el del fresco.</p>
 </div>
 </section>
 <section id="el-conjunto-caja" class="slide level2" data-subseccion="Conjunto caja">
@@ -2087,12 +2161,12 @@ IO.roRegion("ro-caja", Object.assign({ modo: "estatico", rho: 0.1, gamma: 2 }, w
 <p>En la quesería, renuncia a 20 € al día (un 4,2 %; es el <strong>precio de la robustez</strong>) para cubrir el día en que los dos quesos salen a la vez con la peor leche y la peor merma. Si varían por causas independientes, ese día es muy raro.</p>
 </div>
 <div class="fragment">
-<p>Con muchos coeficientes inciertos en una fila, que todos se desvíen a la vez es casi imposible, y protegerse de ello sale muy caro.</p>
+<p>Con muchos coeficientes inciertos e independientes en una fila, que todos se desvíen a la vez es casi imposible, y protegerse de ello sale muy caro.</p>
 </div>
 </section>
 <section id="el-horno-de-un-taller-de-cerámica" class="slide level2 pizarra" data-subseccion="Practicar el conjunto caja">
 <h2>El horno de un taller de cerámica</h2>
-<p><span class="ref-hoja">Hoja 3 · ejercicio 4.1</span></p>
+<p><span class="ref-hoja">Hoja 3 · ejercicio 4.1 · apartados a–e</span></p>
 <div class="denso">
 <p>Un taller de cerámica cuece jarrones y platos por lotes. Cada lote de jarrones deja un margen de 40 € y cada lote de platos, 30 €. El horno está disponible 150 h a la semana y el esmalte da para 60 lotes en total. Un lote de jarrones necesita 3 h de horno y uno de platos, 2 h, pero son tiempos nominales: según la carga y la humedad, el de los jarrones puede ser cualquier valor entre 2,5 y 3,5 h, y el de los platos, entre 1,75 y 2,25 h. Sean <span class="math inline">x_1</span> y <span class="math inline">x_2</span> los lotes de jarrones y de platos.</p>
 <ol type="a">
@@ -2149,6 +2223,9 @@ IO.roRegion("ro-caja", Object.assign({ modo: "estatico", rho: 0.1, gamma: 2 }, w
 <div class="fragment">
 <p>Plan robusto: <span class="math inline">(55, 75)</span>, con <strong>465 €</strong>.</p>
 </div>
+<div class="fragment">
+<p>Ahora el peor caso <strong>depende del plan</strong>: con mucho curado, lo peor es que se desvíe el curado; con mucho fresco, el fresco.</p>
+</div>
 </div><div class="column" style="width:50%;">
 <div class="grafico-ro">
 <div id="ro-gamma1">
@@ -2164,15 +2241,15 @@ IO.roRegion("ro-gamma1", Object.assign({ modo: "estatico", rho: 0.1, gamma: 1 },
 <h2>La protección: las <span class="math inline">\Gamma</span> mayores desviaciones</h2>
 <div class="notacion">
 <ul>
-<li><span class="math inline">\hat a_j |x_j|</span> desviación del plan</li>
+<li><span class="math inline">\hat a_j x_j</span> desviación del plan</li>
 <li><span class="math inline">\Gamma</span> presupuesto</li>
 <li><span class="math inline">\beta(\mathbf{x}, \Gamma)</span> protección</li>
 </ul>
 </div>
-<p>Con un plan <span class="math inline">\mathbf{x}</span> fijo, cada coeficiente puede añadir como mucho <span class="math inline">\hat a_j |x_j|</span> a la restricción: es su <strong>desviación</strong>.</p>
+<p>Con un plan <span class="math inline">\mathbf{x} \ge \mathbf{0}</span> fijo, el coeficiente <span class="math inline">j</span> puede añadir como mucho <span class="math inline">\hat a_j x_j</span> a la restricción: es su <strong>desviación</strong>.</p>
 <div class="fragment">
 <div class="definicion" data-titulo="Función de protección">
-<p>Con <span class="math inline">\Gamma</span> entero, <span class="math inline">\beta(\mathbf{x}, \Gamma)</span> es la suma de las <span class="math inline">\Gamma</span> <strong>mayores</strong> desviaciones <span class="math inline">\hat a_j |x_j|</span>. La restricción robusta es <span class="math display">
+<p>Con <span class="math inline">\Gamma</span> entero, <span class="math inline">\beta(\mathbf{x}, \Gamma)</span> es la suma de las <span class="math inline">\Gamma</span> <strong>mayores</strong> desviaciones <span class="math inline">\hat a_j x_j</span>. La restricción robusta es <span class="math display">
 \sum_j \bar a_j x_j + \beta(\mathbf{x}, \Gamma) \le b.
 </span></p>
 </div>
@@ -2221,18 +2298,29 @@ IO.roRegion("ro-gamma1", Object.assign({ modo: "estatico", rho: 0.1, gamma: 1 },
 </section>
 <section id="el-truco-del-umbral" class="slide level2">
 <h2>El truco del umbral</h2>
+<p>La dificultad es saber cuáles son las <span class="math inline">\Gamma</span> mayores. El truco es no decidirlo:</p>
+<ol type="1">
+<li>Se elige un <strong>umbral</strong> <span class="math inline">z</span> y se reservan <span class="math inline">z</span> litros por cada una de las <span class="math inline">\Gamma</span> desviaciones que pueden darse: <span class="math inline">\Gamma z</span> litros.</li>
+<li>Si una desviación pasa de <span class="math inline">z</span>, se añade lo que se pasa: su <strong>exceso</strong> <span class="math inline">p_j</span>.</li>
+</ol>
+<div id="ro-umbral">
+
+</div>
+<script>
+IO.roUmbral("ro-umbral", { d: [60, 40, 30, 10], gamma: 2, z: 30, zmax: 70, unidad: "L" });
+</script>
+</section>
+<section id="el-mejor-umbral-da-justo-la-protección" class="slide level2">
+<h2>El mejor umbral da justo la protección</h2>
 <div class="notacion abajo">
 <ul>
 <li><span class="math inline">\Gamma</span> presupuesto</li>
 <li><span class="math inline">z</span> umbral</li>
 <li><span class="math inline">p_j</span> exceso de <span class="math inline">j</span> sobre <span class="math inline">z</span></li>
-<li><span class="math inline">\beta</span> protección</li>
 </ul>
 </div>
-<p>Se elige un <strong>umbral</strong> <span class="math inline">z</span>. Se paga <span class="math inline">z</span> por cada uno de los <span class="math inline">\Gamma</span> puestos y, además, lo que cada desviación pase del umbral, <span class="math inline">p_j = \max\{\hat a_j|x_j| - z,\ 0\}</span>.</p>
 <div class="columns">
-<div class="column" style="width:52%;">
-<div class="fragment">
+<div class="column" style="width:45%;">
 <p>Desviaciones 60, 40, 30, 10 y <span class="math inline">\Gamma = 2</span>:</p>
 <table class="caption-top">
 <thead>
@@ -2276,14 +2364,16 @@ IO.roRegion("ro-gamma1", Object.assign({ modo: "estatico", rho: 0.1, gamma: 1 },
 </tr>
 </tbody>
 </table>
-</div>
-</div><div class="column" style="width:48%;">
+</div><div class="column" style="width:55%;">
 <div class="fragment">
-<p>Cualquier umbral da <strong>al menos</strong> la protección.</p>
+<p><strong>El total nunca se queda corto</strong>: cada una de las <span class="math inline">\Gamma</span> mayores tiene su reserva <span class="math inline">z</span> y, si pasa, su exceso.</p>
 </div>
 <div class="fragment">
-<p>El mejor umbral (entre la segunda y la tercera desviación) da <strong>justo</strong> la protección: <span class="math display">
-\beta(\mathbf{x}, \Gamma) = \min_{z \ge 0}\ \Big\{ \Gamma z + \sum_j p_j \Big\}.
+<p><strong>Y es justo</strong> si <span class="math inline">z</span> está entre la desviación número <span class="math inline">\Gamma</span> y la siguiente: ni sobra reserva ni se pagan excesos de las demás.</p>
+</div>
+<div class="fragment">
+<p>Por eso la protección es el total con el mejor umbral: <span class="math display">
+\beta(\mathbf{x}, \Gamma) = \min_{z \ge 0}\ \Big\{ \Gamma z + \sum_j \underbrace{\max\{\hat a_j x_j - z,\ 0\}}_{p_j} \Big\}.
 </span></p>
 </div>
 </div></div>
@@ -2297,9 +2387,8 @@ IO.roRegion("ro-gamma1", Object.assign({ modo: "estatico", rho: 0.1, gamma: 1 },
 <li><span class="math inline">z</span> umbral; <span class="math inline">p_j</span> exceso</li>
 </ul>
 </div>
-<p>Una fila incierta con <span class="math inline">\mathbf{x} \ge \mathbf{0}</span>, escrita con el umbral:</p>
 <div class="teorema" data-titulo="Bertsimas y Sim (2004), teorema 1">
-<p><span class="math display">
+<p>Si <span class="math inline">\mathbf{x} \ge \mathbf{0}</span> y la fila tiene presupuesto <span class="math inline">\Gamma</span>, la contrapartida robusta equivale a este PL: <span class="math display">
 \begin{aligned}
 \max\ &amp; \mathbf{c}^\top\mathbf{x}\\
 \text{s.a.}\ &amp; \textstyle\sum_j \bar a_j x_j + \Gamma z + \sum_j p_j \le b\\
@@ -2309,15 +2398,38 @@ IO.roRegion("ro-gamma1", Object.assign({ modo: "estatico", rho: 0.1, gamma: 1 },
 </span></p>
 </div>
 <div class="fragment">
-<p><span class="math inline">z</span> y <span class="math inline">p_j</span> son <strong>variables</strong>: el solver las elige junto con el plan. <span class="math inline">\Gamma</span> es un <strong>dato</strong>, y por eso <span class="math inline">\Gamma z</span> es lineal. En la quesería con <span class="math inline">\Gamma = 1</span> da el mismo plan: <span class="math inline">(55, 75)</span> y 465 €.</p>
+<p>No hace falta escribir el mínimo. Si <strong>algún</strong> umbral cumple la restricción, el mejor también la cumple, y el mejor da justo la protección.</p>
 </div>
 <div class="fragment">
-<div class="observacion">
-<p>El umbral no es un invento: es el <strong>dual</strong> del PL que define la protección (sección 1.7).</p>
-</div>
+<p><span class="math inline">z</span> y <span class="math inline">p_j</span> son <strong>variables</strong>: las elige el solver junto con el plan. <span class="math inline">\Gamma</span> es un <strong>dato</strong>, y por eso <span class="math inline">\Gamma z</span> es lineal. En la quesería con <span class="math inline">\Gamma = 1</span> da el mismo plan: <span class="math inline">(55, 75)</span> y 465 €.</p>
 </div>
 </section>
-<section id="la-región-robusta-en-movimiento" class="slide level2">
+<section id="si-la-restricción-es-ge" class="slide level2">
+<h2>Si la restricción es «<span class="math inline">\ge</span>»</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">\Gamma</span> presupuesto</li>
+<li><span class="math inline">z</span> umbral; <span class="math inline">p_j</span> exceso</li>
+</ul>
+</div>
+<p>En una restricción «<span class="math inline">\ge</span>», lo peligroso es quedarse corto: la protección <strong>se resta</strong>. <span class="math display">
+\sum_j \bar a_j x_j - \Gamma z - \sum_j p_j \ge b, \qquad p_j \ge \hat a_j\, x_j - z, \qquad z,\ p_j \ge 0.
+</span></p>
+<div class="fragment">
+<p>Ejemplo: un pienso que pide <strong>al menos</strong> un 16 % de proteína. Lo malo es que los ingredientes traigan menos de lo previsto.</p>
+</div>
+</section>
+<section id="el-horno-con-presupuesto" class="slide level2 pizarra" data-subseccion="Practicar el presupuesto">
+<h2>El horno, con presupuesto</h2>
+<p><span class="ref-hoja">Hoja 3 · ejercicio 4.1 · apartado f</span></p>
+<div class="denso">
+<p>Un taller de cerámica cuece jarrones y platos por lotes. Cada lote de jarrones deja un margen de 40 € y cada lote de platos, 30 €. El horno está disponible 150 h a la semana y el esmalte da para 60 lotes en total. Un lote de jarrones necesita 3 h de horno y uno de platos, 2 h, pero son tiempos nominales: según la carga y la humedad, el de los jarrones puede ser cualquier valor entre 2,5 y 3,5 h, y el de los platos, entre 1,75 y 2,25 h. Sean <span class="math inline">x_1</span> y <span class="math inline">x_2</span> los lotes de jarrones y de platos.</p>
+<ol start="6" type="a">
+<li>Protege la restricción del horno con un presupuesto de incertidumbre <span class="math inline">\Gamma = 1</span> y resuelve el problema gráficamente. ¿Cuál es ahora el precio de la robustez? ¿Por qué sale el mismo plan que si solo fuera incierto el tiempo de los jarrones (apartado e)?</li>
+</ol>
+</div>
+</section>
+<section id="la-región-robusta-en-movimiento" class="slide level2" data-subseccion="Precio de la robustez">
 <h2>La región robusta, en movimiento</h2>
 <div class="notacion">
 <ul>
@@ -2376,6 +2488,7 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 <div class="fragment">
 <p>Con <span class="math inline">\Gamma = 1</span>, la quesería renuncia a 15 € al día (un 3,1 %) y la probabilidad de quedarse sin leche baja del 50 % a menos del 5 %.</p>
 </div>
+<p><span class="fuente">Falta leche: con cada coeficiente uniforme e independiente en su intervalo. Con otra distribución, los porcentajes cambian.</span></p>
 </section>
 <section id="la-quesería-con-cuatro-quesos-en-código" class="slide level2" data-subseccion="Con software">
 <h2>La quesería con cuatro quesos, en código</h2>
@@ -2391,7 +2504,7 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 <span id="cb7-6"><a aria-hidden="true" tabindex="-1"></a>robusto <span class="ot">&lt;-</span> <span class="cf">function</span>(G) {      <span class="co"># contrapartida robusta con presupuesto G</span></span>
 <span id="cb7-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">MIPModel</span>() <span class="sc">|&gt;</span></span>
 <span id="cb7-8"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_variable</span>(x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>                                <span class="co"># kg de cada queso</span></span>
-<span id="cb7-9"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_variable</span>(z, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> <span class="fu">add_variable</span>(p[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>   <span class="co"># protección</span></span>
+<span id="cb7-9"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_variable</span>(z, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> <span class="fu">add_variable</span>(p[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">lb =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span>   <span class="co"># umbral y excesos</span></span>
 <span id="cb7-10"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">set_objective</span>(<span class="fu">sum_over</span>(ben[j] <span class="sc">*</span> x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>), <span class="st">"max"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb7-11"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_constraint</span>(<span class="fu">sum_over</span>(a[j] <span class="sc">*</span> x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">+</span> G <span class="sc">*</span> z <span class="sc">+</span> <span class="fu">sum_over</span>(p[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">&lt;=</span> <span class="dv">1100</span>) <span class="sc">|&gt;</span></span>
 <span id="cb7-12"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_constraint</span>(z <span class="sc">+</span> p[j] <span class="sc">&gt;=</span> ah[j] <span class="sc">*</span> x[j], <span class="at">j =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
@@ -2418,8 +2531,8 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 <span id="cb8-9"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> robusto(G):</span>
 <span id="cb8-10"><a aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> pyo.ConcreteModel()</span>
 <span id="cb8-11"><a aria-hidden="true" tabindex="-1"></a>    m.x <span class="op">=</span> pyo.Var(Q, within<span class="op">=</span>pyo.NonNegativeReals)   <span class="co"># kg de cada queso</span></span>
-<span id="cb8-12"><a aria-hidden="true" tabindex="-1"></a>    m.z <span class="op">=</span> pyo.Var(within<span class="op">=</span>pyo.NonNegativeReals)      <span class="co"># protección</span></span>
-<span id="cb8-13"><a aria-hidden="true" tabindex="-1"></a>    m.p <span class="op">=</span> pyo.Var(Q, within<span class="op">=</span>pyo.NonNegativeReals)</span>
+<span id="cb8-12"><a aria-hidden="true" tabindex="-1"></a>    m.z <span class="op">=</span> pyo.Var(within<span class="op">=</span>pyo.NonNegativeReals)      <span class="co"># umbral</span></span>
+<span id="cb8-13"><a aria-hidden="true" tabindex="-1"></a>    m.p <span class="op">=</span> pyo.Var(Q, within<span class="op">=</span>pyo.NonNegativeReals)   <span class="co"># exceso sobre el umbral</span></span>
 <span id="cb8-14"><a aria-hidden="true" tabindex="-1"></a>    m.obj <span class="op">=</span> pyo.Objective(expr<span class="op">=</span><span class="bu">sum</span>(ben[j] <span class="op">*</span> m.x[j] <span class="cf">for</span> j <span class="kw">in</span> Q), sense<span class="op">=</span>pyo.maximize)</span>
 <span id="cb8-15"><a aria-hidden="true" tabindex="-1"></a>    m.leche <span class="op">=</span> pyo.Constraint(expr<span class="op">=</span><span class="bu">sum</span>(a[j] <span class="op">*</span> m.x[j] <span class="cf">for</span> j <span class="kw">in</span> Q) <span class="op">+</span> G <span class="op">*</span> m.z <span class="op">+</span> <span class="bu">sum</span>(m.p[j] <span class="cf">for</span> j <span class="kw">in</span> Q) <span class="op">&lt;=</span> <span class="dv">1100</span>)</span>
 <span id="cb8-16"><a aria-hidden="true" tabindex="-1"></a>    m.prot <span class="op">=</span> pyo.Constraint(Q, rule<span class="op">=</span><span class="kw">lambda</span> m, j: m.z <span class="op">+</span> m.p[j] <span class="op">&gt;=</span> ah[j] <span class="op">*</span> m.x[j])</span>
@@ -2469,7 +2582,7 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 <p>Con <span class="math inline">\Gamma = 0</span> y <span class="math inline">\Gamma = 4</span> salen los planes de la quesería con dos quesos. Entre medias, el plan <strong>reparte</strong> la leche entre los cuatro quesos: así ninguna desviación pesa demasiado.</p>
 </div>
 <div class="fragment">
-<p>El beneficio baja de 480 a 460 € al crecer <span class="math inline">\Gamma</span>, cada vez más despacio: es la curva del precio de la robustez.</p>
+<p>El beneficio baja de 480 a 460 € al crecer <span class="math inline">\Gamma</span>. Aquí, cada unidad más de <span class="math inline">\Gamma</span> cuesta menos que la anterior.</p>
 </div>
 </section>
 <section id="dos-maneras-de-tratar-la-incertidumbre" class="slide level2" data-subseccion="Robusta frente a estocástica">
@@ -2485,7 +2598,7 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 <tr class="header">
 <th style="text-align: left;"></th>
 <th style="text-align: left;">Estocástica (dos etapas)</th>
-<th style="text-align: left;">Robusta</th>
+<th style="text-align: left;">Robusta (básica, con conjunto <span class="math inline">\mathcal{U}</span>)</th>
 </tr>
 </thead>
 <tbody>
@@ -2523,23 +2636,6 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 </table>
 </div>
 </section>
-<section id="cuándo-usar-cada-una" class="slide level2">
-<h2>Cuándo usar cada una</h2>
-<p><strong>Estocástica</strong>, cuando:</p>
-<ul>
-<li>hay datos para estimar las probabilidades;</li>
-<li>la decisión se repite muchas veces y lo que importa es la media;</li>
-<li>se puede corregir después (hay recurso).</li>
-</ul>
-<div class="fragment">
-<p><strong>Robusta</strong>, cuando:</p>
-<ul>
-<li>no hay probabilidades fiables, pero sí rangos;</li>
-<li>incumplir no es admisible (seguridad, normativa, contratos);</li>
-<li>la decisión se toma una vez y el peor caso importa más que la media.</li>
-</ul>
-</div>
-</section>
 <section id="cómo-se-aplica" class="slide level2">
 <h2>Cómo se aplica</h2>
 <div class="algoritmo" data-titulo="Optimización robusta en la práctica">
@@ -2550,53 +2646,6 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 <li>Escribir la contrapartida robusta y resolverla.</li>
 <li>Evaluar el plan robusto. Si es demasiado prudente, volver a 2 con un conjunto más pequeño (o un <span class="math inline">\Gamma</span> menor).</li>
 </ol>
-</div>
-</section>
-<section id="robusto-por-escenarios" class="slide level2">
-<h2>Robusto por escenarios</h2>
-<div class="notacion">
-<ul>
-<li><span class="math inline">\xi^s</span> escenario <span class="math inline">s</span></li>
-<li><span class="math inline">f(\mathbf{x}, \xi^s)</span> beneficio en <span class="math inline">s</span></li>
-<li><span class="math inline">t</span> peor beneficio (auxiliar)</li>
-</ul>
-</div>
-<p>Con un conjunto finito de escenarios, pero sin fiarse de sus probabilidades: <strong>maximizar el peor caso</strong>. <span class="math display">
-\max_{\mathbf{x}}\ \min_{s = 1, \dots, S}\ f(\mathbf{x}, \xi^s)
-\quad\Longrightarrow\quad
-\max_{\mathbf{x},\, t}\ t \quad \text{s.a.} \quad t \le f(\mathbf{x}, \xi^s),\ \ s = 1, \dots, S.
-</span></p>
-<div class="fragment">
-<p>La panadería de la sección 3.1 (beneficio en €):</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Barras <span class="math inline">x</span></th>
-<th style="text-align: center;">Peor caso</th>
-<th style="text-align: center;">Media</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">50</td>
-<td style="text-align: center;"><strong>35</strong></td>
-<td style="text-align: center;">35</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">100</td>
-<td style="text-align: center;">25</td>
-<td style="text-align: center;">56,5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">150</td>
-<td style="text-align: center;">15</td>
-<td style="text-align: center;"><strong>60</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="fragment">
-<p>El robusto hornea 50 barras (35 € seguros); el estocástico, 150 (60 € en media).</p>
 </div>
 </section>
 <section id="section-6" class="slide level2 cierre">
@@ -2666,18 +2715,72 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 </div>
 <div class="fragment">
 <ul>
-<li>El valor medio <strong>promete</strong> 118.600 €, pero en los tres años da 107.240 € de media. El estocástico da lo que promete.</li>
+<li>El valor medio <strong>promete</strong> 118.600 €, pero en los tres años da 107.240 € de media. El estocástico da lo que promete, evaluado con esos mismos tres años.</li>
 <li>El estocástico gana 1.150 € al año en media: es el <strong>VSS</strong>.</li>
 </ul>
 </div>
 <p><span class="fuente">Superficies en hectáreas; media con los tres escenarios. Fuente: Birge y Louveaux (2011), tablas 2 y 5.</span></p>
 </section>
-<section id="el-tercer-plan-robusto-por-escenarios" class="slide level2">
-<h2>El tercer plan: robusto por escenarios</h2>
+<section id="robusto-por-escenarios" class="slide level2">
+<h2>Robusto por escenarios</h2>
 <div class="notacion">
 <ul>
-<li><span class="math inline">x_i</span> ha del cultivo <span class="math inline">i</span></li>
-<li><span class="math inline">w_{is}</span> vende; <span class="math inline">y_{is}</span> compra</li>
+<li><span class="math inline">\xi^s</span> escenario <span class="math inline">s</span></li>
+<li><span class="math inline">f(\mathbf{x}, \xi^s)</span> beneficio en <span class="math inline">s</span></li>
+<li><span class="math inline">t</span> peor beneficio (auxiliar)</li>
+</ul>
+</div>
+<p>Con un conjunto finito de escenarios, pero sin fiarse de sus probabilidades: <strong>maximizar el peor caso</strong>. <span class="math display">
+\max_{\mathbf{x}}\ \min_{s = 1, \dots, S}\ f(\mathbf{x}, \xi^s)
+\quad\Longrightarrow\quad
+\max_{\mathbf{x},\, t}\ t \quad \text{s.a.} \quad t \le f(\mathbf{x}, \xi^s),\ \ s = 1, \dots, S.
+</span></p>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div class="fragment">
+<p>La panadería (3.1), en €:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Barras <span class="math inline">x</span></th>
+<th style="text-align: center;">Peor caso</th>
+<th style="text-align: center;">Media</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">50</td>
+<td style="text-align: center;"><strong>35</strong></td>
+<td style="text-align: center;">35</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">56,5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;"><strong>60</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:58%;">
+<div class="fragment">
+<p>El robusto hornea 50 barras (35 € seguros); el estocástico, 150 (60 € en media).</p>
+</div>
+<div class="fragment">
+<p>Aquí <strong>sí hay recurso</strong>: <span class="math inline">f</span> ya incluye la segunda etapa (vender, cuando se conoce la demanda). Frente al estocástico solo cambia el criterio: el peor escenario en lugar de la media.</p>
+</div>
+</div></div>
+</section>
+<section id="el-tercer-plan-el-agricultor-robusto" class="slide level2">
+<h2>El tercer plan: el agricultor robusto</h2>
+<div class="notacion abajo">
+<ul>
+<li><span class="math inline">x_i</span> siembra; <span class="math inline">w_{is}</span> vende; <span class="math inline">y_{is}</span> compra</li>
+<li><span class="math inline">w_{3s}</span>, <span class="math inline">w_{4s}</span> remolacha a 36 y a 10 €</li>
 <li><span class="math inline">s</span> 1 bueno, 2 medio, 3 malo</li>
 </ul>
 </div>
@@ -2721,15 +2824,10 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 <h2>Menos conservador: un presupuesto</h2>
 <p>Conjunto de incertidumbre: cada rendimiento entre el 80 % y el 120 % de su media, y <strong>como mucho <span class="math inline">\Gamma</span> cultivos</strong> se apartan de la media a la vez.</p>
 <div class="fragment">
-<table class="caption-top" style="width:100%;">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-</colgroup>
+<p>El peor caso es siempre <span class="math inline">\Gamma</span> cultivos al 80 %. Con <span class="math inline">\Gamma = 1</span> son tres escenarios, con un cultivo malo en cada uno, y se resuelve el mismo PL con <span class="math inline">t</span>.</p>
+</div>
+<div class="fragment denso">
+<table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: center;"><span class="math inline">\Gamma</span></th>
@@ -2737,7 +2835,7 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 <th style="text-align: center;">Maíz</th>
 <th style="text-align: center;">Remolacha</th>
 <th style="text-align: center;">Garantiza</th>
-<th style="text-align: center;">Media (3 escenarios)</th>
+<th style="text-align: center;">Media (3 años)</th>
 </tr>
 </thead>
 <tbody>
@@ -2777,7 +2875,7 @@ IO.roRegion("ro-interactivo", Object.assign({ modo: "interactivo", rho: 0.1, gam
 </table>
 </div>
 <div class="fragment">
-<p><span class="math inline">\Gamma = 0</span> es el plan del valor medio; <span class="math inline">\Gamma = 3</span>, el robusto anterior. Con <span class="math inline">\Gamma</span> se elige cuánto proteger.</p>
+<p><span class="math inline">\Gamma = 0</span> es el plan del valor medio; <span class="math inline">\Gamma = 3</span>, el robusto anterior. La garantía vale <strong>solo dentro del conjunto</strong>: si fallan los tres cultivos, el plan de <span class="math inline">\Gamma = 1</span> gana 57.440 €, no 77.040.</p>
 </div>
 <p><span class="fuente">Presupuesto de incertidumbre: Bertsimas y Sim (2004).</span></p>
 </section>
@@ -2852,7 +2950,7 @@ medio        120.0 80.0 300.0 148000 118600 55120 107240
 estocástico  170.0 80.0 250.0 167000 109350 48820 108390
 robusto      100.0 25.0 375.0 113250  86600 59950  86600
 robusto Γ=1   80.0 80.0 340.0 132800 105200 57440  98480
-muestreo 200 135.6 84.1 280.2 155302 114719 52976 107666
+muestreo 200 132.8 87.2 279.9 155257 114492 53202 107650
 
 </code></pre>
 </div>
@@ -2979,7 +3077,7 @@ muestreo 200   132.8   87.2  279.9  155257  114492   53202  107650
 <div class="fragment">
 <ul>
 <li>Rendimientos <strong>independientes</strong>, cada uno <strong>uniforme</strong> entre el 80 % y el 120 % de su media (Birge y Louveaux, §1.1d).</li>
-<li><span class="math inline">N = 10.000</span> años simulados, <strong>los mismos</strong> para todos los planes.</li>
+<li><span class="math inline">N = 10.000</span> años, sorteados una vez y guardados en un CSV: <strong>los mismos</strong> para todos los planes.</li>
 <li>En cada año, la segunda etapa óptima: vender lo que sobra, comprar lo que falta.</li>
 </ul>
 </div>
@@ -3002,8 +3100,8 @@ muestreo 200   132.8   87.2  279.9  155257  114492   53202  107650
 <span id="cb17-7"><a aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb17-8"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-9"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Fuera de muestra: rendimientos independientes, uniformes entre el 80 % y el 120 % (B&amp;L §1.1d)</span></span>
-<span id="cb17-10"><a aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
-<span id="cb17-11"><a aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(<span class="dv">3</span> <span class="sc">*</span> N, <span class="fl">0.8</span>, <span class="fl">1.2</span>), <span class="at">ncol =</span> <span class="dv">3</span>) <span class="sc">*</span> <span class="fu">rep</span>(rend, <span class="at">each =</span> N)  <span class="co"># los mismos años para todos</span></span>
+<span id="cb17-10"><a aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="fu">unname</span>(<span class="fu">as.matrix</span>(<span class="fu">read.csv</span>(<span class="st">"caso_evaluacion.csv"</span>)))   <span class="co"># una fila por año; los mismos para todos</span></span>
+<span id="cb17-11"><a aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="fu">nrow</span>(R)</span>
 <span id="cb17-12"><a aria-hidden="true" tabindex="-1"></a>mc <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(planes, <span class="cf">function</span>(x) { b <span class="ot">&lt;-</span> <span class="fu">beneficio</span>(x, R); h <span class="ot">&lt;-</span> <span class="fl">1.96</span> <span class="sc">*</span> <span class="fu">sd</span>(b) <span class="sc">/</span> <span class="fu">sqrt</span>(N)</span>
 <span id="cb17-13"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">media =</span> <span class="fu">mean</span>(b), <span class="at">ic_inf =</span> <span class="fu">mean</span>(b) <span class="sc">-</span> h, <span class="at">ic_sup =</span> <span class="fu">mean</span>(b) <span class="sc">+</span> h, <span class="at">desv =</span> <span class="fu">sd</span>(b),</span>
 <span id="cb17-14"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">P5 =</span> <span class="fu">unname</span>(<span class="fu">quantile</span>(b, <span class="fl">0.05</span>)), <span class="at">minimo =</span> <span class="fu">min</span>(b), <span class="st">"P(&lt;70000)"</span> <span class="ot">=</span> <span class="fu">mean</span>(b <span class="sc">&lt;</span> <span class="dv">70000</span>)) }))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3017,8 +3115,8 @@ muestreo 200   132.8   87.2  279.9  155257  114492   53202  107650
 <span id="cb18-6"><a aria-hidden="true" tabindex="-1"></a>            <span class="op">+</span> <span class="dv">36</span> <span class="op">*</span> np.minimum(prod[:, <span class="dv">2</span>], <span class="dv">6000</span>) <span class="op">+</span> <span class="dv">10</span> <span class="op">*</span> np.maximum(prod[:, <span class="dv">2</span>] <span class="op">-</span> <span class="dv">6000</span>, <span class="dv">0</span>))</span>
 <span id="cb18-7"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-8"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Fuera de muestra: rendimientos independientes, uniformes entre el 80 % y el 120 % (B&amp;L §1.1d)</span></span>
-<span id="cb18-9"><a aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">10_000</span></span>
-<span id="cb18-10"><a aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> rend <span class="op">*</span> rng.uniform(<span class="fl">0.8</span>, <span class="fl">1.2</span>, size<span class="op">=</span>(N, <span class="dv">3</span>))                   <span class="co"># los mismos años para todos los planes</span></span>
+<span id="cb18-9"><a aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> np.loadtxt(<span class="st">"caso_evaluacion.csv"</span>, delimiter<span class="op">=</span><span class="st">","</span>, skiprows<span class="op">=</span><span class="dv">1</span>)  <span class="co"># una fila por año; los mismos para todos</span></span>
+<span id="cb18-10"><a aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="bu">len</span>(T)</span>
 <span id="cb18-11"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k, x <span class="kw">in</span> planes.items():</span>
 <span id="cb18-12"><a aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> beneficio(x, T)</span>
 <span id="cb18-13"><a aria-hidden="true" tabindex="-1"></a>    med, sd <span class="op">=</span> b.mean(), b.std(ddof<span class="op">=</span><span class="dv">1</span>)</span>
@@ -3037,12 +3135,12 @@ muestreo 200   132.8   87.2  279.9  155257  114492   53202  107650
 <div id="tabset-8-1">
 <pre class="salida"><code>Monte Carlo, N = 10000 años
               media ic_inf ic_sup  desv    P5 minimo P(&lt;70000)
-medio        110211 109851 110571 18356 76746  55807     0.018
-estocástico  108857 108405 109308 23054 71815  49643     0.040
-robusto       86695  86496  86894 10148 69973  60379     0.050
-robusto Γ=1  102358 102111 102604 12582 79204  58125     0.010
-muestreo 200 111421 111005 111838 21242 75175  53708     0.024
-medio - estocástico: 1354  IC 95 % 1216 1493 
+medio        110093 109740 110446 18019 77652  57399     0.013
+estocástico  108636 108191 109081 22706 72558  51364     0.034
+robusto       86613  86417  86809 10002 70438  61015     0.045
+robusto Γ=1  102345 102104 102585 12271 80215  59787     0.007
+muestreo 200 111204 110795 111613 20872 76054  55542     0.017
+medio - estocástico: 1457  IC 95 % 1319 1596 
 
 </code></pre>
 </div>
@@ -3129,7 +3227,7 @@ medio - estocástico: 1457  IC 95 % [1319, 1596]
 <div class="fragment">
 <p>Sorpresa: <strong>el valor medio gana al estocástico</strong> en media, por 1.457 € al año (IC 95 %: 1.319–1.596 €).</p>
 </div>
-<p><span class="fuente">Euros; 10.000 años simulados con rendimientos independientes y uniformes (salida de Python).</span></p>
+<p><span class="fuente">Euros; 10.000 años simulados con rendimientos independientes y uniformes.</span></p>
 </section>
 <section id="la-distribución-del-beneficio" class="slide level2">
 <h2>La distribución del beneficio</h2>
@@ -3176,7 +3274,52 @@ medio - estocástico: 1457  IC 95 % [1319, 1596]
 <div class="fragment">
 <p>Cada plan estocástico es el mejor <strong>para sus escenarios</strong>. Si los escenarios exageran la incertidumbre, el plan se cubre de más.</p>
 </div>
-<p><span class="fuente">Euros. Varianza del factor de rendimiento: 0,0267 con los tres escenarios y 0,0133 con la uniforme.</span></p>
+<div class="fragment">
+<p>Con otra distribución, otro ganador: si los rendimientos variaran un ±25 %, ganaría el estocástico (108.125 € frente a 107.950).</p>
+</div>
+<p><span class="fuente">Euros. Desviación media del rendimiento: 13,3 % con los tres escenarios y 10 % con la uniforme.</span></p>
+</section>
+<section id="no-era-vss-0" class="slide level2">
+<h2>¿No era VSS ≥ 0?</h2>
+<p>En la sección 3.6, el plan estocástico nunca pierde en media frente al del valor medio. Aquí pierde.</p>
+<div class="fragment">
+<p>La propiedad compara los planes <strong>con la misma distribución</strong> con la que se calculó el estocástico:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">El plan estocástico se calcula con</th>
+<th style="text-align: left;">Se evalúa con</th>
+<th style="text-align: right;">Estocástico − valor medio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">los 3 escenarios</td>
+<td style="text-align: left;">los 3 escenarios</td>
+<td style="text-align: right;">+1.150 € (es el VSS)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">los 3 escenarios</td>
+<td style="text-align: left;">rendimientos uniformes</td>
+<td style="text-align: right;"><span class="acento"><strong>−1.450 €</strong></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rendimientos uniformes</td>
+<td style="text-align: left;">rendimientos uniformes</td>
+<td style="text-align: right;">+1.157 € (es el VSS)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment">
+<p>La propiedad no falla. Lo que falla es calcular con una distribución y vivir en otra.</p>
+</div>
+<p><span class="fuente">Medias exactas. El plan de la tercera fila es el de Birge y Louveaux, §1.1d.</span></p>
 </section>
 <section id="escenarios-que-representen-la-incertidumbre" class="slide level2">
 <h2>Escenarios que representen la incertidumbre</h2>
@@ -3185,24 +3328,24 @@ medio - estocástico: 1457  IC 95 % [1319, 1596]
 <p>Con 200 años muestreados, el modelo por escenarios (un PL de 1.203 variables) siembra <strong>132,8 ha de trigo, 87,2 de maíz y 279,9 de remolacha</strong>, muy cerca del óptimo de B&amp;L (135,83 / 85,07 / 279,10).</p>
 </div>
 <div class="fragment">
-<p>Fuera de muestra: <strong>111.204 €</strong> de media (IC 95 %: 110.795–111.613), el mejor de todos los planes. A solo 13 € del óptimo exacto.</p>
+<p>Fuera de muestra: <strong>111.204 €</strong> de media (IC 95 %: 110.795–111.613), el mejor de todos los planes. Su media exacta es 111.225 €, a 13 € del óptimo (111.237 €).</p>
 </div>
 </section>
 <section id="qué-enfoque-elegir" class="slide level2" data-subseccion="Elegir">
 <h2>Qué enfoque elegir</h2>
 <div class="fragment">
 <ul>
-<li><strong>Valor medio</strong>: si la incertidumbre es pequeña o el VSS lo es. Cuidado: promete más de lo que da.</li>
+<li><strong>Valor medio</strong>: si la incertidumbre es pequeña o el beneficio es casi lineal en los datos. Cuidado: promete más de lo que da.</li>
 </ul>
 </div>
 <div class="fragment">
 <ul>
-<li><strong>Estocástico</strong>: si se conoce bien la distribución y la decisión se repite muchos años. Cuenta la media, y los escenarios tienen que representar bien la incertidumbre.</li>
+<li><strong>Estocástico</strong>: si hay datos para estimar las probabilidades, la decisión se repite (cuenta la media) y se puede corregir después. Los escenarios tienen que representar bien la incertidumbre.</li>
 </ul>
 </div>
 <div class="fragment">
 <ul>
-<li><strong>Robusto</strong>: si no hay probabilidades fiables o un año malo no se puede permitir. Garantiza un mínimo; con <span class="math inline">\Gamma</span> se elige cuánto se paga por él.</li>
+<li><strong>Robusto</strong>: si solo hay rangos fiables, incumplir no es admisible (seguridad, contratos) o un mal año no se puede permitir. Garantiza un mínimo para todo dato del conjunto; con <span class="math inline">\Gamma</span> se elige cuánto se paga por él.</li>
 </ul>
 </div>
 <div class="fragment">

@@ -253,6 +253,8 @@
       m.innerHTML =
         `<span class="miga-seccion"><span class="num">${sec.num}</span>${sec.titulo}</span>` +
         (subAqui ? `<span class="miga-sep">·</span><span class="miga-sub"><span class="num">${subAqui.num}</span>${subAqui.nombre}</span>` : "");
+      // La línea va en mayúsculas por CSS; la ε se queda minúscula (en mayúscula parece una E)
+      if (!m.querySelector(".math, .katex")) m.innerHTML = m.innerHTML.replace(/ε/g, '<span class="sin-mayus">ε</span>');
       s.insertBefore(m, s.firstChild);
       if (subAqui) s.setAttribute("data-subseccion-num", subAqui.num);
     });
@@ -268,9 +270,69 @@
       });
       sc.el.appendChild(ol);
     });
+    // Etiquetas de los bloques formales con ε: mayúsculas escritas a mano, salvo la ε
+    document.querySelectorAll(".definicion[data-titulo*='ε'], .teorema[data-titulo*='ε'], .propiedad[data-titulo*='ε'], .algoritmo[data-titulo*='ε']").forEach((b) => {
+      b.setAttribute("data-titulo", b.getAttribute("data-titulo").replace(/[^ε]+/g, (t) => t.toUpperCase()));
+      b.classList.add("etiqueta-tal-cual");
+    });
+    // El código y las salidas, al mayor tamaño que quepa (con las fuentes ya cargadas)
+    const ajustar = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(IO.ajustarCodigo);
     if (window.Reveal && typeof window.Reveal.isReady === "function" && window.Reveal.isReady()) {
       window.Reveal.layout();
+      ajustar();
+    } else if (window.Reveal && window.Reveal.on) {
+      window.Reveal.on("ready", ajustar);
     }
+  };
+
+  // Tamaño del código y de las salidas: cada bloque crece hasta donde cabe en su slide
+  // (como mucho 21 px el código y 24 px las salidas), para que se lea desde el fondo del aula.
+  // Si no cabe con el tamaño de la hoja de estilos, encoge hasta 14 px; si aun así no cabe,
+  // se queda como está, con desplazamiento.
+  IO.ajustarCodigo = function () {
+    if (!window.Reveal) return;
+    const LIMITE = Reveal.getConfig().height - 40; // deja libre el pie
+    document.querySelectorAll(".reveal .slides section").forEach((s) => {
+      if (s.querySelector(":scope > section") || !s.querySelector("pre code")) return;
+      // Se muestra un momento (invisible) para medirla, con la pila que la contiene
+      const cadena = [s, s.parentElement.closest(".slides section")].filter(Boolean);
+      const previos = cadena.map((e) => [e.getAttribute("style"), e.hidden]);
+      cadena.forEach((e) => {
+        e.hidden = false;
+        e.style.setProperty("display", "block", "important");
+        e.style.visibility = "hidden";
+      });
+      const fondo = () => {
+        let y = 0;
+        s.querySelectorAll(":scope > *").forEach((e) => {
+          if (getComputedStyle(e).position === "absolute" || e.matches("aside, script, style")) return;
+          y = Math.max(y, e.offsetTop + e.offsetHeight);
+        });
+        return y;
+      };
+      const paneles = [...s.querySelectorAll(".tab-content > *")];
+      const grupos = paneles.length ? paneles : [s];
+      const estilos = paneles.map((p) => p.getAttribute("style"));
+      grupos.forEach((g) => {
+        paneles.forEach((p) => p.style.setProperty("display", p === g ? "block" : "none", "important"));
+        const bloques = [...g.querySelectorAll("pre code")];
+        if (!bloques.length) return;
+        const cabe = () => bloques[0].clientWidth > 0 && fondo() <= LIMITE && bloques.every((c) =>
+          c.scrollWidth <= c.clientWidth + 1 && c.scrollHeight <= c.clientHeight + 1);
+        bloques.forEach((c) => { c.style.fontSize = ""; });
+        const tope = bloques.map((c) => (c.closest(".sourceCode") ? 21 : 24));
+        for (let t = Math.max(...tope); t >= 14; t -= 0.5) {
+          bloques.forEach((c, i) => { c.style.fontSize = Math.min(t, tope[i]) + "px"; });
+          if (cabe()) return;
+        }
+        bloques.forEach((c) => { c.style.fontSize = ""; });
+      });
+      paneles.forEach((p, i) => { if (estilos[i] === null) p.removeAttribute("style"); else p.setAttribute("style", estilos[i]); });
+      cadena.forEach((e, i) => {
+        if (previos[i][0] === null) e.removeAttribute("style"); else e.setAttribute("style", previos[i][0]);
+        e.hidden = previos[i][1];
+      });
+    });
   };
 
   // Si Reveal ya está en marcha, que vuelva a leer los fragmentos creados por JS.

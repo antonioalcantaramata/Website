@@ -502,15 +502,15 @@ Almacén de 1500 unidades: coste = 38325.0
 </section>
 <section id="la-interpretación" class="level2">
 <h2 class="anchored" data-anchor-id="la-interpretación">La interpretación</h2>
-<p><strong>¿Cuánto cuesta el plan?</strong> <span class="math inline">Z^* = 39.725</span> € en seis meses: 15.500 € de horas extra (775 h a 20 €) y 24.225 € de almacén. El coste de almacenar es mayor que el de las horas extra. Esto no es un error: el modelo encuentra el mejor equilibrio entre adelantar producción y pagar horas extra.</p>
+<p><strong>¿Cuánto cuesta el plan?</strong> <span class="math inline">Z^* = 39.725</span> € en seis meses: 15.500 € de horas extra (775 h a 20 €) y 24.225 € de almacén. El coste de almacenar es mayor que el de las horas extra. No es un error. Para servir toda la demanda hacen falta 9.775 h de montaje y solo hay 9.000 normales: al menos 775 h extra son inevitables, y el plan usa justo esas. Lo que decide el modelo es en qué meses hacerlas y qué guardar en el almacén.</p>
 <p><strong>¿Cómo es el plan?</strong></p>
 <ul>
-<li>Los <strong>deshumidificadores</strong> se montan casi todos en enero y febrero (1.275 y 375 unidades) y se guardan para los meses siguientes. En marzo y en junio no se monta ninguno.</li>
+<li>Tres de cada cuatro <strong>deshumidificadores</strong> se montan en enero y febrero (1.275 y 375 de 2.200) y parte se guarda para los meses siguientes. En marzo y en junio no se monta ninguno.</li>
 <li>El <strong>aire</strong> se monta desde febrero por encima de su demanda, y el stock llega a 1.000 unidades en abril.</li>
 <li>Las <strong>horas extra</strong> solo se usan de abril a junio: 175 h en abril y el máximo, 300 h, en mayo y junio.</li>
 <li>El <strong>almacén</strong> se llena en marzo y abril (1.200 unidades).</li>
 </ul>
-<p>¿Por qué se adelantan sobre todo deshumidificadores? Guardar un deshumidificador cuesta 3 € al mes y ocupa 1 h de montaje: 3 € por hora adelantada y mes. Un aparato de aire cuesta 6 € y ocupa 1,5 h: 4 € por hora y mes. Adelantar deshumidificadores libera las horas de los meses punta más barato.</p>
+<p>¿Por qué se empieza adelantando deshumidificadores y se acaba guardando aire? Por hora de montaje adelantada, guardar deshumidificadores es más barato: 3 € al mes, frente a <span class="math inline">6/1{,}5 = 4</span> € del aire. Por eso en enero solo se adelantan deshumidificadores. Pero en mayo y junio casi toda la carga de trabajo es de aire, y en marzo y abril el almacén está lleno: cada plaza guarda 1,5 h de montaje si es de aire y solo 1 h si es de un deshumidificador. Al final de abril hay 1.000 aparatos de aire en el almacén y solo 200 deshumidificadores.</p>
 <p><strong>¿Cuánto vale una hora más de montaje?</strong> Lo dice el dual de la restricción de horas. El problema es de mínimo y la restricción es <span class="math inline">\le</span>, así que los duales son negativos: una hora más <strong>reduce</strong> el coste.</p>
 <ul>
 <li>En <strong>abril</strong> vale 20 €, justo el coste de la hora extra. En abril se usan horas extra sin llegar al máximo, y una hora normal más sustituye a una hora extra.</li>
@@ -519,7 +519,7 @@ Almacén de 1500 unidades: coste = 38325.0
 </ul>
 <p><strong>¿Y el almacén?</strong> Su dual solo es distinto de 0 en marzo (<span class="math inline">-6</span>) y abril (<span class="math inline">-3</span>), los meses en que está lleno. Una plaza más en marzo ahorraría 6 €.</p>
 <p><strong>¿Cuánto cuesta servir una unidad más?</strong> Lo dice el dual del balance: es el <strong>coste marginal</strong> de cada unidad de demanda. Un aparato de aire más en junio cuesta 45 €: hay que montarlo en junio, con 1,5 h que valen 30 € cada una. Un deshumidificador más en junio cuesta 29 €, y no 30 €. Sale más barato montarlo en mayo (26 €) y guardarlo un mes (3 €). El dual elige siempre la forma más barata de servir la unidad extra.</p>
-<p><strong>¿Compensa alquilar 300 plazas más de almacén?</strong> Con 1.500 plazas, el coste baja a 38.325 €: se ahorran <strong>1.400 €</strong>. Si el alquiler de esas plazas durante los seis meses cuesta menos de 1.400 €, compensa. Los duales del almacén no bastan para responder: solo valen para cambios pequeños, y con 300 plazas más el plan cambia. Para cambios grandes, lo seguro es volver a resolver.</p>
+<p><strong>¿Compensa alquilar 300 plazas más de almacén?</strong> Con 1.500 plazas, el coste baja a 38.325 €: se ahorran <strong>1.400 €</strong>. Si el alquiler de esas plazas durante los seis meses cuesta menos de 1.400 €, compensa. Los duales del almacén no bastan para responder: anuncian un ahorro de <span class="math inline">300 \cdot (6 + 3) = 2.700</span> €, casi el doble del real. Solo valen para cambios pequeños, y con 300 plazas más el plan cambia. Para cambios grandes, lo seguro es volver a resolver.</p>
 </section>
 <div class="column-screen page-columns portal-banda portal-banda-pagina page-full">
 <section id="para-practicar" class="level2 column-body">

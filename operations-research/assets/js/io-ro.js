@@ -17,7 +17,12 @@
        etiquetas: { nominal: [dx, dy, "end"], robusto: [dx, dy, "start"] }   (desplazamiento de los rótulos)
      }
    Salida: plan nominal y robusto, beneficio, precio de la robustez y probabilidad de que no baste el
-   recurso si cada coeficiente varía uniforme e independiente en su intervalo (área exacta). */
+   recurso si cada coeficiente varía uniforme e independiente en su intervalo (área exacta).
+
+   IO.roUmbral(id, { d: [60, 40, 30, 10], gamma: 2, z: 30, zmax: 70, unidad: "L" }): el truco del umbral.
+   Una barra por desviación (de mayor a menor). Se reservan z unidades para cada una de las gamma mayores y
+   se añade el exceso de toda desviación que pase de z; al lado, gamma·z, los excesos, el total y lo que
+   hay que cubrir (la suma de las gamma mayores). */
 (function () {
   "use strict";
   const IO = window.IO;
@@ -202,15 +207,19 @@
         rotulo(cfg.a, cfg.b, cfg.etIncierta, (cfg.nombreIncierta || "") + (conRobusta ? " (nominal)" : ""),
           conRobusta ? "etiqueta-restriccion nominal-ro" : "etiqueta-restriccion");
         if (conRobusta) {
-          const alto = (r) => (r.b - r.a[0] * X) / r.a[1];
-          const peor = rob.reduce((u, r) => (alto(r) < alto(u) ? r : u));   // la más baja a la derecha, donde va el rótulo
-          rotulo(peor.a, peor.b, cfg.etIncierta, (cfg.nombreIncierta || "") + " (robusta)", "etiqueta-restriccion activa", 27, true);
+          const xr = 0.03 * X, alto = (r) => (r.b - r.a[0] * xr) / r.a[1];
+          const peor = rob.reduce((u, r) => (alto(r) < alto(u) ? r : u));   // la más baja a la izquierda, donde va el rótulo
+          rotulo(peor.a, peor.b, xr, (cfg.nombreIncierta || "") + " (robusta)", "etiqueta-restriccion activa en-region", 27, true);
         }
       }
       // Recta de isobeneficio por el óptimo que se mira
       const zv = sol.z;
       const seg = segmento(cfg.c, zv, X, Y);
       if (seg) IO.s("line", { class: "iso acento", x1: D.sx(seg[0][0]), y1: D.sy(seg[0][1]), x2: D.sx(seg[1][0]), y2: D.sy(seg[1][1]) }, capa);
+      // Rótulo de la recta de beneficio, si cabe entre ella y la restricción más baja (en px del dibujo)
+      const xb = 0.75 * X, yb = (r) => (r.b - r.a[0] * xb) / r.a[1];
+      const hueco = Math.min(...(conRobusta ? rob : [{ a: cfg.a, b: cfg.b }]).map(yb)) - yb({ a: cfg.c, b: zv });
+      if (seg && D.sy(0) - D.sy(hueco) > 26) rotulo(cfg.c, zv, xb, "beneficio " + IO.num(zv, 2) + " €", "etiqueta-iso acento", -7, true);
       // Puntos
       if (conRobusta) {
         punto(nom.x, "optimo-nominal-ro", "nominal " + IO.punto(nom.x[0], nom.x[1], 2), et.nominal || [12, -16, "start"]);
@@ -255,5 +264,81 @@
     }
     pintar();
     return { nominal: nom };
+  };
+
+  // =====================================================================
+  // El truco del umbral
+  IO.roUmbral = function (id, cfg) {
+    const raiz = IO.contenedor(id);
+    const d = cfg.d.slice().sort((a, b) => b - a), G = cfg.gamma, n = d.length;
+    const ud = cfg.unidad ? " " + cfg.unidad : "";
+    const zmax = cfg.zmax || d[0] + 10;
+    const suma = (v) => v.reduce((a, b) => a + b, 0);
+    const cubrir = suma(d.slice(0, G));
+    let z = cfg.z;
+
+    const fila = IO.h("div", { class: "io-fila io-fila-umbral" }, raiz);
+    const zonaG = IO.h("div", { class: "io-umbral-grafico" }, fila);
+    const panel = IO.h("div", { class: "io-ro-panel" }, fila);
+    const W = 640, H = 400, m = { l: 14, r: 88, t: 34, b: 74 };
+    const svg = IO.s("svg", { class: "io-plot io-umbral-plot", viewBox: `0 0 ${W} ${H}`, role: "img",
+      "aria-label": "Una barra por desviación, el umbral z como línea horizontal, la reserva y los excesos" }, zonaG);
+    const paso = (W - m.l - m.r) / n, ancho = 0.8 * paso;
+    const bx = (j) => m.l + j * paso + (paso - ancho) / 2;
+    const sy = (v) => H - m.b - (v / zmax) * (H - m.t - m.b);
+    const capa = IO.s("g", {}, svg);
+
+    const deslizador = IO.deslizador(panel, {
+      tex: "z", texto: " umbral", min: 0, max: zmax, paso: 5, valor: z,
+      formato: (v) => IO.num(v, 0) + ud, aria: "umbral z",
+      alCambiar: (v) => { z = v; pintar(); },
+    });
+    const salida = IO.h("div", { class: "io-salida io-salida-ro io-salida-umbral" }, panel);
+
+    const rect = (cls, j, v0, v1) => { if (v1 > v0) IO.s("rect", { class: cls, x: bx(j), y: sy(v1), width: ancho, height: sy(v0) - sy(v1) }, capa); };
+    const texto = (cls, x, y, t, ancla) => IO.s("text", { class: cls, x, y, "text-anchor": ancla || "middle", text: t }, capa);
+    const centro = (j) => bx(j) + ancho / 2;
+
+    function pintar() {
+      capa.innerHTML = "";
+      const p = d.map((v) => Math.max(v - z, 0));
+      d.forEach((v, j) => {
+        if (j < G) {
+          rect("reserva", j, 0, Math.min(z, v));
+          rect("sobra", j, v, z);                    // reserva que pasa de la desviación
+        }
+        rect("exceso", j, z, v);
+        rect("barra", j, 0, v);
+        if (j < G && Math.min(z, v) >= 10) texto("rotulo-barra", centro(j), (sy(0) + sy(Math.min(z, v))) / 2 + 8, "reserva");
+        if (p[j] >= 10) texto("rotulo-barra claro", centro(j), (sy(z) + sy(v)) / 2 + 8, "exceso " + IO.num(p[j], 0));
+        if (j < G && z - v >= 10) texto("rotulo-barra", centro(j), (sy(v) + sy(z)) / 2 + 8, "sobra");
+        if (!(j < G && z > v)) texto("valor-barra", centro(j), sy(v) - 10, IO.num(v, 0) + ud);
+      });
+      // Eje y qué hay que cubrir
+      IO.s("line", { class: "base", x1: m.l, y1: sy(0), x2: W - m.r, y2: sy(0) }, capa);
+      d.forEach((v, j) => texto("num-eje", centro(j), sy(0) + 23, (j + 1) + ".ª"));
+      const yb = sy(0) + 34;
+      IO.s("line", { class: "llave", x1: bx(0), y1: yb, x2: bx(G - 1) + ancho, y2: yb }, capa);
+      texto("etiqueta-llave", bx(0), yb + 28, "lo que hay que cubrir: " + d.slice(0, G).join(" + ") + " = " + IO.num(cubrir, 0) + ud, "start");
+      // Umbral
+      IO.s("line", { class: "umbral", x1: m.l, y1: sy(z), x2: W - m.r + 6, y2: sy(z) }, capa);
+      texto("etiqueta-umbral", W - m.r + 12, sy(z) + 6, "z = " + IO.num(z, 0), "start");
+
+      // Cuentas
+      const ex = p.filter((v) => v > 0), sEx = suma(p), total = G * z + sEx, mas = total - cubrir;
+      let msj;
+      if (mas < 1e-9) msj = "Justo lo que hay que cubrir.";
+      else if (z < d[G]) {
+        const otras = d.map((v, j) => j).filter((j) => j >= G && p[j] > 0).map((j) => (j + 1) + ".ª");
+        msj = `${IO.num(mas, 0)}${ud} de más: el exceso de la ${otras.join(" y la ")}, que no ${otras.length > 1 ? "están" : "está"} entre las ${G} mayores.`;
+      } else msj = `${IO.num(mas, 0)}${ud} de más: la reserva pasa de la ${z > d[0] ? "1.ª y de la " : ""}${G}.ª desviación.`;
+      salida.innerHTML = '<table class="io-tabla-ro"><tbody>'
+        + `<tr><td>reserva ${IO.texHTML("\\Gamma z")}</td><td>${G} · ${IO.num(z, 0)}</td><td>${IO.num(G * z, 0)}${ud}</td></tr>`
+        + `<tr><td>excesos ${IO.texHTML("p_j")}</td><td>${ex.length > 1 ? ex.join(" + ") : ""}</td><td class="rob">${IO.num(sEx, 0)}${ud}</td></tr>`
+        + `<tr class="total"><td>total</td><td></td><td>${IO.num(total, 0)}${ud}</td></tr>`
+        + `</tbody></table><p class="mensaje${mas < 1e-9 ? " destacado" : ""}">${msj}</p>`;
+    }
+    pintar();
+    return { fijar(v) { deslizador.fijar(v); z = v; pintar(); } };
   };
 })();

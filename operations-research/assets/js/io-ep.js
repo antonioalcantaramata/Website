@@ -77,7 +77,7 @@
       // Plan del valor medio: lo que promete (media en el modelo) y lo que da
       IO.s("line", { class: "guia", x1: sx(media), y1: sy(ben(media, media)), x2: sx(media), y2: sy(E(media)) }, svg);
       IO.s("circle", { class: "punto-promete", cx: sx(media), cy: sy(ben(media, media)), r: 6 }, svg);
-      IO.s("text", { class: "etiqueta-plan", x: sx(media) - 8, y: sy(ben(media, media)) - 10, "text-anchor": "end", text: `promete ${IO.num(ben(media, media), 1)}` }, svg);
+      IO.s("text", { class: "etiqueta-plan", x: sx(media) - 8, y: sy(ben(media, media)) - (cfg.mostrarWS ? 30 : 10), "text-anchor": "end", text: `promete ${IO.num(ben(media, media), 1)}` }, svg);
       IO.s("circle", { class: "punto-da", cx: sx(media), cy: sy(E(media)), r: 6 }, svg);
       IO.s("text", { class: "etiqueta-plan", x: sx(media) + 10, y: sy(E(media)) + 20, text: `da ${IO.num(E(media), 1)}` }, svg);
       IO.s("circle", { class: "punto-mejor", cx: sx(mejor), cy: sy(vmejor), r: 6 }, svg);
@@ -185,7 +185,7 @@
       IO.s("line", { class: "linea-x", x1: sx(x), y1: sy(ymin), x2: sx(x), y2: sy(ymax) }, capa);
       IO.s("circle", { class: "punto-x", cx: sx(x), cy: sy(Qm(x)), r: 6 }, capa);
       let t = `<table class="io-tabla-ep"><thead><tr><th>Escenario</th><th>Prob.</th><th>Q(x, ξ<sup>s</sup>)</th></tr></thead><tbody>`;
-      D.forEach((d, i) => { t += `<tr><td>D = ${d}</td><td>${IO.num(P[i], 2)}</td><td>${IO.num(Qs(x, d), 2)}</td></tr>`; });
+      D.forEach((d, i) => { t += `<tr><td>ξ = ${d}</td><td>${IO.num(P[i], 2)}</td><td>${IO.num(Qs(x, d), 2)}</td></tr>`; });
       t += `</tbody></table><p>𝒬(${IO.num(x, 0)}) = ${IO.num(Qm(x), 2)} €</p><p class="destacado">Coste total: ${IO.num(c, 2)} · ${IO.num(x, 0)} + 𝒬 = ${IO.num(tot(x), 2)} €</p>`;
       salida.innerHTML = t;
     };
@@ -284,29 +284,46 @@
     const fila = IO.h("div", { class: "io-fila io-fila-ep" }, raiz);
     const zG = IO.h("div", { class: "io-ep-grafico" }, fila);
     const salida = IO.h("div", { class: "io-salida io-salida-ep" }, fila);
-    const W = 600, H = 380, M = { l: 70, r: 20, t: 40, b: 50 };
+    // Una fila por medida (WS, RP, EEV), con un punto sobre el eje de beneficio; entre filas, los
+    // tramos EVPI (de RP a WS) y VSS (de EEV a RP). El eje no empieza en 0: no son barras.
+    const W = 660, H = 380, M = { l: 196, r: 92, t: 20, b: 66 };
+    const e0 = 80000, e1 = 120000;
+    const sx = (z) => M.l + ((z - e0) / (e1 - e0)) * (W - M.l - M.r);
+    const yFila = [48, 158, 268], yEje = H - M.b;
     const pintar = (v) => {
       const fs = [1 + v, 1, 1 - v];
       const rp = mejor(fs), ws = fs.reduce((s, f) => s + mejor([f]).v, 0) / 3;
       const eev = fs.reduce((s, f) => s + ben([120, 80, 300], f), 0) / 3;
       zG.innerHTML = "";
-      const svg = IO.s("svg", { class: "io-plot", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "WS, RP y EEV" }, zG);
-      const y0 = 80000, y1 = 125000;
-      const { sx, sy } = ejes(svg, W, H, M, [[0, 3], [y0, y1]], ["", "beneficio esperado (€)"], { sinX: true });
-      const barras = [["Información perfecta (WS)", ws, "barra-ws"], ["Estocástico (RP)", rp.v, "barra-rp"], ["Valor medio (EEV)", eev, "barra-eev"]];
-      barras.forEach(([n, val, cl], i) => {
-        const xc = sx(i + 0.5), w = (sx(1) - sx(0)) * 0.5;
-        IO.s("rect", { class: cl, x: xc - w / 2, y: sy(val), width: w, height: sy(y0) - sy(val) }, svg);
-        IO.s("text", { class: "etiqueta-barra", x: xc, y: sy(val) - 8, "text-anchor": "middle", text: miles(val) }, svg);
-        IO.s("text", { class: "num-eje", x: xc, y: sy(y0) + 22, "text-anchor": "middle", text: n }, svg);
+      const svg = IO.s("svg", { class: "io-plot", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "WS, RP y EEV sobre un eje de beneficio, con los tramos EVPI y VSS" }, zG);
+      const g = IO.s("g", { class: "ejes" }, svg);
+      IO.s("line", { x1: sx(e0), y1: yEje, x2: sx(e1), y2: yEje }, g);
+      for (let z = e0; z <= e1; z += 10000) {
+        IO.s("line", { x1: sx(z), y1: yEje, x2: sx(z), y2: yEje + 5 }, g);
+        IO.s("text", { class: "num-eje", x: sx(z), y: yEje + 23, "text-anchor": "middle", text: miles(z) }, g);
+      }
+      IO.s("text", { class: "etiqueta-eje", x: sx(e1), y: H - 10, "text-anchor": "end", text: "beneficio esperado (€)" }, g);
+      const filas = [["Información perfecta", "WS", ws, "barra-ws"], ["Estocástico", "RP", rp.v, "barra-rp"], ["Valor medio", "EEV", eev, "barra-eev"]];
+      // Tramos entre filas: del valor menor al mayor
+      [["EVPI", rp.v, ws, 0], ["VSS", eev, rp.v, 1]].forEach(([n, z0, z1, i]) => {
+        const y = (yFila[i] + yFila[i + 1]) / 2;
+        IO.s("line", { class: "guia", x1: sx(z1), y1: yFila[i], x2: sx(z1), y2: y }, svg);
+        IO.s("line", { class: "guia", x1: sx(z0), y1: y, x2: sx(z0), y2: yFila[i + 1] }, svg);
+        IO.s("line", { x1: sx(z0), y1: y, x2: sx(z1), y2: y, style: "stroke: var(--io-acento); stroke-width: 5" }, svg);
+        IO.s("text", { class: "etiqueta-esperada", x: sx(z0) - 9, y: y + 6, "text-anchor": "end", text: `${n} ${miles(z1 - z0)} €` }, svg);
+      });
+      filas.forEach(([n, sig, z, cl], i) => {
+        IO.s("text", { class: "num-eje", x: 0, y: yFila[i] + 6, text: `${n} (${sig})` }, svg);
+        IO.s("circle", { class: cl, cx: sx(z), cy: yFila[i], r: 9, style: "fill-opacity: 1" }, svg);
+        IO.s("text", { class: "etiqueta-barra", x: sx(z) + 15, y: yFila[i] + 6, text: miles(z) }, svg);
       });
       salida.innerHTML =
         `<p>Rendimientos: ${IO.num(100 * (1 - v), 0)} %, 100 % y ${IO.num(100 * (1 + v), 0)} % de la media.</p>` +
         `<p>Siembra estocástica: ${IO.num(rp.x[0], 2)} / ${IO.num(rp.x[1], 2)} / ${IO.num(rp.x[2], 2)} ha.</p>` +
         `<p class="destacado">EVPI = WS − RP = ${miles(ws - rp.v)} €</p><p class="destacado">VSS = RP − EEV = ${miles(rp.v - eev)} €</p>` +
-        `<p class="io-nota">Máximo de beneficio: las diferencias, con el signo cambiado respecto a B&L.</p>`;
+        `<p class="io-nota">Máximo de beneficio: las diferencias, al revés que en un mínimo.</p>`;
     };
-    const d = IO.deslizador(controles, { tex: "v", texto: "", min: 0, max: 0.4, paso: 0.01, valor: cfg.v !== undefined ? cfg.v : 0.2, formato: (x) => IO.num(100 * x, 0) + " %", alCambiar: (x) => pintar(x) });
+    const d = IO.deslizador(controles, { tex: "v", texto: "", min: 0, max: 0.4, paso: 0.01, valor: cfg.v !== undefined ? cfg.v : 0.2, formato: (x) => IO.num(100 * x, 0) + "\u00a0%", alCambiar: (x) => pintar(x) });
     pintar(d.valor);
     return {};
   };

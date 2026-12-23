@@ -99,7 +99,7 @@
     code span.vs { color: #5c5850; } /* VerbatimString */
     code span.wa { color: #b5401c; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-6ec55785bec941a79be2dee0d848dc7b.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-dae2cca808bcf55db081790107b9cd96.css">
   <link rel="stylesheet" href="../../../assets/css/fuentes.css">
   <link rel="stylesheet" href="../../../assets/css/io-interactivos.css">
   <link rel="stylesheet" href="../../../assets/css/io-ro.css">
@@ -354,30 +354,8 @@ x_1,\ x_2 &amp;\ge 0 &amp;&amp; \text{(no negatividad)}
 <div class="fragment">
 <p>Los <strong>parámetros</strong> <span class="math inline">c_j</span>, <span class="math inline">a_{ij}</span> y <span class="math inline">b_i</span> son datos: beneficios o costes unitarios, consumos unitarios y recursos disponibles.</p>
 </div>
-</section>
-<section id="en-forma-matricial" class="slide level2">
-<h2>En forma matricial</h2>
-<div class="notacion">
-<ul>
-<li><span class="math inline">c_j</span> beneficio unitario</li>
-<li><span class="math inline">a_{ij}</span> consumo unitario de recurso</li>
-<li><span class="math inline">b_i</span> recurso disponible</li>
-</ul>
-</div>
-<p><span class="math display">
-\max\ Z = \mathbf{c}^\top\mathbf{x} \qquad \text{s.a.}\quad \mathbf{A}\mathbf{x} \le \mathbf{b},\quad \mathbf{x} \ge \mathbf{0}
-</span></p>
 <div class="fragment">
-<p>En el tostadero:</p>
-<p><span class="math display">
-\mathbf{c} = \begin{pmatrix} 4 \\ 3 \end{pmatrix},\qquad
-\mathbf{A} = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix},\qquad
-\mathbf{b} = \begin{pmatrix} 10 \\ 7 \\ 5 \end{pmatrix},\qquad
-\mathbf{x} = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
-</span></p>
-</div>
-<div class="fragment">
-<p>Cada <strong>fila</strong> de <span class="math inline">\mathbf{A}</span> es un recurso; cada <strong>columna</strong>, una actividad (un producto).</p>
+<p>Para abreviar, <span class="math inline">\mathbf{x} = (x_1, \dots, x_n)</span>, y <span class="math inline">\mathbf{x} \ge \mathbf{0}</span> significa que todas las variables son <span class="math inline">\ge 0</span>.</p>
 </div>
 </section>
 <section id="otras-formas-legítimas" class="slide level2">
@@ -390,12 +368,12 @@ x_1,\ x_2 &amp;\ge 0 &amp;&amp; \text{(no negatividad)}
 </div>
 <div class="fragment">
 <ul>
-<li>Restricciones <strong><span class="math inline">\ge</span></strong>: <span class="math inline">\ \mathbf{a}_i^\top\mathbf{x} \ge b_i \iff -\mathbf{a}_i^\top\mathbf{x} \le -b_i</span>.</li>
+<li>Restricciones <strong><span class="math inline">\ge</span></strong>: se cambian de signo, <span class="math inline">\ x_1 + x_2 \ge 4 \iff -x_1 - x_2 \le -4</span>.</li>
 </ul>
 </div>
 <div class="fragment">
 <ul>
-<li>Restricciones de <strong>igualdad</strong>: <span class="math inline">\ \mathbf{a}_i^\top\mathbf{x} = b_i \iff \mathbf{a}_i^\top\mathbf{x} \le b_i</span> y <span class="math inline">\mathbf{a}_i^\top\mathbf{x} \ge b_i</span>.</li>
+<li>Restricciones de <strong>igualdad</strong>: son dos a la vez, <span class="math inline">\ x_1 + x_2 = 4 \iff x_1 + x_2 \le 4</span> y <span class="math inline">x_1 + x_2 \ge 4</span>.</li>
 </ul>
 </div>
 <div class="fragment">
@@ -404,7 +382,7 @@ x_1,\ x_2 &amp;\ge 0 &amp;&amp; \text{(no negatividad)}
 </ul>
 </div>
 <div class="fragment">
-<p>Lo que <strong>no</strong> es PL: productos de variables, potencias, valores absolutos, condiciones «si… entonces» o variables enteras.</p>
+<p>Lo que <strong>no</strong> es PL: productos o cocientes de variables, potencias, valores absolutos, condiciones «si… entonces» o variables enteras. (Algunos casos se pueden reescribir en forma lineal.)</p>
 </div>
 </section>
 <section id="los-cuatro-supuestos-de-la-pl" class="slide level2" data-subseccion="Supuestos de la programación lineal">
@@ -456,7 +434,7 @@ x_1,\ x_2 &amp;\ge 0 &amp;&amp; \text{(no negatividad)}
 </tr>
 <tr class="even">
 <td style="text-align: left;">Aditividad</td>
-<td style="text-align: left;">Vender las dos mezclas juntas en un pack sube las ventas</td>
+<td style="text-align: left;">Las dos mezclas compiten: cuanto más Espresso se vende, más baja el precio del Filtro</td>
 <td style="text-align: left;">Modelos no lineales</td>
 </tr>
 <tr class="odd">
@@ -540,7 +518,7 @@ x_1,\ x_2 &amp;\ge 0 &amp;&amp; \text{(no negatividad)}
 </section>
 <section id="producir-hoy-para-vender-mañana" class="slide level2">
 <h2>Producir hoy para vender mañana</h2>
-<p>El tostadero planifica 4 semanas de Espresso. Puede tostar hasta 60 lotes por semana y guardar lotes de una semana a otra (2 € por lote y semana).</p>
+<p>Otro tostadero, industrial, planifica 4 semanas de una sola mezcla. Puede tostar hasta 60 lotes por semana y guardar lotes de una semana a otra (2 € por lote y semana).</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -583,8 +561,7 @@ I_{t-1} + x_t - d_t = I_t, \qquad t = 1, \dots, 4, \qquad I_0 = 0
 <h2>El modelo con índices</h2>
 <div class="notacion abajo">
 <ul>
-<li><span class="math inline">x_t</span> lotes tostados en la semana</li>
-<li><span class="math inline">I_t</span> inventario al final de la semana</li>
+<li><span class="math inline">x_t, I_t</span> lotes tostados, inventario</li>
 <li><span class="math inline">d_t, c_t</span> demanda y coste por lote</li>
 <li><span class="math inline">u_t, h</span> capacidad y coste de almacén</li>
 </ul>
@@ -603,42 +580,52 @@ x_t,\ I_t &amp;\ge 0, &amp;&amp; I_0 = 0
 <div class="fragment">
 <p>Solución: <span class="math inline">\mathbf{x} = (60, 60, 50, 30)</span> e <span class="math inline">(I_1, \dots, I_4) = (20, 10, 0, 0)</span>, con coste mínimo de 4.520 €.</p>
 </div>
+<div class="fragment">
+<p>En la semana 2 solo faltan 10 lotes. ¿Por qué se guardan 20 en la primera?</p>
+</div>
 </section>
-<section id="una-cartera-de-fondos" class="slide level2 pizarra" data-subseccion="Para practicar">
-<h2>Una cartera de fondos</h2>
-<p><span class="ref-hoja">Hoja 1 · ejercicio 1.4</span></p>
-<p>Una gestora reparte 1 M€ entre tres fondos:</p>
+<section id="de-la-frase-a-la-desigualdad" class="slide level2" data-subseccion="Traducir condiciones">
+<h2>De la frase a la desigualdad</h2>
+<p>Proporciones y medias, con los lotes de Espresso (<span class="math inline">x_1</span>) y de Filtro (<span class="math inline">x_2</span>) del primer tostadero:</p>
 <table class="caption-top">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Fondo</th>
-<th style="text-align: center;">Rentabilidad esperada</th>
-<th style="text-align: center;">Nivel de riesgo</th>
+<th style="text-align: left;">Se dice</th>
+<th style="text-align: center;">Se escribe</th>
+<th style="text-align: center;">En forma lineal</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">A (renta fija)</td>
-<td style="text-align: center;">3 %</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: left;">«Como mucho, el doble de Filtro que de Espresso»</td>
+<td style="text-align: center;"><span class="math inline">x_2 \le 2x_1</span></td>
+<td style="text-align: center;"><span class="math inline">-2x_1 + x_2 \le 0</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">B (mixto)</td>
-<td style="text-align: center;">5 %</td>
-<td style="text-align: center;">3</td>
+<td style="text-align: left;">«Al menos la mitad de los lotes, de Espresso»</td>
+<td style="text-align: center;"><span class="math inline">x_1 \ge \tfrac12 (x_1 + x_2)</span></td>
+<td style="text-align: center;"><span class="math inline">x_1 - x_2 \ge 0</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">C (renta variable)</td>
-<td style="text-align: center;">9 %</td>
-<td style="text-align: center;">6</td>
+<td style="text-align: left;">«Exactamente el 30 % de los lotes, de Filtro»</td>
+<td style="text-align: center;"><span class="math inline">x_2 = 0{,}3\,(x_1 + x_2)</span></td>
+<td style="text-align: center;"><span class="math inline">-0{,}3x_1 + 0{,}7x_2 = 0</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">«De media, no más de 1,6 h de tostadora por lote»</td>
+<td style="text-align: center;"><span class="math inline">\dfrac{2x_1 + x_2}{x_1 + x_2} \le 1{,}6</span></td>
+<td style="text-align: center;"><span class="math inline">0{,}4x_1 - 0{,}6x_2 \le 0</span></td>
 </tr>
 </tbody>
 </table>
-<p>Al menos el 30 % debe ir al fondo A y como mucho el 40 % al C. El riesgo medio de la cartera (ponderado por lo invertido) no puede pasar de 3,5.</p>
-<ol type="a">
-<li>Formula un modelo de PL que maximice la rentabilidad esperada.</li>
-<li>La restricción de riesgo medio parece no lineal. ¿Cómo se escribe de forma lineal?</li>
-</ol>
+<div class="fragment">
+<p>Un cociente de variables no es lineal. Si el denominador es positivo, se multiplica por él y deja de haber cociente.</p>
+</div>
 </section>
 <section id="section" class="slide level2 cierre">
 <h2></h2>
@@ -756,6 +743,9 @@ new IO.LP2D("g-iso", {
 <div class="fragment" data-fragment-index="3">
 <p>La última recta que todavía toca la región marca el óptimo.</p>
 </div>
+<div class="fragment" data-fragment-index="5">
+<p>Si se minimiza, son rectas de <strong>isocoste</strong> y se desplazan en el sentido en que <span class="math inline">Z</span> baja.</p>
+</div>
 </div></div>
 </section>
 <section id="solución-óptima-y-vértice" class="slide level2">
@@ -812,6 +802,8 @@ IO.graficoInteractivo("int-grafico", {
 </section>
 <section id="basta-con-mirar-los-vértices" class="slide level2">
 <h2>Basta con mirar los vértices</h2>
+<div class="columns">
+<div class="column" style="width:36%;">
 <table class="caption-top">
 <colgroup>
 <col style="width: 34%">
@@ -846,13 +838,19 @@ IO.graficoInteractivo("int-grafico", {
 </tr>
 </tbody>
 </table>
+</div><div class="column" style="width:64%;">
+<p>Al desplazar la recta, el último contacto con la región es una esquina o un lado entero. Y un lado también tiene esquinas.</p>
 <div class="fragment" data-fragment-index="6">
 <div class="teorema" data-titulo="Óptimo en un vértice">
 <p>Si un problema de PL tiene soluciones factibles y su región factible está acotada, tiene al menos una solución óptima, y <strong>la mejor solución en un vértice es óptima</strong>.</p>
 </div>
 </div>
+</div></div>
 <div class="fragment" data-fragment-index="7">
-<p>Pero el número de vértices crece muy deprisa con el tamaño del problema.</p>
+<p>Si la región no está acotada, puede no haber óptimo. Pero si lo hay, y <span class="math inline">\mathbf{x} \ge \mathbf{0}</span>, también hay un vértice óptimo.</p>
+</div>
+<div class="fragment" data-fragment-index="8">
+<p>El problema: el número de vértices crece muy deprisa con el tamaño del problema.</p>
 </div>
 </section>
 <section id="óptimos-múltiples" class="slide level2" data-subseccion="Casos especiales">
@@ -940,7 +938,7 @@ new IO.LP2D("g-infactible", {
 </div>
 <ol type="1">
 <li><strong>Óptimo único</strong>: una sola solución óptima, en un vértice.</li>
-<li><strong>Óptimos múltiples</strong>: infinitas soluciones óptimas, todas con el mismo <span class="math inline">Z^*</span>; al menos dos son vértices.</li>
+<li><strong>Óptimos múltiples</strong>: infinitas soluciones óptimas, todas con el mismo <span class="math inline">Z^*</span>. Si la región está acotada, al menos dos son vértices.</li>
 <li><strong><span class="math inline">Z</span> no acotada</strong>: hay soluciones factibles, pero <span class="math inline">Z</span> mejora sin límite. No hay óptimo.</li>
 <li><strong>Problema no factible</strong>: la región factible está vacía. No hay óptimo.</li>
 </ol>
@@ -1047,7 +1045,7 @@ new IO.LP2D("g-idea", {
 </div>
 <div class="fragment" data-fragment-index="2">
 <ol start="2" type="1">
-<li>Ir por la arista que más mejora <span class="math inline">Z</span> hasta el siguiente vértice.</li>
+<li>Ir por la arista que más mejora <span class="math inline">Z</span> por unidad (aquí, por lote) hasta el siguiente vértice.</li>
 </ol>
 </div>
 <div class="fragment" data-fragment-index="3">
@@ -1190,7 +1188,7 @@ Z = 24 - s_1 - 2s_2
 <section id="un-paso-del-símplex" class="slide level2">
 <h2>Un paso del Símplex</h2>
 <div class="definicion" data-titulo="SBF adyacentes">
-<p>Dos SBF son <strong>adyacentes</strong> si sus bases se diferencian en una sola variable: una variable <strong>entra</strong> en la base y otra <strong>sale</strong>. Geométricamente, están unidas por una arista.</p>
+<p>Dos SBF son <strong>adyacentes</strong> si sus bases se diferencian en una sola variable: una variable <strong>entra</strong> en la base y otra <strong>sale</strong>. Geométricamente, están unidas por una arista (salvo degeneración, sección 1.5).</p>
 </div>
 <div class="fragment">
 <div class="algoritmo" data-titulo="Una iteración del Símplex">
@@ -1220,7 +1218,7 @@ Z = 24 - s_1 - 2s_2
 </div>
 </div>
 <div class="fragment">
-<p>Los coeficientes también se leen: cada hora extra de tostadora vale 100 €, y cada hora extra de envasado, 200 €, hasta cierto límite. Volverán en dualidad.</p>
+<p>Los coeficientes también se leen. Tener una hora más de tostadora es como dejar que <span class="math inline">s_1</span> valga <span class="math inline">-1</span>: <span class="math inline">Z</span> sube 1, es decir, 100 €. Con una hora más de envasado, 200 €. Hasta cierto límite; volverá en dualidad.</p>
 </div>
 </section>
 <section id="soluciones-básicas-y-vértices" class="slide level2 pizarra" data-subseccion="Para practicar">
@@ -1743,7 +1741,7 @@ new IO.LP2D("g-camino", {
 </tbody>
 </table>
 <div class="fragment" data-fragment-index="3">
-<p>Cada tabla es un vértice; cada pivote, una arista.</p>
+<p>Cada tabla es un vértice; cada pivote, una arista (salvo degeneración, sección 1.5).</p>
 </div>
 </div></div>
 </section>
@@ -1767,7 +1765,7 @@ IO.simplexPasoAPaso("int-simplex", {
 <p>La columna que entra no tiene coeficientes positivos: no hay cociente y <span class="math inline">Z</span> <strong>no está acotada</strong>.</p>
 </div>
 <div class="fragment">
-<p>En la tabla óptima, una no básica tiene un 0 en la fila <span class="math inline">Z</span>: hay <strong>óptimos múltiples</strong>.</p>
+<p>En la tabla óptima, una no básica tiene un 0 en la fila <span class="math inline">Z</span>: <strong>puede haber óptimos múltiples</strong>. Se la hace entrar: si el cociente mínimo es mayor que 0, se llega a otro vértice óptimo.</p>
 </div>
 <div class="fragment">
 <p>Empate en el cociente mínimo: alguna básica valdrá 0 en la tabla siguiente (<strong>degeneración</strong>). Lo vemos junto con la gran <span class="math inline">M</span> y las dos fases.</p>
@@ -1847,7 +1845,7 @@ x_1 &amp;\le 5,\quad x_1, x_2 \ge 0
 </div>
 <div class="fragment">
 <div class="definicion" data-titulo="Variable artificial">
-<p>Una <strong>variable artificial</strong> <span class="math inline">R_i \ge 0</span> se añade a una restricción <span class="math inline">\ge</span> o <span class="math inline">=</span> solo para tener una SBF inicial evidente. No significa nada: <strong>en la solución final tiene que valer 0</strong>.</p>
+<p>Una <strong>variable artificial</strong> <span class="math inline">R_i \ge 0</span> se añade a una restricción <span class="math inline">\ge</span> o <span class="math inline">=</span> solo para tener una SBF inicial evidente. No forma parte del problema real: <strong>en la solución final tiene que valer 0</strong>.</p>
 </div>
 </div>
 <div class="fragment">
@@ -2071,7 +2069,7 @@ x_1 + s_3 &amp;= 5
 <p>Sale <span class="math inline">R_2</span>, con cociente 2.</p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p>Desde aquí es el Símplex de siempre. Dos iteraciones más (entra <span class="math inline">x_1</span>, sale <span class="math inline">R_1</span>) y las artificiales valen 0: <span class="math inline">x_1 = 3</span>, <span class="math inline">x_2 = 1</span>, <strong><span class="math inline">Z^* = 9</span> €</strong>, como en el método gráfico y con las dos fases.</p>
+<p>Desde aquí es el Símplex de siempre. En la iteración siguiente entra <span class="math inline">x_1</span>, sale <span class="math inline">R_1</span> y la tabla ya es óptima: <span class="math inline">x_1 = 3</span>, <span class="math inline">x_2 = 1</span>, <strong><span class="math inline">Z^* = 9</span> €</strong>, como en el método gráfico.</p>
 </div>
 </section>
 <section id="el-método-de-las-dos-fases" class="slide level2" data-subseccion="El método de las dos fases">
@@ -2081,7 +2079,7 @@ x_1 + s_3 &amp;= 5
 <div class="fragment">
 <ul>
 <li>Si <span class="math inline">Z_{\mathrm{aux}}^* &gt; 0</span>: el problema original <strong>no tiene soluciones factibles</strong>.</li>
-<li>Si <span class="math inline">Z_{\mathrm{aux}}^* = 0</span>: la tabla final da una SBF del problema original.</li>
+<li>Si <span class="math inline">Z_{\mathrm{aux}}^* = 0</span> y las artificiales han salido de la base: la tabla final da una SBF del problema original.</li>
 </ul>
 </div>
 <div class="fragment">
@@ -2656,7 +2654,7 @@ x_1 + s_3 &amp;= 5
 </div>
 <div class="fragment">
 <ul>
-<li>Con degeneración, una iteración puede no mejorar <span class="math inline">Z</span> (el pivote vale 0) y, en teoría, el método podría <strong>ciclar</strong>. Hay reglas que lo evitan (por ejemplo, la de Bland), pero en la práctica casi nunca ocurre.</li>
+<li>Con degeneración, una iteración puede no mejorar <span class="math inline">Z</span> (el cociente mínimo vale 0: cambia la base, pero no el vértice) y, en teoría, el método podría <strong>ciclar</strong>. Hay reglas que lo evitan (por ejemplo, la de Bland), pero en la práctica casi nunca ocurre.</li>
 </ul>
 </div>
 </section>
@@ -2792,6 +2790,9 @@ x2
 </div>
 <div class="fragment">
 <p>Los mismos números que con el método gráfico y el Símplex: <span class="math inline">(3, 4)</span>, <span class="math inline">Z^* = 24</span> y precios sombra <span class="math inline">(1, 2, 0)</span>.</p>
+</div>
+<div class="fragment">
+<p>¿Cuánto grano sobra? El solver no lo imprime: se calcula con <span class="math inline">\mathbf{x}^*</span>.</p>
 </div>
 </section>
 <section id="un-modelo-con-índices" class="slide level2" data-subseccion="Modelos con índices">
@@ -2970,7 +2971,7 @@ x[1] x[2] x[3] x[4]
 <ol start="2" type="a">
 <li>¿Cuál es el plan óptimo y qué beneficio da? ¿Cuántas horas sobran en cada sección?</li>
 <li><code>get_row_duals()</code> da un valor por restricción, en el orden en que se añadieron al modelo. Interpreta el 60 de la primera posición y los de las posiciones sexta y séptima. ¿Por qué vale 0 el de la cuarta?</li>
-<li><code>get_column_duals()</code> da <span class="math inline">-30</span> para <code>x[2]</code>. ¿Qué significa? Comprueba ese valor con los duales de las secciones.</li>
+<li>Una bicicleta de montaña aporta 150 € y usa 3 h de soldadura. Con lo que vale cada hora, ¿compensa montarla? Relaciona la cuenta con el <span class="math inline">-30</span> que da <code>get_column_duals()</code> para <code>x[2]</code>.</li>
 </ol>
 </div></div>
 </section>
@@ -3003,7 +3004,7 @@ window.T1 = {
 </section>
 <section id="cuánto-vale-una-hora-de-tostadora" class="slide level2" data-subseccion="El problema dual">
 <h2>¿Cuánto vale una hora de tostadora?</h2>
-<p>Una cadena de cafeterías quiere <strong>alquilar</strong> una semana la tostadora, el envasado y el grano del tostadero. Ofrece <span class="math inline">y_1</span> por hora de tostadora, <span class="math inline">y_2</span> por hora de envasado e <span class="math inline">y_3</span> por saco de grano.</p>
+<p>Una cadena de cafeterías quiere <strong>alquilar</strong> una semana la tostadora, el envasado y el grano del tostadero. Ofrece <span class="math inline">y_1</span> por hora de tostadora, <span class="math inline">y_2</span> por hora de envasado e <span class="math inline">y_3</span> por saco de grano (en cientos de euros).</p>
 <div class="fragment">
 <p>Al tostadero solo le interesa si alquilar no es peor que producir:</p>
 <p><span class="math display">
@@ -3056,6 +3057,31 @@ y_1, y_2, y_3 &amp;\ge 0
 </div>
 <div class="fragment">
 <p>Resolviendo el dual: <span class="math inline">\mathbf{y}^* = (1, 2, 0)</span> y <span class="math inline">W^* = 24</span>. <strong>El mismo valor que <span class="math inline">Z^*</span>.</strong></p>
+</div>
+</section>
+<section id="en-forma-matricial" class="slide level2">
+<h2>En forma matricial</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">c_j</span> beneficio unitario</li>
+<li><span class="math inline">a_{ij}</span> consumo unitario de recurso</li>
+<li><span class="math inline">b_i</span> recurso disponible</li>
+</ul>
+</div>
+<p><span class="math display">
+\max\ Z = \mathbf{c}^\top\mathbf{x} \qquad \text{s.a.}\quad \mathbf{A}\mathbf{x} \le \mathbf{b},\quad \mathbf{x} \ge \mathbf{0}
+</span></p>
+<div class="fragment">
+<p>En el tostadero:</p>
+<p><span class="math display">
+\mathbf{c} = \begin{pmatrix} 4 \\ 3 \end{pmatrix},\qquad
+\mathbf{A} = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix},\qquad
+\mathbf{b} = \begin{pmatrix} 10 \\ 7 \\ 5 \end{pmatrix},\qquad
+\mathbf{x} = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
+</span></p>
+</div>
+<div class="fragment">
+<p>Cada <strong>fila</strong> de <span class="math inline">\mathbf{A}</span> es un recurso; cada <strong>columna</strong>, un producto. El dual lee la matriz por columnas: usa <span class="math inline">\mathbf{A}^\top</span>.</p>
 </div>
 </section>
 <section id="el-problema-dual" class="slide level2">
@@ -3157,15 +3183,15 @@ IO.dualidadDebil("int-dual", {
 <div class="fragment">
 <div class="teorema" data-titulo="Teorema de la dualidad">
 <p>Entre un primal y su dual solo pueden darse tres situaciones:</p>
-</div>
 <ol type="1">
 <li>Los dos tienen solución óptima, con <span class="math inline">Z^* = W^*</span>.</li>
-<li>Uno tiene <span class="math inline">Z</span> no acotada y el otro no es factible.</li>
+<li>Uno tiene el objetivo no acotado y el otro no es factible.</li>
 <li>Ninguno de los dos es factible.</li>
 </ol>
 </div>
+</div>
 <div class="fragment">
-<p>Además, el Símplex resuelve los dos a la vez: la fila <span class="math inline">Z</span> de la tabla óptima contiene <span class="math inline">\mathbf{y}^*</span> bajo las holguras.</p>
+<p>El Símplex resuelve los dos: la fila <span class="math inline">Z</span> óptima contiene <span class="math inline">\mathbf{y}^*</span> bajo las holguras.</p>
 </div>
 </section>
 <section id="construir-y-usar-un-dual" class="slide level2 pizarra">
@@ -3249,6 +3275,9 @@ y_1 + y_2 + 0 &amp;= 3
 <div class="fragment">
 <p>En el tostadero: una hora de tostadora vale 100 €, una de envasado, 200 €, y un saco de grano, 0 €. <strong>Comprar una hora de envasado por menos de 200 € compensa</strong>… mientras no se agote otra cosa.</p>
 </div>
+<div class="fragment">
+<p>Si el beneficio por lote ya descontara lo que cuesta esa hora, el precio sombra sería el <strong>sobreprecio</strong> máximo que compensa pagar, no el precio total.</p>
+</div>
 </section>
 <section id="coste-reducido" class="slide level2">
 <h2>Coste reducido</h2>
@@ -3269,6 +3298,48 @@ y_1 + y_2 + 0 &amp;= 3
 </div>
 <div class="fragment">
 <p>Cada lote haría perder 50 €: no se produce. Entraría en el plan si su beneficio superase los 300 €.</p>
+</div>
+</section>
+<section id="y-en-un-mínimo" class="slide level2">
+<h2>¿Y en un mínimo?</h2>
+<div class="notacion">
+<ul>
+<li><span class="math inline">y_i^*</span> dual de la restricción <span class="math inline">i</span></li>
+<li><span class="math inline">\bar c_j</span> coste reducido de <span class="math inline">x_j</span></li>
+</ul>
+</div>
+<p><span class="math inline">y_i^*</span> es siempre lo que <strong>cambia</strong> <span class="math inline">Z^*</span> por cada unidad más de <span class="math inline">b_i</span>, con su signo:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">En el óptimo</th>
+<th style="text-align: center;">Máximo</th>
+<th style="text-align: center;">Mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Restricción <span class="math inline">\le</span></td>
+<td style="text-align: center;"><span class="math inline">y_i^* \ge 0</span></td>
+<td style="text-align: center;"><span class="math inline">y_i^* \le 0</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Restricción <span class="math inline">\ge</span></td>
+<td style="text-align: center;"><span class="math inline">y_i^* \le 0</span></td>
+<td style="text-align: center;"><span class="math inline">y_i^* \ge 0</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variable <span class="math inline">x_j \ge 0</span></td>
+<td style="text-align: center;"><span class="math inline">\bar c_j \le 0</span></td>
+<td style="text-align: center;"><span class="math inline">\bar c_j \ge 0</span></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>La idea: <strong>relajar</strong> una restricción nunca empeora el óptimo; <strong>endurecerla</strong> nunca lo mejora.</p>
+</div>
+<div class="fragment">
+<p>Mezcla de piensos: <span class="math inline">\min Z = 2x_1 + 3x_2</span>, con un mínimo de proteína, <span class="math inline">x_1 + x_2 \ge 4</span>. Su dual es <span class="math inline">1{,}5</span>: exigir 5 unidades en lugar de 4 encarece la mezcla 1,50 €, de 9 a 10,50 €.</p>
 </div>
 </section>
 <section id="holgura-complementaria-1" class="slide level2 pizarra">
@@ -3308,7 +3379,10 @@ x_1 + x_2 &amp;\le 6, \qquad \mathbf{x} \ge \mathbf{0}
 <p>El <strong>rango de factibilidad</strong> de <span class="math inline">b_i</span> es el intervalo de valores de <span class="math inline">b_i</span> en el que la base óptima sigue siendo factible (y, por tanto, óptima). Dentro de él, el precio sombra <span class="math inline">y_i^*</span> no cambia y <span class="math inline">Z^*</span> varía linealmente con pendiente <span class="math inline">y_i^*</span>.</p>
 </div>
 <div class="fragment">
-<p>Fuera del rango, la base cambia: otra restricción pasa a ser activa y el precio sombra es otro.</p>
+<p>Fuera del rango <strong>cambia la base</strong>: se agota otro recurso o un producto deja de fabricarse.</p>
+</div>
+<div class="fragment">
+<p>En un máximo, al aumentar <span class="math inline">b_i</span> su precio sombra <strong>nunca sube</strong>: cada unidad más vale lo mismo o menos.</p>
 </div>
 </section>
 <section id="calcular-el-rango-de-b_2" class="slide level2">
@@ -3640,7 +3714,7 @@ grano        4.00   0.00   (no activa)
 <li>Si el beneficio de una mesa sube a 100 €, ¿cambia el plan? ¿Cuál es el nuevo beneficio?</li>
 <li>¿Y si el beneficio de una silla baja a 15 €?</li>
 <li>Si hubiera 90 horas de carpintería, ¿cuánto subiría el beneficio?</li>
-<li>¿Por qué el acabado aparece con $$1e+30?</li>
+<li>¿Por qué el acabado aparece con ±1e+30?</li>
 </ol>
 </div></div>
 </section>
@@ -3779,6 +3853,11 @@ x_{ij} &amp;\ge 0
 <li><strong>Ruta prohibida</strong>: coste <span class="math inline">M</span> muy grande en esa celda.</li>
 </ul>
 </div>
+<div class="fragment">
+<ul>
+<li><strong>Ruta con un tope</strong> de <span class="math inline">k</span> unidades: se divide el origen en dos, uno con oferta <span class="math inline">k</span> y otro con el resto y coste <span class="math inline">M</span> en esa ruta.</li>
+</ul>
+</div>
 </section>
 <section id="esquina-noroeste" class="slide level2" data-subseccion="Soluciones iniciales">
 <h2>Esquina noroeste</h2>
@@ -3841,10 +3920,15 @@ x_{ij} &amp;\ge 0
 <p>La <strong>diferencia</strong> de una fila o columna es la resta entre su coste más pequeño y el siguiente. Mide lo que se pierde si no se usa la ruta más barata.</p>
 </div>
 <div class="algoritmo">
-<p>En cada paso: calcular las diferencias de las filas y columnas que quedan; en la de <strong>mayor diferencia</strong>, asignar lo máximo a la celda de <strong>menor coste</strong>; tachar la fila o columna agotada.</p>
+<p>En cada paso: calcular las diferencias de las filas y columnas que quedan; en la de <strong>mayor diferencia</strong>, asignar lo máximo a la celda de <strong>menor coste</strong>; tachar la fila o columna agotada. La última fila o columna se completa con lo que queda.</p>
 </div>
 <div class="fragment">
 <p>Vogel prefiere asignar primero donde equivocarse sale más caro.</p>
+</div>
+<div class="fragment">
+<div class="observacion" data-titulo="Empates, en las dos reglas">
+<p>Si se agotan a la vez la fila y la columna, se tacha <strong>solo una</strong>. La otra queda con 0 y recibirá una asignación de 0, que <strong>cuenta como básica</strong>: la solución es <strong>degenerada</strong>.</p>
+</div>
 </div>
 </section>
 <section id="vogel-el-primer-paso" class="slide level2">
@@ -4229,6 +4313,99 @@ IO.redTransporte("red-optima", {
 <p><span class="math inline">u_i + v_j</span> es lo que cambia el coste óptimo si el origen <span class="math inline">i</span> ofrece una unidad más <strong>y</strong> el destino <span class="math inline">j</span> pide una más, mientras la base no cambie. En el ejemplo: A y 1, <span class="math inline">0 + 8 = 8</span> (800 €); B y 3, <span class="math inline">-5 + 11 = 6</span> (600 €).</p>
 </div>
 </section>
+<section id="modi-desde-la-solución-de-vogel" class="slide level2 pizarra">
+<h2>MODI desde la solución de Vogel</h2>
+<p><span class="ref-hoja">Hoja 1 · ejercicio 7.5 · apartado b</span></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Tres fábricas (F1–F3) abastecen a cuatro distribuidores (D1–D4). Coste en euros por tonelada:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">D1</th>
+<th style="text-align: center;">D2</th>
+<th style="text-align: center;">D3</th>
+<th style="text-align: center;">D4</th>
+<th style="text-align: center;">Oferta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">F1</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F2</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F3</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Demanda</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:50%;">
+<p>Solución inicial con el método de Vogel, en toneladas (1.150 €):</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">D1</th>
+<th style="text-align: center;">D2</th>
+<th style="text-align: center;">D3</th>
+<th style="text-align: center;">D4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">F1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F3</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<ol start="2" type="a">
+<li>Aplica MODI desde la solución de Vogel hasta el óptimo.</li>
+</ol>
+</section>
 <section id="cuatro-analistas-cuatro-proyectos" class="slide level2" data-subseccion="El problema de asignación">
 <h2>Cuatro analistas, cuatro proyectos</h2>
 <p>Horas que tardaría cada analista en cada proyecto:</p>
@@ -4313,12 +4490,13 @@ x_{ij} &amp;\in \{0, 1\}
 <p>Restar la misma cantidad a todos los costes de una fila (o de una columna) no cambia cuál es la asignación óptima: todas las asignaciones bajan lo mismo.</p>
 </div>
 <div class="fragment">
-<p>Objetivo: restar hasta que aparezcan suficientes <strong>ceros</strong> para asignar a cada agente una tarea con coste reducido 0.</p>
+<p>Objetivo: que haya <strong>ceros</strong> suficientes para dar a cada agente una tarea de coste 0.</p>
 </div>
 <div class="fragment denso">
 <div class="algoritmo" data-titulo="Método húngaro">
 <ol type="1">
-<li>Restar a cada fila su mínimo. 2. Restar a cada columna su mínimo.</li>
+<li>Restar a cada fila su mínimo.</li>
+<li>Restar a cada columna su mínimo.</li>
 <li>Cubrir todos los ceros con el <strong>mínimo número de líneas</strong>. Si hacen falta <span class="math inline">n</span>, hay asignación óptima entre los ceros.</li>
 <li>Si no: restar el menor número no cubierto a los no cubiertos y sumarlo en las intersecciones de líneas. Volver al paso 3.</li>
 </ol>
@@ -4594,67 +4772,7 @@ x_{ij} &amp;\in \{0, 1\}
 </ul>
 </div>
 </section>
-<section id="vogel-frente-a-la-esquina-noroeste" class="slide level2 pizarra" data-subseccion="Para practicar">
-<h2>Vogel frente a la esquina noroeste</h2>
-<p><span class="ref-hoja">Hoja 1 · ejercicio 7.5 · apartados a–c</span></p>
-<div class="columns">
-<div class="column" style="width:52%;">
-<p>Tres fábricas (F1–F3) abastecen a cuatro distribuidores (D1–D4). Coste en euros por tonelada:</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: center;">D1</th>
-<th style="text-align: center;">D2</th>
-<th style="text-align: center;">D3</th>
-<th style="text-align: center;">D4</th>
-<th style="text-align: center;">Oferta</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">F1</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">15</td>
-<td style="text-align: center;">8</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">50</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">F2</td>
-<td style="text-align: center;">10</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">9</td>
-<td style="text-align: center;">15</td>
-<td style="text-align: center;">60</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">F3</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">13</td>
-<td style="text-align: center;">8</td>
-<td style="text-align: center;">50</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Demanda</td>
-<td style="text-align: center;">30</td>
-<td style="text-align: center;">40</td>
-<td style="text-align: center;">60</td>
-<td style="text-align: center;">30</td>
-<td style="text-align: center;"></td>
-</tr>
-</tbody>
-</table>
-</div><div class="column" style="width:48%;">
-<ol type="a">
-<li>Obtén una solución inicial con la esquina noroeste y otra con el método de Vogel. Compara sus costes.</li>
-<li>Aplica MODI desde la solución de Vogel hasta el óptimo.</li>
-<li>¿En qué porcentaje supera al óptimo cada solución inicial?</li>
-</ol>
-</div></div>
-</section>
-<section id="cinco-traductores-para-cuatro-documentos" class="slide level2 pizarra">
+<section id="cinco-traductores-para-cuatro-documentos" class="slide level2 pizarra" data-subseccion="Para practicar">
 <h2>Cinco traductores para cuatro documentos</h2>
 <p><span class="ref-hoja">Hoja 1 · ejercicio 7.11</span></p>
 <div class="columns">
@@ -4752,7 +4870,7 @@ window.T1 = {
 <script>
 window.T1.servidores = [
   { a: [4, 2], b: 15, op: "<=", etiqueta: "Presupuesto", en: [3.3, 1.2] },
-  { a: [5, 7], b: 36, op: "<=", etiqueta: "Consumo", en: [0.15, 5.55] },
+  { a: [5, 7], b: 36, op: "<=", etiqueta: "Consumo", en: [3.6, 2.9] },
 ];
 new IO.LP2D("g-servidores", {
   ancho: 520, alto: 470, xmax: 5, ymax: 7, restricciones: T1.servidores, c: [3, 4],
@@ -4817,7 +4935,7 @@ x_1, x_2 &amp;\ge 0 \text{ y enteras}
 </tbody>
 </table>
 <div class="fragment" data-fragment-index="5">
-<p>El óptimo entero es <span class="math inline">(0, 5)</span>, con <span class="math inline">Z^* = 20</span>: <strong>no está cerca</strong> del óptimo de la relajación. Redondear puede dar soluciones no factibles o muy malas.</p>
+<p>El óptimo entero es <span class="math inline">(0, 5)</span>, con <span class="math inline">Z^* = 20</span>: <strong>no está cerca</strong> del óptimo de la relajación. Aquí ningún redondeo es el óptimo; en otros problemas, ninguno es siquiera factible.</p>
 </div>
 </section>
 <section id="programación-entera-y-relajación-lineal" class="slide level2">
@@ -4828,10 +4946,12 @@ x_1, x_2 &amp;\ge 0 \text{ y enteras}
 <li><span class="math inline">Z^*_{\mathrm{LP}}</span> óptimo de la relajación</li>
 </ul>
 </div>
+<div class="denso">
 <div class="definicion" data-titulo="Programación lineal entera">
 <p>Un problema de <strong>programación lineal entera</strong> (PLE) es un PL en el que algunas variables deben ser enteras. Es <strong>pura</strong> si lo son todas, <strong>mixta</strong> si solo algunas y <strong>binaria</strong> si las enteras solo pueden valer 0 o 1.</p>
 </div>
-<div class="fragment">
+</div>
+<div class="fragment denso">
 <div class="definicion" data-titulo="Relajación lineal">
 <p>La <strong>relajación lineal</strong> de un PLE es el mismo problema sin las condiciones de integralidad.</p>
 </div>
@@ -4840,6 +4960,9 @@ x_1, x_2 &amp;\ge 0 \text{ y enteras}
 <div class="propiedad">
 <p>En un problema de máximo, <span class="math inline">Z^*_{\mathrm{PLE}} \le Z^*_{\mathrm{LP}}</span>: la relajación da una <strong>cota superior</strong>. Si su óptimo es entero, también es óptimo del PLE.</p>
 </div>
+</div>
+<div class="fragment">
+<p>Si las variables y los coeficientes del objetivo son enteros, <span class="math inline">Z</span> también: la cota se redondea hacia abajo. En los servidores, de 20,83 a <strong>20</strong>.</p>
 </div>
 </section>
 <section id="decisiones-de-sí-o-no" class="slide level2" data-subseccion="Modelar con variables binarias">
@@ -4944,16 +5067,16 @@ x_1, x_2 &amp;\ge 0 \text{ y enteras}
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Como mucho <span class="math inline">k</span> de <span class="math inline">N</span></td>
-<td style="text-align: left;"><span class="math inline">\sum_j y_j \le k</span></td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">B solo si A</td>
 <td style="text-align: left;"><span class="math inline">y_B \le y_A</span></td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">C solo si A o B</td>
+<td style="text-align: left;"><span class="math inline">y_C \le y_A + y_B</span></td>
+</tr>
 <tr class="odd">
-<td style="text-align: left;">A y B se excluyen</td>
-<td style="text-align: left;"><span class="math inline">y_A + y_B \le 1</span></td>
+<td style="text-align: left;">A y B van juntos</td>
+<td style="text-align: left;"><span class="math inline">y_A = y_B</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Coste fijo</strong>: producir <span class="math inline">x &gt; 0</span> exige pagar <span class="math inline">F</span></td>
@@ -4977,8 +5100,8 @@ x_1, x_2 &amp;\ge 0 \text{ y enteras}
 </tr>
 </tbody>
 </table>
-<div class="fragment">
-<p><span class="math inline">M</span> es una cota superior de <span class="math inline">x</span> que se pueda justificar. Cuanto más ajustada, mejor (se ve al final de la sección).</p>
+<div class="fragment denso">
+<p><span class="math inline">M</span> tiene que ser válido y lo más pequeño posible. En coste fijo y lote mínimo, una cota superior de <span class="math inline">x</span>; en las restricciones que se activan o no, lo máximo que <span class="math inline">\mathbf{a}^\top\mathbf{x}</span> puede superar a <span class="math inline">b</span>.</p>
 </div>
 </section>
 <section id="coste-fijo-en-el-tostadero" class="slide level2">
@@ -5005,9 +5128,66 @@ x_1, x_2 &amp;\ge 0 \text{ y enteras}
 </ul>
 </div>
 </section>
+<section id="seis-inversiones-con-condiciones-lógicas" class="slide level2 pizarra">
+<h2>Seis inversiones con condiciones lógicas</h2>
+<p><span class="ref-hoja">Hoja 1 · ejercicio 8.6 · apartados a–c</span></p>
+<div class="muy-denso">
+<div class="columns">
+<div class="column" style="width:46%;">
+<p>El comité de inversiones de una empresa de logística estudia seis proyectos. Cada uno se hace entero o no se hace. Datos en cientos de miles de euros:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Proyecto</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">VAN</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Capital necesario</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">45</td>
+<td style="text-align: center;">45</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">25</td>
+</tr>
+</tbody>
+</table>
+<p>Hay 120 de capital disponible.</p>
+</div><div class="column" style="width:54%;">
+<p>Además:</p>
+<ul>
+<li>Los proyectos 1 y 2 son dos ubicaciones alternativas para un nuevo centro logístico: como mucho se hace uno.</li>
+<li>El 3 (flota eléctrica) y el 4 (automatización) solo tienen sentido si se abre el centro nuevo, sea con el 1 o con el 2.</li>
+<li>El 5 (software de gestión) y el 6 (formación del personal) van juntos: o los dos o ninguno.</li>
+<li>El equipo directivo puede gestionar como mucho tres proyectos.</li>
+</ul>
+</div></div>
+<ol type="a">
+<li>Formula un modelo de programación entera binaria.</li>
+<li>Resuélvelo con software. ¿Qué proyectos se hacen y qué VAN se obtiene?</li>
+<li>Un compañero escribe la segunda condición como <span class="math inline">y_3 + y_4 \le y_1 + y_2</span>. ¿Es correcto? ¿Qué cartera daría su modelo?</li>
+</ol>
+</div>
+</section>
 <section id="tres-pruebas-para-podar" class="slide level2" data-subseccion="Branch and bound">
 <h2>Tres pruebas para podar</h2>
-<p>Idea: dividir el problema en subproblemas más pequeños y descartar los que no pueden contener el óptimo.</p>
+<p>Idea: dividir el problema y descartar las partes que no pueden contener el óptimo.</p>
 <div class="definicion" data-titulo="Ramificar, acotar y podar">
 <ul>
 <li><strong>Ramificar</strong>: si la relajación da <span class="math inline">x_j</span> fraccionaria, se crean dos subproblemas: <span class="math inline">x_j \le \lfloor x_j \rfloor</span> y <span class="math inline">x_j \ge \lceil x_j \rceil</span>.</li>
@@ -5042,7 +5222,7 @@ x_1, x_2 &amp;\ge 0 \text{ y enteras}
 </div>
 </div>
 <div class="fragment">
-<p>Reglas que hay que fijar: qué variable se ramifica (aquí, la más fraccionaria) y qué nodo se explora (aquí, el último creado: <strong>profundidad</strong>).</p>
+<p>Reglas que hay que fijar: qué variable se ramifica (aquí, la <strong>más fraccionaria</strong>: la de parte decimal más cercana a 0,5; si hay empate, la de menor índice) y qué nodo se explora (aquí, el último creado: <strong>profundidad</strong>).</p>
 </div>
 </section>
 <section id="el-árbol-de-los-servidores" class="slide level2">
@@ -5161,6 +5341,17 @@ x_1, x_2 &amp;\ge 0 \text{ y enteras}
 IO.arbolBB("int-bb", { c: [3, 4], xmax: 5, ymax: 7, restricciones: T1.servidores });
 </script>
 </section>
+<section id="branch-and-bound-a-mano" class="slide level2 pizarra">
+<h2>Branch and bound a mano</h2>
+<p><span class="ref-hoja">Hoja 1 · ejercicio 8.4</span></p>
+<p><span class="math display">
+\max\ Z = 6x_1 + 7x_2 \quad \text{s.a.} \quad 5x_1 + x_2 \le 30, \quad 4x_1 + 6x_2 \le 19, \quad x_1, x_2 \ge 0 \text{ enteras}
+</span></p>
+<ol type="a">
+<li>Resuelve la relajación lineal gráficamente. ¿Sirve redondear?</li>
+<li>Aplica <em>branch and bound</em> (ramificar la variable más fraccionaria, la de parte decimal más cercana a 0,5; explorar primero el último nodo creado, con la rama <span class="math inline">\le</span> antes). Dibuja el árbol.</li>
+</ol>
+</section>
 <section id="plano-de-corte-la-idea" class="slide level2" data-subseccion="Planos de corte">
 <h2>Plano de corte: la idea</h2>
 <div class="columns">
@@ -5172,7 +5363,7 @@ IO.arbolBB("int-bb", { c: [3, 4], xmax: 5, ymax: 7, restricciones: T1.servidores
 new IO.LP2D("g-corte", {
   ancho: 520, alto: 470, xmax: 5, ymax: 7, c: [3, 4],
   restricciones: [
-    { a: [4, 2], b: 15, op: "<=", etiqueta: "Presupuesto", en: [3.85, 0.15] },
+    { a: [4, 2], b: 15, op: "<=", etiqueta: "Presupuesto", en: [0.65, 6.4] },
     T1.servidores[1],
     { a: [4, 3], b: 18, op: "<=", etiqueta: "corte", en: [4.05, 1.0] },
   ],
@@ -5212,12 +5403,15 @@ x_2 - \tfrac{5}{18}\,s_1 + \tfrac{2}{9}\,s_2 = \tfrac{23}{6}
 </span></p>
 </div>
 <div class="fragment">
-<p>Sustituyendo <span class="math inline">s_1 = 15 - 4x_1 - 2x_2</span> y <span class="math inline">s_2 = 36 - 5x_1 - 7x_2</span> y simplificando: <span class="math inline">\ 4x_1 + 3x_2 \le 18</span>.</p>
+<p>Sustituyendo <span class="math inline">s_1 = 15 - 4x_1 - 2x_2</span> y <span class="math inline">s_2 = 36 - 5x_1 - 7x_2</span>, y simplificando, queda:</p>
+<p><span class="math display">
+4x_1 + 3x_2 \le 18
+</span></p>
 </div>
 </section>
 <section id="leer-el-log-de-un-solver" class="slide level2" data-subseccion="PLE con software">
 <h2>Leer el log de un solver</h2>
-<p>Localización de almacenes: 25 ubicaciones posibles (binarias) y 80 clientes. GLPK, desde R:</p>
+<p>Localización de almacenes: 25 ubicaciones (binarias) y 80 clientes. GLPK, desde R:</p>
 <pre class="salida"><code>+   417: mip =     not found yet &gt;=              -inf        (1; 0)
 +   607: &gt;&gt;&gt;&gt;&gt;   3.430300000e+03 &gt;=   1.223187500e+03  64.3% (26; 0)
 +   763: &gt;&gt;&gt;&gt;&gt;   3.234500000e+03 &gt;=   1.227662500e+03  62.0% (44; 1)
@@ -5232,8 +5426,11 @@ INTEGER OPTIMAL SOLUTION FOUND
 [1]  2  5  8 13 23
 
 </code></pre>
-<div class="fragment">
+<div class="fragment denso">
 <p>Cada línea: iteraciones, <strong>incumbente</strong> (<code>mip</code>) <span class="math inline">\ge</span> <strong>cota</strong>, <strong>gap</strong> y (nodos abiertos; nodos cerrados). <code>&gt;&gt;&gt;&gt;&gt;</code> marca una incumbente nueva.</p>
+</div>
+<div class="fragment denso">
+<p><strong>gap</strong> = |incumbente − cota| / |incumbente|. En la segunda línea, <span class="math inline">(3.430{,}3 - 1.223{,}2)/3.430{,}3 = 64{,}3\,\%</span>. Si paramos aquí, ¿cuánto podemos estar perdiendo?</p>
 </div>
 </section>
 <section id="el-log-de-highs" class="slide level2">
@@ -5301,75 +5498,7 @@ Abiertos: [2, 5, 8, 13, 23]  coste = 2151.2
 <p>Más restricciones pueden hacer el problema <strong>mucho más fácil</strong>: lo que importa es lo ajustada que sea la relajación.</p>
 </div>
 </section>
-<section id="seis-inversiones-con-condiciones-lógicas" class="slide level2 pizarra" data-subseccion="Para practicar">
-<h2>Seis inversiones con condiciones lógicas</h2>
-<p><span class="ref-hoja">Hoja 1 · ejercicio 8.6 · apartados a–c</span></p>
-<div class="muy-denso">
-<div class="columns">
-<div class="column" style="width:46%;">
-<p>El comité de inversiones de una empresa de logística estudia seis proyectos. Cada uno se hace entero o no se hace. Datos en cientos de miles de euros:</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Proyecto</th>
-<th style="text-align: center;">1</th>
-<th style="text-align: center;">2</th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">4</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">6</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">VAN</td>
-<td style="text-align: center;">15</td>
-<td style="text-align: center;">9</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">19</td>
-<td style="text-align: center;">18</td>
-<td style="text-align: center;">5</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Capital necesario</td>
-<td style="text-align: center;">20</td>
-<td style="text-align: center;">10</td>
-<td style="text-align: center;">45</td>
-<td style="text-align: center;">45</td>
-<td style="text-align: center;">40</td>
-<td style="text-align: center;">25</td>
-</tr>
-</tbody>
-</table>
-<p>Hay 120 de capital disponible.</p>
-</div><div class="column" style="width:54%;">
-<p>Además:</p>
-<ul>
-<li>Los proyectos 1 y 2 son dos ubicaciones alternativas para un nuevo centro logístico: como mucho se hace uno.</li>
-<li>El 3 (flota eléctrica) y el 4 (automatización) solo tienen sentido si se abre el centro nuevo, sea con el 1 o con el 2.</li>
-<li>El 5 (software de gestión) y el 6 (formación del personal) van juntos: o los dos o ninguno.</li>
-<li>El equipo directivo puede gestionar como mucho tres proyectos.</li>
-</ul>
-</div></div>
-<ol type="a">
-<li>Formula un modelo de programación entera binaria.</li>
-<li>Resuélvelo con software. ¿Qué proyectos se hacen y qué VAN se obtiene?</li>
-<li>Un compañero escribe la segunda condición como <span class="math inline">y_3 + y_4 \le y_1 + y_2</span>. ¿Es correcto? ¿Qué cartera daría su modelo?</li>
-</ol>
-</div>
-</section>
-<section id="branch-and-bound-a-mano" class="slide level2 pizarra">
-<h2>Branch and bound a mano</h2>
-<p><span class="ref-hoja">Hoja 1 · ejercicio 8.4</span></p>
-<p><span class="math display">
-\max\ Z = 6x_1 + 7x_2 \quad \text{s.a.} \quad 5x_1 + x_2 \le 30, \quad 4x_1 + 6x_2 \le 19, \quad x_1, x_2 \ge 0 \text{ enteras}
-</span></p>
-<ol type="a">
-<li>Resuelve la relajación lineal gráficamente. ¿Sirve redondear?</li>
-<li>Aplica <em>branch and bound</em> (ramificar la variable más fraccionaria; explorar primero el último nodo creado, con la rama <span class="math inline">\le</span> antes). Dibuja el árbol.</li>
-</ol>
-</section>
-<section id="leer-el-log-de-glpk" class="slide level2 pizarra">
+<section id="leer-el-log-de-glpk" class="slide level2 pizarra" data-subseccion="Para practicar">
 <h2>Leer el log de GLPK</h2>
 <p><span class="ref-hoja">Hoja 1 · ejercicio 8.5</span></p>
 <p>Un modelo de apertura de almacenes (20 ubicaciones, 60 clientes, problema de mínimo) se ha resuelto con GLPK desde R. Extracto del log:</p>

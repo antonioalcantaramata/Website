@@ -18,6 +18,7 @@
 .io-plot .optimo-nominal-ro { fill: var(--io-papel); stroke: var(--io-gris); stroke-width: 2.4; }
 .io-plot .etiqueta-optimo-nominal-ro { fill: var(--io-gris); font-size: 19px; }
 .io-plot .etiqueta-optimo { font-size: 19px; }
+.io-plot .etiqueta-restriccion.en-region { stroke: var(--io-region); }
 
 /* Tabla de resultados */
 .io-tabla-ro { border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -30,3 +31,24 @@
 /* Gráfico estático junto a texto */
 .grafico-ro .io-int { font-size: 0.7em; }
 .grafico-ro .io-plot.io-ro-plot { max-height: 470px; }
+
+/* El truco del umbral (IO.roUmbral): barras de las desviaciones, reserva y excesos */
+.io-fila-umbral { align-items: center; gap: 1.6em; }
+.io-umbral-grafico { flex: 0 0 60%; min-width: 0; }
+.io-int .io-plot.io-umbral-plot { max-height: 380px; }
+.io-umbral-plot .barra { fill: none; stroke: var(--io-tinta); stroke-width: 1.4; }
+.io-umbral-plot .reserva { fill: var(--io-region); }
+.io-umbral-plot .sobra { fill: none; stroke: var(--io-gris); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.io-umbral-plot .exceso { fill: var(--io-acento); }
+.io-umbral-plot text.num-eje { font-size: 20px; }
+.io-umbral-plot .base { stroke: var(--io-gris); stroke-width: 1; }
+.io-umbral-plot .llave { stroke: var(--io-tinta); stroke-width: 1.4; }
+.io-umbral-plot .umbral { stroke: var(--io-acento); stroke-width: 2; stroke-dasharray: 7 5; }
+.io-umbral-plot text.rotulo-barra { font-size: 22px; stroke: none; }
+.io-umbral-plot text.rotulo-barra.claro { fill: var(--io-papel); }
+.io-umbral-plot text.valor-barra { font-size: 24px; }
+.io-umbral-plot text.etiqueta-llave { font-size: 24px; }
+.io-umbral-plot text.etiqueta-umbral { fill: var(--io-acento); font-weight: 600; font-size: 25px; }
+.io-salida-umbral .io-tabla-ro { width: 100%; }
+.reveal .io-salida-umbral .io-tabla-ro tr.total td { border-top: 1px solid var(--io-tinta); border-bottom: none; font-weight: 600; }
+.io-salida-umbral .mensaje { min-height: 2.8em; }
